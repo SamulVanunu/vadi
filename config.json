@@ -109,6 +109,16 @@
       "cdn": [
         "https://kanaldvod.duhnet.tv"
       ]
+    },
+    "puhutv": {
+      "enabled": true,
+      "priority": 14,
+      "domains": [
+        "https://puhutv.com"
+      ],
+      "api": [
+        "https://dygvideo.dygdigital.com"
+      ]
     }
   }
 }

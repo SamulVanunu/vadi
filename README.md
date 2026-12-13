@@ -3,7 +3,7 @@
 Nuvio için film ve dizi kaynakları. İki sağlayıcı içerir:
 
 - **Türkçe Kaynaklar** — Türkçe dublaj/altyazılı film ve diziler, yerli diziler
-  (ATV, Show TV ve Kanal D'nin kendi sitelerindeki ücretsiz bölümler dahil;
+  (ATV, Show TV, Kanal D ve puhutv'deki ücretsiz bölümler dahil;
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 

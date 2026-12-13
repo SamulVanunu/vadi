@@ -477,6 +477,10 @@ var DEFAULT_CONFIG = {
     kanald: {
       enabled: true, priority: 13,
       domains: ['https://www.kanald.com.tr'], cdn: ['https://kanaldvod.duhnet.tv']
+    },
+    puhutv: {
+      enabled: true, priority: 14,
+      domains: ['https://puhutv.com'], api: ['https://dygvideo.dygdigital.com']
     }
   }
 };
@@ -2575,6 +2579,93 @@ var kanald = {
 
 ADAPTERS.push(kanald);
 
+// ---- puhutv (ücretsiz resmi platform; birçok kanalın dizi arşivi) ----
+// /<dizi>-<S>-sezon-bolumleri sayfasının __NEXT_DATA__ verisi sezonun tüm
+// bölümlerini (video_id, mutlak konum) taşıyor. video_id, sitenin kendi
+// oynatıcısının kullandığı video_info ucuna verilir → flavors.hls (imzalı,
+// şifresiz HLS). Referer gerekmiyor.
+var PUHU_API_QS = '&akamai=true&PublisherId=29&SecretKey=NtvApiSecret2014*';
+
+function puNextData(html) {
+  var m = /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/i.exec(String(html || ''));
+  if (!m) return null;
+  try {
+    var nd = JSON.parse(m[1]);
+    return nd && nd.props && nd.props.pageProps ? nd.props.pageProps : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function puParseSeason(html) {
+  var pp = puNextData(html);
+  var sezon = pp && pp.episodes && pp.episodes.data;
+  if (!sezon || !Array.isArray(sezon.episodes)) return null;
+  var det = pp.details && pp.details.data;
+  var episodes = sezon.episodes.map(function (e) {
+    return {
+      videoId: e.video_id || '',
+      position: e.meta && e.meta.position ? parseInt(e.meta.position, 10) : null,
+      name: e.name || ''
+    };
+  }).filter(function (e) { return e.videoId && e.position; })
+    .sort(function (a, b) { return a.position - b.position; });
+  return { series: det ? (det.name || '') : '', episodes: episodes };
+}
+
+async function puResolve(ctx, videoId, label) {
+  var api = sourceList(ctx.config, 'puhutv', 'api')[0] || 'https://dygvideo.dygdigital.com';
+  var info = await ctx.http.get(api + '/api/video_info?ReferenceId=' + encodeURIComponent(videoId) + PUHU_API_QS, {});
+  if (!info || info.status >= 400) return [];
+  var data;
+  try { data = JSON.parse(info.text); } catch (e) { return []; }
+  var hls = data && data.data && data.data.flavors ? data.data.flavors.hls : '';
+  if (!hls || !/^https:\/\//.test(hls)) return [];
+  var master = await ctx.http.get(hls, {});
+  if (!master || master.status >= 400 || !/#EXTM3U/.test(master.text)) return [];
+  var s = buildStream({ site: 'puhutv', url: hls, quality: hlsQuality(master.text) || 'HD', headers: {}, kind: 'hls' });
+  s.title = s.title + ' · ' + label;
+  return [s];
+}
+
+var puhutv = {
+  id: 'puhutv',
+  name: 'puhutv',
+  types: ['tv'],
+  parseSeason: puParseSeason,
+  resolve: puResolve,
+
+  async run(ctx, req) {
+    if (req.mediaType !== 'tv' && req.mediaType !== 'series') return [];
+    var bases = candidates(ctx.config, 'puhutv');
+    var sezon = parseInt(req.season, 10);
+    var bolum = parseInt(req.episode, 10);
+    if (!bases.length || !(sezon >= 1) || !(bolum >= 1)) return [];
+    var details = req.details || {};
+    var adlar = [];
+    [details.originalTitle, details.title].concat(queryVariants(details)).forEach(function (t) {
+      var sl = atvSlug(t || '');
+      if (sl && adlar.every(function (a) { return atvSlug(a) !== sl; })) adlar.push(t);
+    });
+    for (var b = 0; b < bases.length; b += 1) {
+      for (var i = 0; i < adlar.length; i += 1) {
+        var page = await ctx.http.get(bases[b] + '/' + atvSlug(adlar[i]) + '-' + sezon + '-sezon-bolumleri', {});
+        if (!page || page.status >= 400) continue;
+        var s = puParseSeason(page.text);
+        if (!s) continue;
+        if (normalizeTitle(s.series) !== normalizeTitle(adlar[i]) && titleScore(adlar[i], null, s.series, null) < 0.85) continue;
+        var ep = s.episodes[bolum - 1];
+        if (!ep) return [];
+        var streams = await puResolve(ctx, ep.videoId, ep.position + '. Bölüm');
+        if (streams.length) return streams;
+      }
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(puhutv);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -2608,6 +2699,7 @@ module.exports = {
     atv: atv,
     showtv: showtv,
     kanald: kanald,
+    puhutv: puhutv,
     queryVariants: queryVariants
   }
 };

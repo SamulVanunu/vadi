@@ -1,13 +1,13 @@
 {
   "name": "Türkçe Kaynaklar",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Türkçe ve Türkçe dışı (İngilizce/çok dilli) film ve dizi kaynakları",
   "scrapers": [
     {
       "id": "turkce",
       "name": "Türkçe Kaynaklar",
       "description": "Türkçe film/dizi kaynakları",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "author": "SamulVanunu",
       "supportedTypes": [
         "movie",
@@ -29,7 +29,7 @@
       "id": "global",
       "name": "Global Kaynaklar",
       "description": "Türkçe dışı film/dizi kaynakları (İngilizce/çok dilli, kamu malı filmler) + OpenSubtitles altyazı",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "author": "SamulVanunu",
       "supportedTypes": [
         "movie",
