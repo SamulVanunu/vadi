@@ -164,7 +164,9 @@ async function getStreams(tmdbId, mediaType, season, episode, deps) {
   }).map(function (a) {
     return {
       id: a.id,
-      run: function () { return a.run(ctx, req); }
+      // Her adaptöre kendi ctx kopyası: paralel çalışırken `ctx.base`
+      // yazan adaptörler birbirinin alan adını ezmesin.
+      run: function () { return a.run(Object.assign({}, ctx), req); }
     };
   });
   return collect(runnable, ctx.deadline);
@@ -481,6 +483,14 @@ var DEFAULT_CONFIG = {
     puhutv: {
       enabled: true, priority: 14,
       domains: ['https://puhutv.com'], api: ['https://dygvideo.dygdigital.com']
+    },
+    yabancidizi: {
+      enabled: true, priority: 15,
+      domains: ['https://yabancidizi.news'], player: ['https://vidmoly.biz']
+    },
+    dizibal: {
+      enabled: true, priority: 16,
+      domains: ['https://dizibal.org'], player: ['https://play2.pilavyerplay.top']
     }
   }
 };
@@ -2666,6 +2676,151 @@ var puhutv = {
 
 ADAPTERS.push(puhutv);
 
+// ---- yabancidizi (yabancı dizi/film, Türkçe dublaj/altyazı) ----
+// POST /search?qr= (JSON) → /dizi/<link>/sezon-S/bolum-E veya /film/<link> →
+// sayfadaki düz "İndir" bağlantıları (vidmoly.*/dl/<id>) → vidmoly
+// embed-<id>.html (site Referer'ıyla) → `file:` HLS master. Sayfadaki şifreli
+// data-eid/data-link alanları kullanılmıyor.
+
+function ydParseLinks(html) {
+  var out = [];
+  var seen = {};
+  var re = /<a[^>]+href="https?:\/\/vidmoly\.[a-z0-9]+\/(?:dl\/|embed-)([a-zA-Z0-9_-]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
+  var m;
+  while ((m = re.exec(String(html || '')))) {
+    if (seen[m[1]]) continue;
+    seen[m[1]] = true;
+    out.push({ id: m[1], label: stripTags(m[2]).replace(/\s*İndir\s*$/i, '').trim() });
+  }
+  return out;
+}
+
+function ydParseEmbed(html) {
+  var m = /file\s*:\s*['"](https?:\/\/[^'"<>\s]+\.m3u8[^'"<>\s]*)['"]/i.exec(String(html || ''));
+  return m ? m[1] : '';
+}
+
+async function ydSearch(ctx, title, year, kind) {
+  var res = await ctx.http.postForm(ctx.base + '/search?qr=' + encodeURIComponent(title), {}, {
+    headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json, text/javascript, */*; q=0.01', Referer: ctx.base + '/' }
+  });
+  if (!res || res.status >= 400) return null;
+  var data;
+  try { data = JSON.parse(res.text); } catch (e) { return null; }
+  var list = data && data.data && Array.isArray(data.data.result) ? data.data.result : [];
+  var best = null;
+  var bestScore = 0;
+  list.forEach(function (r) {
+    var tip = String(r.s_type) === '1' ? 'movie' : 'tv';
+    if (tip !== kind || !r.s_link) return;
+    var sc = titleScore(title, year, r.s_name, r.s_year ? parseInt(r.s_year, 10) : null);
+    if (sc > bestScore) { bestScore = sc; best = r; }
+  });
+  return bestScore >= 0.8 ? best : null;
+}
+
+async function ydResolve(ctx, pageUrl) {
+  var page = await ctx.http.get(pageUrl, { headers: { Referer: ctx.base + '/' } });
+  if (!page || page.status >= 400) return [];
+  var player = (sourceList(ctx.config, 'yabancidizi', 'player')[0] || 'https://vidmoly.biz').replace(/\/+$/, '');
+  var streams = [];
+  var links = ydParseLinks(page.text);
+  for (var i = 0; i < links.length; i += 1) {
+    try {
+      var emb = await ctx.http.get(player + '/embed-' + links[i].id + '.html', { headers: { Referer: ctx.base + '/' } });
+      if (!emb || emb.status >= 400) continue;
+      var url = ydParseEmbed(emb.text);
+      if (!url) continue;
+      var master = await ctx.http.get(url, { headers: { Referer: player + '/' } });
+      if (!master || master.status >= 400 || !/#EXTM3U/.test(master.text)) continue;
+      streams.push(buildStream({
+        site: 'YabanciDizi', url: url, quality: hlsQuality(master.text) || 'HD',
+        audio: links[i].label, headers: { Referer: player + '/' }, kind: 'hls'
+      }));
+    } catch (e) { /* sonraki kaynak */ }
+  }
+  return streams;
+}
+
+var yabancidizi = {
+  id: 'yabancidizi',
+  name: 'YabanciDizi',
+  types: ['movie', 'tv'],
+  parseLinks: ydParseLinks,
+  parseEmbed: ydParseEmbed,
+  resolve: ydResolve,
+
+  async run(ctx, req) {
+    var bases = candidates(ctx.config, 'yabancidizi');
+    var isTv = req.mediaType === 'tv' || req.mediaType === 'series';
+    var details = req.details || {};
+    var queries = queryVariants(details);
+    for (var b = 0; b < bases.length; b += 1) {
+      ctx.base = bases[b].replace(/\/+$/, '');
+      for (var q = 0; q < queries.length; q += 1) {
+        var hit = await ydSearch(ctx, queries[q], details.year, isTv ? 'tv' : 'movie');
+        if (!hit) continue;
+        var link = String(hit.s_link).replace(/^\/?(?:dizi|film)\//, '').replace(/\/+$/, '');
+        var url = isTv
+          ? ctx.base + '/dizi/' + link + '/sezon-' + parseInt(req.season, 10) + '/bolum-' + parseInt(req.episode, 10)
+          : ctx.base + '/film/' + link;
+        var streams = await ydResolve(ctx, url);
+        if (streams.length) return streams;
+        break;
+      }
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(yabancidizi);
+
+// ---- dizibal (DDiziBox ile aynı altyapı; yabancı dizi + film) ----
+// /ara/oneri?q= (JSON) → /series/<ad>/season/S/episode/E veya /movie/<ad> →
+// data-pv + sayfadaki core.js alan adı → pilavyer s.php __PLAYER__ (HLS).
+
+function dblEpisodeUrl(showUrl, season, episode) {
+  var m = /^(https?:\/\/[^/]+)\/series\/([^/?#]+)\/?$/.exec(String(showUrl || ''));
+  if (!m) return null;
+  return m[1] + '/series/' + m[2] + '/season/' + season + '/episode/' + episode;
+}
+
+var dizibal = {
+  id: 'dizibal',
+  name: 'Dizibal',
+  types: ['movie', 'tv'],
+  episodeUrl: dblEpisodeUrl,
+
+  async run(ctx, req) {
+    var bases = candidates(ctx.config, 'dizibal');
+    if (!bases.length) return [];
+    var details = req.details || {};
+    var isTv = req.mediaType === 'tv' || req.mediaType === 'series';
+    var queries = queryVariants(details);
+    var playerBases = sourceList(ctx.config, 'dizibal', 'player');
+    for (var b = 0; b < bases.length; b += 1) {
+      ctx.base = bases[b].replace(/\/+$/, '');
+      var hit = null;
+      for (var q = 0; q < queries.length && !hit; q += 1) {
+        var hits = await dzbxSearch(ctx, queries[q], details.year, isTv ? 'tv' : 'movie');
+        if (hits.length) hit = hits[0];
+      }
+      if (!hit) continue;
+      var target = isTv ? dblEpisodeUrl(hit.url, req.season, req.episode) : hit.url;
+      if (!target) continue;
+      var streams = await pilavyerResolve(ctx, target, {
+        siteBase: ctx.base,
+        playerBase: playerBases[0] || 'https://play2.pilavyerplay.top',
+        name: 'Dizibal'
+      });
+      if (streams.length) return streams;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(dizibal);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -2700,6 +2855,8 @@ module.exports = {
     showtv: showtv,
     kanald: kanald,
     puhutv: puhutv,
+    yabancidizi: yabancidizi,
+    dizibal: dizibal,
     queryVariants: queryVariants
   }
 };

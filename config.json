@@ -119,6 +119,26 @@
       "api": [
         "https://dygvideo.dygdigital.com"
       ]
+    },
+    "yabancidizi": {
+      "enabled": true,
+      "priority": 15,
+      "domains": [
+        "https://yabancidizi.news"
+      ],
+      "player": [
+        "https://vidmoly.biz"
+      ]
+    },
+    "dizibal": {
+      "enabled": true,
+      "priority": 16,
+      "domains": [
+        "https://dizibal.org"
+      ],
+      "player": [
+        "https://play2.pilavyerplay.top"
+      ]
     }
   }
 }
