@@ -139,6 +139,129 @@
       "player": [
         "https://play2.pilavyerplay.top"
       ]
+    },
+    "liderfilmizle": {
+      "enabled": true,
+      "priority": 17,
+      "domains": [
+        "https://liderfilmizle.vip"
+      ]
+    },
+    "hdfilmdiziizle": {
+      "enabled": true,
+      "priority": 18,
+      "domains": [
+        "https://www.hdfilmdiziizle.com"
+      ]
+    },
+    "dizipod": {
+      "enabled": true,
+      "priority": 19,
+      "domains": [
+        "https://dizipod.com"
+      ],
+      "player": [
+        "https://player.dizipod.com"
+      ]
+    },
+    "sinemaizle": {
+      "enabled": true,
+      "priority": 20,
+      "domains": [
+        "https://sinemaizle.org"
+      ]
+    },
+    "dizimanya": {
+      "enabled": true,
+      "priority": 21,
+      "domains": [
+        "https://dizimanya.com"
+      ]
+    },
+    "hdfilmizlelive": {
+      "enabled": true,
+      "priority": 22,
+      "domains": [
+        "https://www.hdfilmizle.live",
+        "https://www.hdfilmizle.to",
+        "https://www.hdfilmizle.vip"
+      ]
+    },
+    "roketdizi": {
+      "enabled": true,
+      "priority": 23,
+      "domains": [
+        "https://roketdizi.life"
+      ]
+    },
+    "sinemacx": {
+      "enabled": true,
+      "priority": 24,
+      "domains": [
+        "https://sinemacc.com"
+      ]
+    },
+    "hintfilmizle": {
+      "enabled": true,
+      "priority": 25,
+      "domains": [
+        "https://www.hintfilmizle.com"
+      ]
+    },
+    "filmizyon": {
+      "enabled": true,
+      "priority": 26,
+      "domains": [
+        "https://www.filmizyon.net"
+      ],
+      "embed": [
+        "https://ha.vixolity.com"
+      ]
+    },
+    "webteizle": {
+      "enabled": true,
+      "priority": 27,
+      "domains": [
+        "https://webteizle.info"
+      ]
+    },
+    "filmmakinesi": {
+      "enabled": true,
+      "priority": 28,
+      "domains": [
+        "https://filmmakinesi.to"
+      ]
+    },
+    "filmizletv": {
+      "enabled": true,
+      "priority": 29,
+      "domains": [
+        "https://filmizletv.to"
+      ]
+    },
+    "dizifilmnow": {
+      "enabled": true,
+      "priority": 30,
+      "domains": [
+        "https://dizifilmnow.com"
+      ]
+    },
+    "hdfilmizleyelim": {
+      "enabled": true,
+      "priority": 31,
+      "domains": [
+        "https://hdfilmizleyelim3.com"
+      ],
+      "player": [
+        "https://player.izlsene.shop"
+      ]
+    },
+    "dizirex": {
+      "enabled": true,
+      "priority": 32,
+      "domains": [
+        "https://dizirex.com"
+      ]
     }
   }
 }
