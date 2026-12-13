@@ -21,7 +21,8 @@ LoveFilm, NetFilmizle, OnlineFilmizle, WebFilmizle, FilmciBaba, VenusFilmizle, F
 DiziDad, DiziCan, DiziFon, DiziKutusu, Dizirella, Dizilab, TrDiziIzle, ZDizi, DiziLife,
 WebDramaTurkey, KoreanTurk, DiziKorea, AsyaFanatikleri, AsyaDizi, AsyaDizileriIzle, AsyaMax,
 AsyaFilmizle, BirAsyaDizi, AsyaAnimeleri, AsyaWatch, Sinemakolik, DiziPal, SelcukFlix,
-DiziRoll, Dizist, 720pIzle.
+DiziRoll, Dizist, 720pIzle, SezonlukDizi, FilmEkseni, FullHDFilm, TvDiziler, DiziBoxIzle,
+UltraFilmizle.
 
 Alan adları `config.json` ve `providers/turkce.js` içindeki `DEFAULT_CONFIG`'te durur;
 bir site adres değiştirirse ikisinde de güncellenir.

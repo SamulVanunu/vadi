@@ -573,7 +573,13 @@ var DEFAULT_CONFIG = {
     selcukflix: { enabled: true, priority: 87, domains: ['https://selcukflix.app'] },
     diziroll: { enabled: true, priority: 88, domains: ['https://diziroll.club'] },
     dizist: { enabled: true, priority: 89, domains: ['https://dizist.live'] },
-    p720pizle: { enabled: true, priority: 90, domains: ['https://720pizle.my'] }
+    p720pizle: { enabled: true, priority: 90, domains: ['https://720pizle.my'] },
+    sezonlukdizi: { enabled: true, priority: 91, domains: ['https://sezonlukdizi.cc'] },
+    filmekseni: { enabled: true, priority: 92, domains: ['https://filmekseni.pro'] },
+    fullhdfilmbox: { enabled: true, priority: 93, domains: ['https://fullhdfilmizlebox.vip'] },
+    tvdiziler: { enabled: true, priority: 94, domains: ['https://tvdiziler.tv'] },
+    diziboxizle: { enabled: true, priority: 95, domains: ['https://diziboxizle.com'] },
+    ultrafilmizle: { enabled: true, priority: 96, domains: ['https://hdultraizle.com'] }
   }
 };
 
@@ -6320,6 +6326,218 @@ function makeDpcAdapter(conf) {
   { id: 'p720pizle', name: '720pIzle', types: ['movie'], api: 'fulltext' }
 ].forEach(function (c) { ADAPTERS.push(makeDpcAdapter(c)); });
 
+// ===== Parti 3 =====
+
+// ---- sezonlukdizi (dizi) ----
+// /ajax/arama.asp → /bolumler/<ad> tablosu (…-S-sezon-E-bolum….html) → bölüm #dilsec data-id →
+// dataAlternatif22.asp (dil 1 altyazı, 0 dublaj) → dataEmbed22.asp → gömme.
+
+var sezonlukdizi = {
+  id: 'sezonlukdizi',
+  name: 'SezonlukDizi',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!(req.mediaType === 'tv' || req.mediaType === 'series')) return [];
+    var bases = candidates(ctx.config, 'sezonlukdizi');
+    var details = req.details || {};
+    var queries = queryVariants(details);
+    var se = parseInt(req.season, 10);
+    var ep = parseInt(req.episode, 10);
+    for (var b = 0; b < bases.length; b += 1) {
+      ctx.base = bases[b].replace(/\/+$/, '');
+      var hit = null;
+      for (var q = 0; q < queries.length && !hit; q += 1) {
+        try {
+          var ar = await ctx.http.postForm(ctx.base + '/ajax/arama.asp', { q: queries[q] }, { headers: { Referer: ctx.base + '/' } });
+          var res = JSON.parse(ar.text).results;
+          var list = (res && res.diziler && res.diziler.results) || [];
+          hit = pickBest(list.filter(function (x) { return x && x.url; }).map(function (x) {
+            return { url: absUrl(x.url, ctx.base), title: String(x.title || '').replace(/\s*\(\d{4}\)\s*$/, '').trim(), year: yearIn(x.title) };
+          }), queries, details.year, 0.6);
+        } catch (e) { /* sıradaki sorgu */ }
+      }
+      if (!hit) continue;
+      var slug = hit.url.replace(/\/+$/, '').split('/').pop();
+      var tbl = await ctx.http.get(ctx.base + '/bolumler/' + slug, { headers: hfcHeaders(hit.url) });
+      if (!tbl || tbl.status >= 400) continue;
+      var epUrl = null;
+      var re = /href=['"]([^'"]*[-/](\d+)-sezon-(\d+)-bolum[^'"]*\.html)['"]/g;
+      var m;
+      while ((m = re.exec(tbl.text))) {
+        if (parseInt(m[2], 10) === se && parseInt(m[3], 10) === ep) { epUrl = absUrl(m[1], ctx.base); break; }
+      }
+      if (!epUrl) continue;
+      var page = await ctx.http.get(epUrl, { headers: hfcHeaders(ctx.base + '/') });
+      var bid = page && /id="dilsec"[^>]*data-id="([^"]+)"/.exec(page.text);
+      if (!bid) continue;
+      var embeds = [];
+      var langs = [{ dil: '1', audio: 'TR Altyazı' }, { dil: '0', audio: 'TR Dublaj' }];
+      for (var l = 0; l < langs.length; l += 1) {
+        try {
+          var alt = await ctx.http.postForm(ctx.base + '/ajax/dataAlternatif22.asp', { bid: bid[1], dil: langs[l].dil }, { headers: { Referer: epUrl } });
+          var items = (JSON.parse(alt.text).data || []).slice(0, 4);
+          for (var k = 0; k < items.length; k += 1) {
+            if (!items[k] || !items[k].id) continue;
+            var er = await ctx.http.postForm(ctx.base + '/ajax/dataEmbed22.asp', { id: items[k].id }, { headers: { Referer: epUrl } });
+            var src = er && /src="([^"]+)"/.exec(er.text);
+            if (src && src[1].charAt(0) !== '/' || (src && src[1].indexOf('//') === 0)) embeds.push({ url: decodeEntities(src[1]), audio: langs[l].audio });
+          }
+        } catch (e) { /* sıradaki dil */ }
+      }
+      var streams = await resolveEmbeds(ctx, embeds, { referer: epUrl, site: 'SezonlukDizi' }, 6);
+      if (streams.length) return streams;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(sezonlukdizi);
+
+// ---- filmekseni / fullhdfilmizlebox (film) — aynı altyapı ----
+// /api/search?q= (JSON data[]) → /<slug>/ → videoPlayerData(JSON.parse('…')) →
+// dil grupları; her öğede base64 HTML şablonu ({url}/{slug}) → gömme.
+
+function makeVpdAdapter(conf) {
+  return {
+    id: conf.id,
+    name: conf.name,
+    types: ['movie'],
+
+    async run(ctx, req) {
+      if (req.mediaType === 'tv' || req.mediaType === 'series') return [];
+      var bases = candidates(ctx.config, conf.id);
+      var details = req.details || {};
+      var queries = queryVariants(details);
+      for (var b = 0; b < bases.length; b += 1) {
+        ctx.base = bases[b].replace(/\/+$/, '');
+        var hit = null;
+        for (var q = 0; q < queries.length && !hit; q += 1) {
+          try {
+            var r = await ctx.http.get(ctx.base + '/api/search?q=' + encodeURIComponent(queries[q]), {
+              headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', Referer: ctx.base + '/' }
+            });
+            var rows = (JSON.parse(r.text) || {}).data || [];
+            hit = pickBest(rows.filter(function (x) { return x && x.slug && (!x.contentableType || /Movie$/.test(x.contentableType)); }).map(function (x) {
+              return { url: ctx.base + '/' + String(x.slug).replace(/^\/+|\/+$/g, '') + '/', title: x.title, year: x.releaseYear ? parseInt(x.releaseYear, 10) : null };
+            }), queries, details.year, 0.6);
+          } catch (e) { /* sıradaki sorgu */ }
+        }
+        if (!hit) continue;
+        var page = await ctx.http.get(hit.url, { headers: hfcHeaders(ctx.base + '/') });
+        if (!page || page.status >= 400) continue;
+        var raw = (/videoPlayerData\(JSON\.parse\('([^']+)'\)/.exec(page.text) || /JSON\.parse\('([^']+)'\)/.exec(page.text) || [])[1];
+        var data;
+        try { data = JSON.parse(jsUnescape(raw)); } catch (e) { continue; }
+        var embeds = [];
+        Object.keys(data || {}).forEach(function (lang) {
+          var list = data[lang];
+          if (!Array.isArray(list)) return;
+          var audio = /dub|tr|dublaj/i.test(lang) && !/sub|altyaz/i.test(lang) ? 'TR Dublaj' : (/sub|altyaz|en/i.test(lang) ? 'TR Altyazı' : lang);
+          list.forEach(function (it) {
+            if (!it || !it.template || !it.link || embeds.length >= 6) return;
+            var tpl = base64Latin1(it.template);
+            var srcTpl = (/(?:data-)?src="([^"]+)"/i.exec(tpl) || [])[1];
+            if (!srcTpl) return;
+            var u = absUrl(srcTpl.replace(/\{url\}/g, String(it.link)).replace(/\{slug\}/g, String(it.service_slug || it.slug || '')), ctx.base);
+            if (/^https?:/i.test(u)) embeds.push({ url: u, audio: [audio, it.service_name].filter(Boolean).join(' · ') });
+          });
+        });
+        var streams = await resolveEmbeds(ctx, embeds, { referer: hit.url, site: conf.name }, 6);
+        if (streams.length) return streams;
+      }
+      return [];
+    }
+  };
+}
+
+ADAPTERS.push(makeVpdAdapter({ id: 'filmekseni', name: 'FilmEkseni' }));
+ADAPTERS.push(makeVpdAdapter({ id: 'fullhdfilmbox', name: 'FullHDFilm' }));
+
+// ---- tvdiziler (dizi) ----
+// POST /search?qr= (JSON {data: html}) → dizi kartı → bölüm (…-S-sezon-E-bolum ya da 1. sezonda …-E-bolum) → oynatıcı.
+
+var tvdiziler = {
+  id: 'tvdiziler',
+  name: 'TvDiziler',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!(req.mediaType === 'tv' || req.mediaType === 'series')) return [];
+    var bases = candidates(ctx.config, 'tvdiziler');
+    var details = req.details || {};
+    var queries = queryVariants(details);
+    var se = parseInt(req.season, 10);
+    var ep = parseInt(req.episode, 10);
+    for (var b = 0; b < bases.length; b += 1) {
+      ctx.base = bases[b].replace(/\/+$/, '');
+      var hit = null;
+      for (var q = 0; q < queries.length && !hit; q += 1) {
+        try {
+          var r = await ctx.http.postForm(ctx.base + '/search?qr=' + encodeURIComponent(queries[q]), {}, { headers: { Referer: ctx.base + '/' } });
+          var html = String((JSON.parse(r.text) || {}).data || '');
+          hit = pickBest(genCards(html, ctx.base, ['dizi']), queries, details.year, 0.6);
+        } catch (e) { /* sıradaki sorgu */ }
+      }
+      if (!hit) continue;
+      var show = await ctx.http.get(hit.url, { headers: hfcHeaders(ctx.base + '/') });
+      var target = show && show.status < 400 ? genEpisodeIn(show.text, ctx.base, se, ep, true) : null;
+      if (!target) continue;
+      var streams = await genPlay(ctx, target, hit.url, 'TvDiziler');
+      if (streams.length) return dedupeStreams(streams);
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(tvdiziler);
+
+// ---- WordPress REST aramalı siteler (diziboxizle, ultrafilmizle) ----
+
+function makeWpAdapter(conf) {
+  return {
+    id: conf.id,
+    name: conf.name,
+    types: conf.types,
+
+    async run(ctx, req) {
+      var isTv = req.mediaType === 'tv' || req.mediaType === 'series';
+      if (conf.types.indexOf(isTv ? 'tv' : 'movie') === -1) return [];
+      var bases = candidates(ctx.config, conf.id);
+      var details = req.details || {};
+      var queries = queryVariants(details);
+      var se = parseInt(req.season, 10);
+      var ep = parseInt(req.episode, 10);
+      for (var b = 0; b < bases.length; b += 1) {
+        ctx.base = bases[b].replace(/\/+$/, '');
+        var hit = null;
+        for (var q = 0; q < queries.length && !hit; q += 1) {
+          try {
+            var r = await ctx.http.get(ctx.base + '/wp-json/wp/v2/search?search=' + encodeURIComponent(queries[q]) + '&per_page=20', { headers: { Accept: 'application/json', Referer: ctx.base + '/' } });
+            var arr = JSON.parse(r.text);
+            hit = pickBest((Array.isArray(arr) ? arr : []).filter(function (x) { return x && x.url; }).map(function (x) {
+              return { url: absUrl(x.url, ctx.base), title: cleanSiteTitle(x.title), year: yearIn(x.title) };
+            }).filter(function (x) { return !conf.tvPath || (new RegExp(conf.tvPath).test(x.url) === isTv); }), queries, details.year, 0.6);
+          } catch (e) { /* sıradaki sorgu */ }
+        }
+        if (!hit) continue;
+        var target = hit.url;
+        if (isTv) {
+          var show = await ctx.http.get(hit.url, { headers: hfcHeaders(ctx.base + '/') });
+          target = show && show.status < 400 ? genEpisodeIn(show.text, ctx.base, se, ep, true) : null;
+          if (!target) continue;
+        }
+        var streams = await genPlay(ctx, target, hit.url, conf.name);
+        if (streams.length) return dedupeStreams(streams);
+      }
+      return [];
+    }
+  };
+}
+
+ADAPTERS.push(makeWpAdapter({ id: 'diziboxizle', name: 'DiziBoxIzle', types: ['tv'] }));
+ADAPTERS.push(makeWpAdapter({ id: 'ultrafilmizle', name: 'UltraFilmizle', types: ['movie'] }));
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -6378,6 +6596,8 @@ module.exports = {
     fullhdfilmizlesene: fullhdfilmizlesene,
     jetfilmizle: jetfilmizle,
     kultfilmler: kultfilmler,
+    sezonlukdizi: sezonlukdizi,
+    tvdiziler: tvdiziler,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,

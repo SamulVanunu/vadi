@@ -671,6 +671,48 @@
       "domains": [
         "https://720pizle.my"
       ]
+    },
+    "sezonlukdizi": {
+      "enabled": true,
+      "priority": 91,
+      "domains": [
+        "https://sezonlukdizi.cc"
+      ]
+    },
+    "filmekseni": {
+      "enabled": true,
+      "priority": 92,
+      "domains": [
+        "https://filmekseni.pro"
+      ]
+    },
+    "fullhdfilmbox": {
+      "enabled": true,
+      "priority": 93,
+      "domains": [
+        "https://fullhdfilmizlebox.vip"
+      ]
+    },
+    "tvdiziler": {
+      "enabled": true,
+      "priority": 94,
+      "domains": [
+        "https://tvdiziler.tv"
+      ]
+    },
+    "diziboxizle": {
+      "enabled": true,
+      "priority": 95,
+      "domains": [
+        "https://diziboxizle.com"
+      ]
+    },
+    "ultrafilmizle": {
+      "enabled": true,
+      "priority": 96,
+      "domains": [
+        "https://hdultraizle.com"
+      ]
     }
   }
 }
