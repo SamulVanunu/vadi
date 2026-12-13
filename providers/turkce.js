@@ -315,12 +315,19 @@ async function tmdbDetails(ctx, tmdbId, mediaType) {
   var data = await tmdbRequest(ctx, tmdbId, isTv ? 'tv' : 'movie', key);
   if (data) {
     var baslik = isTv ? data.name : data.title;
-    return {
+    var sonuc = {
       title: baslik,
       originalTitle: isTv ? data.original_name : data.original_title,
       year: yearOf(isTv ? data.first_air_date : data.release_date),
       imdbId: (data.external_ids && data.external_ids.imdb_id) || data.imdb_id || null
     };
+    // Mutlak bölüm numarası kullanan kaynaklar (kanal siteleri) için.
+    if (isTv && Array.isArray(data.seasons)) {
+      sonuc.seasons = data.seasons.map(function (x) {
+        return { season_number: x.season_number, episode_count: x.episode_count };
+      });
+    }
+    return sonuc;
   }
 
   // Anahtar yoksa/geçersizse anahtarsız kaynağa düş.
@@ -458,6 +465,18 @@ var DEFAULT_CONFIG = {
     ddizi: {
       enabled: true, priority: 10,
       domains: ['https://www.ddizi.tel']
+    },
+    atv: {
+      enabled: true, priority: 11,
+      domains: ['https://www.atv.com.tr']
+    },
+    showtv: {
+      enabled: true, priority: 12,
+      domains: ['https://www.showtv.com.tr']
+    },
+    kanald: {
+      enabled: true, priority: 13,
+      domains: ['https://www.kanald.com.tr'], cdn: ['https://kanaldvod.duhnet.tv']
     }
   }
 };
@@ -2097,7 +2116,7 @@ function ddzParseEpisodes(html) {
 
 // Yerli diziler sitede tek sezon (mutlak bölüm numarası). İstenen bölüm ilk
 // sayfada yoksa sayfa numarası hesaplanıp (±1 komşuyla) aranır; bulunamazsa
-// en yeni bölüm döner (fallback=true). Liste boşsa null.
+// Bulunamazsa en yeni bölüm (fallback=true). Liste boşsa null.
 async function ddzFindEpisode(ctx, seriesUrl, number) {
   var base = ctx.base || urlOrigin(seriesUrl);
   var first = await ctx.http.get(seriesUrl, { headers: hfcHeaders(base + '/') });
@@ -2224,6 +2243,338 @@ var ddizi = {
 
 ADAPTERS.push(ddizi);
 
+// ---- atv (kanalın resmi sitesi; ücretsiz tam bölümler) ----
+// /<kısa-ad>/<N>-bolum/izle sayfasının schema.org VideoObject `contentUrl`
+// alanı doğrudan MP4 (atv-vod.ercdn.net veya *.erbvr.com). Şifre/çerez yok.
+// Bölümler mutlak numaralı: TMDB sezon/bölüm sezonların bölüm sayılarından
+// mutlak numaraya çevrilir. Sezon bilgisi yoksa yalnız 1. sezon eşlenir.
+
+function atvSlug(title) {
+  return normalizeTitle(title).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function atvAbsoluteEpisode(seasons, season, episode) {
+  var s = parseInt(season, 10);
+  var e = parseInt(episode, 10);
+  if (!(s >= 1) || !(e >= 1)) return null;
+  if (!Array.isArray(seasons) || !seasons.length) return s === 1 ? e : null;
+  var toplam = 0;
+  var bulundu = false;
+  seasons.slice().sort(function (a, b) { return a.season_number - b.season_number; })
+    .forEach(function (x) {
+      if (bulundu || !(x.season_number >= 1)) return;
+      if (x.season_number === s) {
+        bulundu = true;
+        if (e > (x.episode_count || 0)) toplam = -1;
+        else toplam += e;
+      } else {
+        toplam += x.episode_count || 0;
+      }
+    });
+  return bulundu && toplam > 0 ? toplam : null;
+}
+
+function atvParsePage(html) {
+  var text = String(html || '');
+  var re = /<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
+  var m;
+  while ((m = re.exec(text))) {
+    var url = /"contentUrl"\s*:\s*"([^"]+)"/.exec(m[1]);
+    if (!url || !/\.mp4(?:[?#]|$)/i.test(url[1])) continue;
+    var ad = /"name"\s*:\s*"([^"]*)"/.exec(m[1]);
+    var h1 = /<h1[^>]*class="video-title"[^>]*>([\s\S]*?)<span>\s*(\d+)\.\s*B/i.exec(text);
+    return {
+      url: url[1].replace(/\\\//g, '/'),
+      series: stripTags(decodeEntities(h1 ? h1[1] : (ad ? ad[1] : ''))).trim(),
+      episode: h1 ? parseInt(h1[2], 10) : null
+    };
+  }
+  return null;
+}
+
+// ercdn dosya sonekleri bitrate; gözlenen yükseklikler.
+var ATV_RENDITIONS = { '1800': '1080p', '1200': '720p', '0800': '480p', '0400': '360p' };
+
+function atvQuality(url) {
+  var p = /_(\d{3,4})p_\d+k\.mp4/i.exec(url);
+  if (p) return p[1] + 'p';
+  var r = /_(\d{4})\.mp4(?:[?#]|$)/.exec(url);
+  return r && ATV_RENDITIONS[r[1]] ? ATV_RENDITIONS[r[1]] : 'HD';
+}
+
+async function atvUpgrade(ctx, url) {
+  var r = /^(https:\/\/atv-vod\.ercdn\.net\/.+_)(\d{4})(\.mp4)$/.exec(url);
+  if (!r) return url;
+  var sirali = ['1800', '1200'];
+  for (var i = 0; i < sirali.length; i += 1) {
+    if (sirali[i] === r[2]) return url;
+    if (parseInt(sirali[i], 10) < parseInt(r[2], 10)) return url;
+    var aday = r[1] + sirali[i] + r[3];
+    try {
+      var res = await ctx.http.get(aday, { headers: { Range: 'bytes=0-1' }, timeoutMs: 8000 });
+      if (res && (res.status === 206 || res.status === 200)) return aday;
+    } catch (e) { /* sonraki */ }
+  }
+  return url;
+}
+
+async function atvResolve(ctx, title, number) {
+  var base = ctx.base || 'https://www.atv.com.tr';
+  var slug = atvSlug(title);
+  if (!slug || !(number >= 1)) return [];
+  var page = await ctx.http.get(base + '/' + slug + '/' + number + '-bolum/izle', {});
+  if (!page || page.status >= 400) return [];
+  var v = atvParsePage(page.text);
+  if (!v) return [];
+  // Kısa ad başka diziye denk gelirse sayfa başlığı tutmaz.
+  if (normalizeTitle(v.series) !== normalizeTitle(title) && titleScore(title, null, v.series, null) < 0.85) return [];
+  if (v.episode && v.episode !== number) return [];
+  var url = await atvUpgrade(ctx, v.url);
+  var s = buildStream({ site: 'ATV', url: url, quality: atvQuality(url), headers: {}, kind: 'mp4' });
+  s.title = s.title + ' · ' + number + '. Bölüm';
+  return [s];
+}
+
+var atv = {
+  id: 'atv',
+  name: 'ATV',
+  types: ['tv'],
+  slug: atvSlug,
+  absoluteEpisode: atvAbsoluteEpisode,
+  parsePage: atvParsePage,
+  resolve: atvResolve,
+
+  async run(ctx, req) {
+    if (req.mediaType !== 'tv' && req.mediaType !== 'series') return [];
+    var bases = candidates(ctx.config, 'atv');
+    var details = req.details || {};
+    var number = atvAbsoluteEpisode(details.seasons, req.season, req.episode);
+    if (!bases.length || !number) return [];
+    var adlar = [];
+    [details.originalTitle, details.title].concat(queryVariants(details)).forEach(function (t) {
+      var sl = atvSlug(t || '');
+      if (sl && adlar.every(function (a) { return atvSlug(a) !== sl; })) adlar.push(t);
+    });
+    for (var b = 0; b < bases.length; b += 1) {
+      ctx.base = bases[b];
+      for (var i = 0; i < adlar.length; i += 1) {
+        var streams = await atvResolve(ctx, adlar[i], number);
+        if (streams.length) return streams;
+      }
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(atv);
+
+// ---- showtv (kanalın resmi sitesi; ücretsiz tam bölümler) ----
+// /arama/oneriler?q= JSON → /dizi/tanitim/<ad>/<id> (tüm bölüm bağlantıları,
+// sezon numaralı) → bölüm sayfası data-hope-video JSON'u → vmcdn.ciner.com.tr
+// HLS + MP4. Şifre/çerez yok; CDN yalnız Türkiye'den açılıyor (geoChecker TR).
+
+function shCleanTitle(t) {
+  return normalizeTitle(t).replace(/\s+(final bolumu|tum bolumleri|sahneleri|fragmanlari?|bolumleri)$/, '');
+}
+
+function shPickSeries(jsonText, title, base) {
+  var data;
+  try { data = JSON.parse(jsonText); } catch (e) { return null; }
+  var items = data && Array.isArray(data.items) ? data.items : [];
+  var hedefSlug = atvSlug(title);
+  var hedefAd = normalizeTitle(title);
+  for (var i = 0; i < items.length; i += 1) {
+    var m = /^\/dizi\/tanitim\/([a-z0-9-]+)\/(\d+)$/.exec(String(items[i].url || ''));
+    if (!m) continue;
+    if (m[1] === hedefSlug || shCleanTitle(items[i].title) === hedefAd) return base + m[0];
+  }
+  return null;
+}
+
+function shParseEpisodes(html, slug) {
+  var re = new RegExp('/dizi/tum_bolumler/' + slug + '-sezon-(\\d+)-bolum-(\\d+)-izle/\\d+', 'g');
+  var seen = {};
+  var out = [];
+  var m;
+  while ((m = re.exec(String(html || '')))) {
+    if (seen[m[0]]) continue;
+    seen[m[0]] = true;
+    out.push({ url: m[0], season: parseInt(m[1], 10), number: parseInt(m[2], 10) });
+  }
+  return out;
+}
+
+function shPickEpisode(eps, season, episode) {
+  var s = parseInt(season, 10);
+  var e = parseInt(episode, 10);
+  var list = eps.filter(function (x) { return x.season === s; })
+    .sort(function (a, b) { return a.number - b.number; });
+  return e >= 1 && list[e - 1] ? list[e - 1] : null;
+}
+
+function shParseMedia(html) {
+  var m = /data-hope-video="([^"]+)"/.exec(String(html || ''));
+  if (!m) return null;
+  var j;
+  try { j = JSON.parse(decodeEntities(m[1])); } catch (e) { return null; }
+  var media = j && j.media ? j.media : {};
+  var hls = Array.isArray(media.m3u8) && media.m3u8[0] ? media.m3u8[0].src : '';
+  var best = null;
+  (Array.isArray(media.mp4) ? media.mp4 : []).forEach(function (x) {
+    if (!x || !x.src) return;
+    if (!best || qualityRank(x.label) > qualityRank(best.quality)) best = { url: x.src, quality: x.label || 'HD' };
+  });
+  if (!hls && !best) return null;
+  return { title: j.title || '', hls: hls || '', mp4: best };
+}
+
+async function shResolve(ctx, episodeUrl, label) {
+  var base = ctx.base || 'https://www.showtv.com.tr';
+  var page = await ctx.http.get(base + episodeUrl, {});
+  if (!page || page.status >= 400) return [];
+  var media = shParseMedia(page.text);
+  if (!media) return [];
+  var streams = [];
+  if (media.hls) {
+    try {
+      var master = await ctx.http.get(media.hls, {});
+      if (master && master.status < 400 && /#EXTM3U/.test(master.text)) {
+        streams.push(buildStream({ site: 'Show TV', url: media.hls, quality: hlsQuality(master.text) || 'HD', headers: {}, kind: 'hls' }));
+      }
+    } catch (e) { /* MP4 yeterli */ }
+  }
+  if (media.mp4) {
+    streams.push(buildStream({ site: 'Show TV', url: media.mp4.url, quality: media.mp4.quality, headers: {}, kind: 'mp4' }));
+  }
+  streams.forEach(function (x) { x.title = x.title + ' · ' + label; });
+  return streams;
+}
+
+var showtv = {
+  id: 'showtv',
+  name: 'Show TV',
+  types: ['tv'],
+  pickSeries: shPickSeries,
+  parseEpisodes: shParseEpisodes,
+  pickEpisode: shPickEpisode,
+  parseMedia: shParseMedia,
+  resolve: shResolve,
+
+  async run(ctx, req) {
+    if (req.mediaType !== 'tv' && req.mediaType !== 'series') return [];
+    var bases = candidates(ctx.config, 'showtv');
+    if (!bases.length) return [];
+    var queries = queryVariants(req.details || {});
+    for (var b = 0; b < bases.length; b += 1) {
+      ctx.base = bases[b];
+      for (var q = 0; q < queries.length; q += 1) {
+        var oneri = await ctx.http.get(ctx.base + '/arama/oneriler?q=' + encodeURIComponent(queries[q]), {
+          headers: { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' }
+        });
+        if (!oneri || oneri.status >= 400) continue;
+        var tanitim = shPickSeries(oneri.text, queries[q], ctx.base);
+        if (!tanitim) continue;
+        var slug = /\/dizi\/tanitim\/([a-z0-9-]+)\//.exec(tanitim)[1];
+        var page = await ctx.http.get(tanitim, {});
+        if (!page || page.status >= 400) continue;
+        var ep = shPickEpisode(shParseEpisodes(page.text, slug), req.season, req.episode);
+        if (!ep) return [];
+        var streams = await shResolve(ctx, ep.url, ep.number + '. Bölüm');
+        if (streams.length) return streams;
+      }
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(showtv);
+
+// ---- kanald (kanalın resmi sitesi; ücretsiz tam bölümler) ----
+// /<dizi>/bolumler/<dizi>-<N>-bolum sayfasının schema.org VideoObject
+// `contentUrl` alanı şifresiz HLS (kanaldvod.duhnet.tv; göreli de olabiliyor).
+// Bölümler mutlak numaralı (ATV ile aynı eşleme). Site çoğu dizide yalnız
+// son bölümleri tutuyor; 20 dakikadan kısa kayıtlar kesit sayılıp atlanıyor.
+
+function kdMinutes(iso) {
+  var m = /^PT(?:(\d+)H)?(?:(\d+)M)?/.exec(String(iso || ''));
+  if (!m) return null;
+  return (parseInt(m[1] || '0', 10) * 60) + parseInt(m[2] || '0', 10);
+}
+
+function kdParsePage(html, cdn) {
+  var text = String(html || '');
+  var re = /<script[^>]+ld(?:\+|&#x2B;|&#43;)json[^>]*>([\s\S]*?)<\/script>/gi;
+  var m;
+  while ((m = re.exec(text))) {
+    if (!/VideoObject/.test(m[1])) continue;
+    var cu = /"contentUrl"\s*:\s*"([^"]+)"/.exec(m[1]);
+    if (!cu || !/\.m3u8(?:[?#]|$)/i.test(cu[1])) continue;
+    var url = cu[1].replace(/\\\//g, '/');
+    if (!/^https?:\/\//i.test(url)) url = String(cdn || '').replace(/\/+$/, '') + '/' + url.replace(/^\/+/, '');
+    var sure = /"duration"\s*:\s*"([^"]+)"/.exec(m[1]);
+    var h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(text);
+    var baslik = stripTags(decodeEntities(h1 ? h1[1] : ''));
+    var bm = /^(.*?)\s+(\d+)\.\s*B[öo]l[üu]m\s*$/i.exec(baslik);
+    return {
+      url: url,
+      series: bm ? bm[1].trim() : baslik,
+      episode: bm ? parseInt(bm[2], 10) : null,
+      minutes: sure ? kdMinutes(sure[1]) : null
+    };
+  }
+  return null;
+}
+
+async function kdResolve(ctx, title, number) {
+  var base = ctx.base || 'https://www.kanald.com.tr';
+  var cdn = sourceList(ctx.config, 'kanald', 'cdn')[0] || 'https://kanaldvod.duhnet.tv';
+  var slug = atvSlug(title);
+  if (!slug || !(number >= 1)) return [];
+  var page = await ctx.http.get(base + '/' + slug + '/bolumler/' + slug + '-' + number + '-bolum', {});
+  if (!page || page.status >= 400) return [];
+  var v = kdParsePage(page.text, cdn);
+  if (!v) return [];
+  if (normalizeTitle(v.series) !== normalizeTitle(title) && titleScore(title, null, v.series, null) < 0.85) return [];
+  if (v.episode && v.episode !== number) return [];
+  if (v.minutes !== null && v.minutes < 20) return [];
+  var master = await ctx.http.get(v.url, {});
+  if (!master || master.status >= 400 || !/#EXTM3U/.test(master.text)) return [];
+  var s = buildStream({ site: 'Kanal D', url: v.url, quality: hlsQuality(master.text) || 'HD', headers: {}, kind: 'hls' });
+  s.title = s.title + ' · ' + number + '. Bölüm';
+  return [s];
+}
+
+var kanald = {
+  id: 'kanald',
+  name: 'Kanal D',
+  types: ['tv'],
+  parsePage: kdParsePage,
+  resolve: kdResolve,
+
+  async run(ctx, req) {
+    if (req.mediaType !== 'tv' && req.mediaType !== 'series') return [];
+    var bases = candidates(ctx.config, 'kanald');
+    var details = req.details || {};
+    var number = atvAbsoluteEpisode(details.seasons, req.season, req.episode);
+    if (!bases.length || !number) return [];
+    var adlar = [];
+    [details.originalTitle, details.title].concat(queryVariants(details)).forEach(function (t) {
+      var sl = atvSlug(t || '');
+      if (sl && adlar.every(function (a) { return atvSlug(a) !== sl; })) adlar.push(t);
+    });
+    for (var b = 0; b < bases.length; b += 1) {
+      ctx.base = bases[b];
+      for (var i = 0; i < adlar.length; i += 1) {
+        var streams = await kdResolve(ctx, adlar[i], number);
+        if (streams.length) return streams;
+      }
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(kanald);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -2254,6 +2605,9 @@ module.exports = {
     dizifilmizle: dizifilmizle,
     dosyaloadResolve: dosyaloadResolve,
     ddizi: ddizi,
+    atv: atv,
+    showtv: showtv,
+    kanald: kanald,
     queryVariants: queryVariants
   }
 };

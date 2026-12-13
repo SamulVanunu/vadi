@@ -85,6 +85,30 @@
       "domains": [
         "https://www.ddizi.tel"
       ]
+    },
+    "atv": {
+      "enabled": true,
+      "priority": 11,
+      "domains": [
+        "https://www.atv.com.tr"
+      ]
+    },
+    "showtv": {
+      "enabled": true,
+      "priority": 12,
+      "domains": [
+        "https://www.showtv.com.tr"
+      ]
+    },
+    "kanald": {
+      "enabled": true,
+      "priority": 13,
+      "domains": [
+        "https://www.kanald.com.tr"
+      ],
+      "cdn": [
+        "https://kanaldvod.duhnet.tv"
+      ]
     }
   }
 }
