@@ -579,7 +579,12 @@ var DEFAULT_CONFIG = {
     fullhdfilmbox: { enabled: true, priority: 93, domains: ['https://fullhdfilmizlebox.vip'] },
     tvdiziler: { enabled: true, priority: 94, domains: ['https://tvdiziler.tv'] },
     diziboxizle: { enabled: true, priority: 95, domains: ['https://diziboxizle.com'] },
-    ultrafilmizle: { enabled: true, priority: 96, domains: ['https://hdultraizle.com'] }
+    ultrafilmizle: { enabled: true, priority: 96, domains: ['https://hdultraizle.com'] },
+    trt1: { enabled: true, priority: 97, domains: ['https://www.trt1.com.tr'] },
+    tv8: { enabled: true, priority: 98, domains: ['https://www.tv8.com.tr'] },
+    startv: { enabled: true, priority: 99, domains: ['https://www.startv.com.tr'] },
+    nowtv: { enabled: true, priority: 100, domains: ['https://www.nowtv.com.tr'] },
+    dmax: { enabled: true, priority: 101, domains: ['https://www.dmax.com.tr'] }
   }
 };
 
@@ -6538,6 +6543,366 @@ function makeWpAdapter(conf) {
 ADAPTERS.push(makeWpAdapter({ id: 'diziboxizle', name: 'DiziBoxIzle', types: ['tv'] }));
 ADAPTERS.push(makeWpAdapter({ id: 'ultrafilmizle', name: 'UltraFilmizle', types: ['movie'] }));
 
+// ===== Parti 4: TV kanalları =====
+// Kanal siteleri bölümleri baştan sona numaralar; TMDB sezon/bölüm → mutlak bölüm numarası.
+
+function absEpisode(req) {
+  return atvAbsoluteEpisode(req.details && req.details.seasons, req.season, req.episode);
+}
+
+var DYG_INFO = 'https://dygvideo.dygdigital.com/api/video_info';
+var DYG_SECRET = 'NtvApiSecret2014*';
+
+async function dygMaster(ctx, publisherId, referenceId, referer) {
+  var url = DYG_INFO + '?akamai=true&PublisherId=' + publisherId + '&ReferenceId=' + encodeURIComponent(referenceId) + '&SecretKey=' + encodeURIComponent(DYG_SECRET);
+  try {
+    var r = await ctx.http.get(url, { headers: { Referer: referer } });
+    var flavors = ((JSON.parse(r.text) || {}).data || {}).flavors || {};
+    var u = String(flavors.hls || (flavors['0'] && flavors['0'].file_url_1) || '').trim();
+    return /^https?:/i.test(u) && !/geoblock/i.test(u) ? u : null;
+  } catch (e) { return null; }
+}
+
+function channelStream(ctx, site, master, referer) {
+  return hlsStream(ctx, master, { 'User-Agent': DEFAULT_UA, 'Referer': referer }, { site: site });
+}
+
+// ---- TRT1 ----
+// /arama/<ad>?contenttype=series (__NEXT_DATA__ GridGenerator) → /<dizi>/bolum[/sayfa] → /bolum/N → MediaDetailCard.media.src.
+
+function trtComponent(html, name) {
+  var raw = (/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i.exec(String(html || '')) || [])[1];
+  if (!raw) return null;
+  try {
+    var list = (((JSON.parse(raw).props || {}).pageProps || {}).pageComponents || {}).componentData || [];
+    for (var i = 0; i < list.length; i += 1) {
+      var d = (list[i] || {}).data;
+      if (d && d.component === name) return d;
+    }
+  } catch (e) { /* bozuk JSON */ }
+  return null;
+}
+
+function trtMatch(grid, base, n) {
+  var items = (grid && grid.data) || [];
+  for (var i = 0; i < items.length; i += 1) {
+    var it = items[i] || {};
+    if (it.type === 'series-episode' && it.path && parseInt((/\/bolum\/(\d+)/.exec(it.path) || [])[1], 10) === n) return base + it.path;
+  }
+  return null;
+}
+
+var trt1 = {
+  id: 'trt1',
+  name: 'TRT1',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!(req.mediaType === 'tv' || req.mediaType === 'series')) return [];
+    var n = absEpisode(req);
+    if (!n) return [];
+    var bases = candidates(ctx.config, 'trt1');
+    var details = req.details || {};
+    var queries = queryVariants(details);
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b].replace(/\/+$/, '');
+      var show = null;
+      for (var q = 0; q < queries.length && !show; q += 1) {
+        var s = await ctx.http.get(base + '/arama/' + encodeURIComponent(queries[q]) + '?contenttype=series', { headers: hfcHeaders(base + '/') });
+        var grid = s && s.status < 400 ? trtComponent(s.text, 'GridGenerator') : null;
+        var items = ((grid && grid.data) || []).filter(function (it) { return it && it.type === 'series' && it.path; })
+          .map(function (it) { return { url: base + it.path, title: it.title }; });
+        var hit = pickBest(items, queries, null, 0.7);
+        if (hit) show = hit.url;
+      }
+      if (!show) continue;
+      var listUrl = show.replace(/\/+$/, '') + '/bolum';
+      var lp = await ctx.http.get(listUrl, { headers: hfcHeaders(base + '/') });
+      var lg = lp && lp.status < 400 ? trtComponent(lp.text, 'GridGenerator') : null;
+      var epUrl = trtMatch(lg, base, n);
+      if (!epUrl && lg) {
+        var total = Math.max(1, parseInt((lg.pagination || {}).totalPages, 10) || 1);
+        var items2 = lg.data || [];
+        var maxEp = 0;
+        items2.forEach(function (it) { var k = parseInt((/\/bolum\/(\d+)/.exec((it || {}).path || '') || [])[1], 10) || 0; if (k > maxEp) maxEp = k; });
+        var per = items2.length || 12;
+        var guess = maxEp > n ? Math.min(total, Math.max(2, Math.floor((maxEp - n) / per) + 1)) : total;
+        var tries = [guess, guess - 1, guess + 1, total].filter(function (p, i, a) { return p >= 2 && p <= total && a.indexOf(p) === i; });
+        for (var t = 0; t < tries.length && !epUrl; t += 1) {
+          var pp = await ctx.http.get(listUrl + '/' + tries[t], { headers: hfcHeaders(base + '/') });
+          if (pp && pp.status < 400) epUrl = trtMatch(trtComponent(pp.text, 'GridGenerator'), base, n);
+        }
+      }
+      if (!epUrl) continue;
+      var ep = await ctx.http.get(epUrl, { headers: hfcHeaders(base + '/') });
+      var card = ep && ep.status < 400 ? trtComponent(ep.text, 'MediaDetailCard') : null;
+      var media = ((card || {}).data || {}).media || {};
+      if (media.platform !== 'asset' || !/^https?:/i.test(String(media.src || ''))) continue;
+      return channelStream(ctx, 'TRT1', media.src, base + '/');
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(trt1);
+
+// ---- TV8 ----
+// /diziler, /programlar, /yarismalar kartları → /<ad>/tum-bolumler(?page=) → "-N-bolum…-video.htm" → hls: "…".
+
+var tv8 = {
+  id: 'tv8',
+  name: 'TV8',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!(req.mediaType === 'tv' || req.mediaType === 'series')) return [];
+    var n = absEpisode(req);
+    if (!n) return [];
+    var bases = candidates(ctx.config, 'tv8');
+    var queries = queryVariants(req.details || {});
+    var STATIC = { programlar: 1, 'canli-yayin': 1, 'yayin-akisi': 1 };
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b].replace(/\/+$/, '');
+      var items = [];
+      var pages = ['/diziler', '/programlar', '/yarismalar'];
+      for (var p = 0; p < pages.length; p += 1) {
+        var pg = await ctx.http.get(base + pages[p], { headers: hfcHeaders(base + '/') });
+        if (!pg || pg.status >= 400) continue;
+        var re = /<article[^>]*class="[^"]*now-(?:program-)?thumb[^"]*"[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/article>/gi;
+        var m;
+        while ((m = re.exec(pg.text))) {
+          var u = absUrl(m[1], base);
+          var path = u.replace(base, '').split('?')[0].replace(/^\/+|\/+$/g, '');
+          if (!path || path.indexOf('/') !== -1 || STATIC[path]) continue;
+          var t = (/alt="([^"]+)"/.exec(m[2]) || /class="now-thumb-prog"[^>]*>([^<]+)</.exec(m[2]) || [])[1] || path.replace(/-/g, ' ');
+          items.push({ url: u, title: decodeEntities(t), slugTitle: path.replace(/-/g, ' ') });
+        }
+      }
+      var hit = pickBest(items, queries, null, 0.7);
+      if (!hit) continue;
+      var slug = hit.url.replace(base, '').replace(/^\/+|\/+$/g, '');
+      var listUrl = hit.url.replace(/\/+$/, '') + '/tum-bolumler';
+      var pick = function (html) {
+        var are = /<article[^>]*class="now-thumb"[\s\S]*?<\/article>/gi;
+        var am;
+        while ((am = are.exec(String(html || '')))) {
+          var href = (/href="([^"]*-video\.htm)"/.exec(am[0]) || [])[1];
+          if (!href || href.indexOf('/' + slug + '/') === -1 || /tanitim|fragman/i.test(href)) continue;
+          if (parseInt((/(\d+)-bolum/i.exec(href) || [])[1], 10) === n) return absUrl(href, base);
+        }
+        return null;
+      };
+      var lp = await ctx.http.get(listUrl, { headers: hfcHeaders(base + '/') });
+      var epUrl = lp && lp.status < 400 ? pick(lp.text) : null;
+      if (!epUrl && lp) {
+        var nums = (lp.text.match(/\?page=(\d+)/g) || []).map(function (x) { return parseInt(x.replace(/\D/g, ''), 10); });
+        var last = nums.length ? Math.max.apply(null, nums) : 1;
+        var tries = (n <= 24 ? [last, last - 1, 2] : [2, 3, last]).filter(function (x, i, a) { return x > 1 && x <= last && a.indexOf(x) === i; });
+        for (var k = 0; k < tries.length && !epUrl; k += 1) {
+          var ph = await ctx.http.get(listUrl + '?page=' + tries[k], { headers: hfcHeaders(listUrl) });
+          if (ph && ph.status < 400) epUrl = pick(ph.text);
+        }
+      }
+      if (!epUrl) continue;
+      var ep = await ctx.http.get(epUrl, { headers: hfcHeaders(base + '/') });
+      if (!ep || ep.status >= 400) continue;
+      var raw = (/hls:\s*"([^"]+)"/.exec(ep.text) || /(https?:\/\/[^"'\\ ]+\.m3u8[^"'\\ ]*)/.exec(ep.text) || [])[1];
+      if (!raw) continue;
+      var master = raw.replace(/\\\//g, '/').replace(/&amp;/g, '&');
+      if (!/^https?:/i.test(master) || /(?:\/live\/|[-_.]live[-_.]|canli|livestream)/i.test(master)) continue;
+      return channelStream(ctx, 'TV8', master, epUrl);
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(tv8);
+
+// ---- Star TV ----
+// /dizi, /program, arama sonuçları → /<dizi>/bolumler/N-bolum → dyg:tags / referenceId → DYG (Publisher 1, StarTv_<id>).
+
+var startv = {
+  id: 'startv',
+  name: 'Star TV',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!(req.mediaType === 'tv' || req.mediaType === 'series')) return [];
+    var n = absEpisode(req);
+    if (!n) return [];
+    var bases = candidates(ctx.config, 'startv');
+    var queries = queryVariants(req.details || {});
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b].replace(/\/+$/, '');
+      var items = [];
+      var pages = ['/dizi', '/program'].concat(queries.slice(0, 1).map(function (q) { return '/arama-sonuclari?q=' + encodeURIComponent(q); }));
+      for (var p = 0; p < pages.length; p += 1) {
+        var pg = await ctx.http.get(base + pages[p], { headers: hfcHeaders(base + '/') });
+        if (!pg || pg.status >= 400) continue;
+        var re = /<a[^>]*href="(\/(?:dizi|program)\/[^"/?#]+)"[^>]*>([\s\S]{0,600}?)<\/a>/gi;
+        var m;
+        while ((m = re.exec(pg.text))) {
+          var t = (/title="([^"]+)"/.exec(m[2]) || /alt="([^"]+)"/.exec(m[2]) || [])[1];
+          items.push({ url: base + m[1], title: t ? decodeEntities(t) : '', slugTitle: m[1].split('/').pop().replace(/-/g, ' ') });
+        }
+        var jre = /"name"\s*:\s*"([^"]+)"\s*,\s*"slug"\s*:\s*"([^"]+)"/g;
+        var unesc = pg.text.replace(/\\"/g, '"');
+        while ((m = jre.exec(unesc))) items.push({ url: base + '/dizi/' + m[2], title: m[1] });
+      }
+      var hit = pickBest(items, queries, null, 0.7);
+      if (!hit) continue;
+      var bl = await ctx.http.get(hit.url + '/bolumler', { headers: hfcHeaders(base + '/') });
+      var href = bl && bl.status < 400 ? (new RegExp('href="([^"]*\\/bolumler\\/' + n + '-bolum(?:-izle)?(?:\\/?|[?#][^"]*))"', 'i').exec(bl.text) || [])[1] : null;
+      if (href && /fragman|tanitim|ozet|teaser|canli-yayin/i.test(href)) href = null;
+      var epUrl = href ? absUrl(href, base) : hit.url + '/bolumler/' + n + '-bolum';
+      var ep = await ctx.http.get(epUrl, { headers: hfcHeaders(base + '/') });
+      if (!ep || ep.status >= 400) continue;
+      var tags = (/dyg:tags"\s+content="([^"]+)"/.exec(ep.text) || [])[1];
+      var cid = tags ? tags.split(',').pop().trim() : (/"referenceId"\s*:\s*"([a-f0-9]{24})"/.exec(ep.text) || [])[1];
+      if (!cid) continue;
+      var master = await dygMaster(ctx, 1, 'StarTv_' + cid, base + '/');
+      if (master) return channelStream(ctx, 'Star TV', master, base + '/');
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(startv);
+
+// ---- NOW ----
+// POST /arama (query) → dizi/film kartı → /bolumler (video-finder-changer seçenekleri) → data-video-id → POST /ajax/stream.
+
+var nowtv = {
+  id: 'nowtv',
+  name: 'NOW',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    var isTv = req.mediaType === 'tv' || req.mediaType === 'series';
+    var n = isTv ? absEpisode(req) : null;
+    if (isTv && !n) return [];
+    var bases = candidates(ctx.config, 'nowtv');
+    var queries = queryVariants(req.details || {});
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b].replace(/\/+$/, '');
+      var found = null;
+      for (var q = 0; q < queries.length && !found; q += 1) {
+        var sr = await ctx.http.postForm(base + '/arama', { query: queries[q] }, { headers: { Referer: base + '/' } });
+        if (!sr || sr.status >= 400) continue;
+        var secs = sr.text.split(/<h2[^>]*>/i);
+        var items = [];
+        for (var i = 1; i < secs.length; i += 1) {
+          var head = secs[i].slice(0, 80);
+          var isMovieSec = /film/i.test(head);
+          var isSeriesSec = /dizi|program/i.test(head);
+          if (isTv ? !isSeriesSec : !isMovieSec) continue;
+          var re = /<div class="poster"[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+          var m;
+          while ((m = re.exec(secs[i]))) {
+            var u = absUrl(m[1], base);
+            if (u.indexOf('/oyuncular/') !== -1) continue;
+            var alt = (/alt="([^"]+)"/.exec(m[2]) || /<strong>([^<]+)<\/strong>/.exec(m[2]) || [])[1] || '';
+            items.push({ url: u, title: decodeEntities(alt), slugTitle: u.replace(base, '').replace(/^\/+|\/+$/g, '').replace(/\/izle$/, '').split('/').pop().replace(/-/g, ' ') });
+          }
+        }
+        var hit = pickBest(items, queries, null, 0.7);
+        if (hit) found = hit.url;
+      }
+      if (!found) continue;
+      var target = found;
+      if (isTv && !/\/bolum\/\d+/.test(found)) {
+        var bl = await ctx.http.get(found.replace(/\/+$/, '').replace(/\/izle$/, '') + '/bolumler', { headers: hfcHeaders(base + '/') });
+        target = null;
+        if (bl && bl.status < 400) {
+          var sel = (/<select[^>]*id="video-finder-changer"[^>]*>([\s\S]*?)<\/select>/i.exec(bl.text) || [])[1] || bl.text;
+          var ore = /<option[^>]*>/gi;
+          var om;
+          while ((om = ore.exec(sel)) && !target) {
+            var val = parseInt((/value="(\d+)"/.exec(om[0]) || [])[1], 10);
+            var tgt = (/data-target="([^"]+)"/.exec(om[0]) || [])[1];
+            if (tgt && val === n) target = absUrl(tgt, base);
+          }
+        }
+        if (!target) continue;
+      }
+      var ep = await ctx.http.get(target, { headers: hfcHeaders(base + '/') });
+      var vid = ep && /data-video-id="([^"]+)"/.exec(ep.text);
+      if (!vid) continue;
+      try {
+        var st = await ctx.http.postForm(base + '/ajax/stream', { video_id: vid[1] }, { headers: { Referer: target } });
+        var master = String((JSON.parse(st.text) || {}).video_url || '').replace(/\\\//g, '/');
+        if (/^https?:/i.test(master)) return channelStream(ctx, 'NOW', master, base + '/');
+      } catch (e) { /* akış yok */ }
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(nowtv);
+
+// ---- DMAX ----
+// Ana sayfadaki program kartları → program sayfası "-S-sezon-E-bolum" → data-video-code → DYG (Publisher 27)
+// ya da /player/info?referenceId= flavors.
+
+var dmax = {
+  id: 'dmax',
+  name: 'DMAX',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!(req.mediaType === 'tv' || req.mediaType === 'series')) return [];
+    var se = parseInt(req.season, 10);
+    var ep = parseInt(req.episode, 10);
+    var bases = candidates(ctx.config, 'dmax');
+    var queries = queryVariants(req.details || {});
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b].replace(/\/+$/, '');
+      var home = await ctx.http.get(base + '/', { headers: hfcHeaders(base + '/') });
+      if (!home || home.status >= 400) continue;
+      var parts = home.text.split('data-type="program"');
+      var items = [];
+      for (var i = 1; i < parts.length; i += 1) {
+        var seg = parts[i].slice(0, 900);
+        var href = (/href="(https?:\/\/[^"?#]+)"/.exec(seg) || [])[1];
+        var alt = (/alt="([^"]*)"/.exec(seg) || [])[1];
+        if (href && href.indexOf(base.replace(/^https?:\/\//, '')) !== -1) items.push({ url: href, title: decodeEntities(alt || ''), slugTitle: href.split('/').pop().replace(/-/g, ' ') });
+      }
+      var hit = pickBest(items, queries, null, 0.7);
+      if (!hit) continue;
+      var prog = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!prog || prog.status >= 400) continue;
+      var re = /href="([^"]*\/(\d+)-sezon-(\d+)-bolum[^"]*)"/g;
+      var m;
+      var target = null;
+      while ((m = re.exec(prog.text))) {
+        if (parseInt(m[2], 10) === se && parseInt(m[3], 10) === ep) { target = absUrl(m[1], base); break; }
+      }
+      if (!target) continue;
+      var page = await ctx.http.get(target, { headers: hfcHeaders(hit.url) });
+      var code = page && /data-video-code="([^"]+)"/.exec(page.text);
+      if (!code) continue;
+      var master = await dygMaster(ctx, 27, code[1], target);
+      if (!master) {
+        try {
+          var info = await ctx.http.get(base + '/player/info?referenceId=' + encodeURIComponent(code[1]), { headers: { Referer: target } });
+          var vData = (JSON.parse(info.text).video || {}).data || {};
+          var alt2 = parseInt(vData.main_publisher_id, 10) || 0;
+          if (alt2 > 0 && alt2 !== 27) master = await dygMaster(ctx, alt2, code[1], target);
+          if (!master) {
+            var f = vData.flavors || {};
+            var fu = String(f.hls || (f['0'] && f['0'].file_url_1) || '');
+            if (/^https?:/i.test(fu) && !/geoblock/i.test(fu)) master = fu;
+          }
+        } catch (e) { /* bilgi yok */ }
+      }
+      if (master) return channelStream(ctx, 'DMAX', master, base + '/');
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(dmax);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -6598,6 +6963,11 @@ module.exports = {
     kultfilmler: kultfilmler,
     sezonlukdizi: sezonlukdizi,
     tvdiziler: tvdiziler,
+    trt1: trt1,
+    tv8: tv8,
+    startv: startv,
+    nowtv: nowtv,
+    dmax: dmax,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,

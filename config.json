@@ -713,6 +713,41 @@
       "domains": [
         "https://hdultraizle.com"
       ]
+    },
+    "trt1": {
+      "enabled": true,
+      "priority": 97,
+      "domains": [
+        "https://www.trt1.com.tr"
+      ]
+    },
+    "tv8": {
+      "enabled": true,
+      "priority": 98,
+      "domains": [
+        "https://www.tv8.com.tr"
+      ]
+    },
+    "startv": {
+      "enabled": true,
+      "priority": 99,
+      "domains": [
+        "https://www.startv.com.tr"
+      ]
+    },
+    "nowtv": {
+      "enabled": true,
+      "priority": 100,
+      "domains": [
+        "https://www.nowtv.com.tr"
+      ]
+    },
+    "dmax": {
+      "enabled": true,
+      "priority": 101,
+      "domains": [
+        "https://www.dmax.com.tr"
+      ]
     }
   }
 }
