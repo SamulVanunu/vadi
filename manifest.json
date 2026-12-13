@@ -1,0 +1,52 @@
+{
+  "name": "Türkçe Kaynaklar",
+  "version": "0.4.1",
+  "description": "Türkçe ve Türkçe dışı (İngilizce/çok dilli) film ve dizi kaynakları",
+  "scrapers": [
+    {
+      "id": "turkce",
+      "name": "Türkçe Kaynaklar",
+      "description": "Türkçe film/dizi kaynakları",
+      "version": "0.4.1",
+      "author": "SamulVanunu",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/turkce.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "hls",
+        "mp4"
+      ],
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "global",
+      "name": "Global Kaynaklar",
+      "description": "Türkçe dışı film/dizi kaynakları (İngilizce/çok dilli, kamu malı filmler) + OpenSubtitles altyazı",
+      "version": "0.4.1",
+      "author": "SamulVanunu",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/global.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "hls",
+        "mp4",
+        "mkv"
+      ],
+      "logo": "",
+      "contentLanguage": [
+        "en"
+      ]
+    }
+  ]
+}

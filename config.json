@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "tmdbApiKey": "",
+  "sources": {
+    "hdfilmcehennemi": {
+      "enabled": true,
+      "priority": 1,
+      "domains": [
+        "https://www.hdfilmcehennemi.land",
+        "https://www.hdfilmcehennemi2.biz"
+      ]
+    },
+    "diziyou": {
+      "enabled": true,
+      "priority": 2,
+      "domains": [
+        "https://diziyou.net",
+        "https://www.diziyou.love"
+      ]
+    },
+    "hdfilmdelisi": {
+      "enabled": true,
+      "priority": 3,
+      "domains": [
+        "https://hdfilmdelisi1.com"
+      ],
+      "embed": [
+        "https://ha.vixolity.com"
+      ]
+    },
+    "dizibak": {
+      "enabled": true,
+      "priority": 4,
+      "domains": [
+        "https://dizibak.net"
+      ],
+      "player": [
+        "https://player.dizibak.net"
+      ]
+    },
+    "filmmodu": {
+      "enabled": true,
+      "priority": 5,
+      "domains": [
+        "https://filmmodu.live"
+      ],
+      "player": [
+        "https://play2.pilavyerplay.top"
+      ]
+    },
+    "ddizibox": {
+      "enabled": true,
+      "priority": 6,
+      "domains": [
+        "https://ddizibox.org"
+      ],
+      "player": [
+        "https://play2.pilavyerplay.top"
+      ]
+    },
+    "setfilmizle": {
+      "enabled": true,
+      "priority": 7,
+      "domains": [
+        "https://www.setfilmizle.ltd"
+      ]
+    },
+    "hdfilmizle": {
+      "enabled": true,
+      "priority": 8,
+      "domains": [
+        "https://www.hdfilmizle.best"
+      ]
+    },
+    "dizifilmizle": {
+      "enabled": true,
+      "priority": 9,
+      "domains": [
+        "https://dizifilmizle.to"
+      ]
+    },
+    "ddizi": {
+      "enabled": true,
+      "priority": 10,
+      "domains": [
+        "https://www.ddizi.tel"
+      ]
+    }
+  }
+}
