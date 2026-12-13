@@ -325,7 +325,10 @@ async function tmdbDetails(ctx, tmdbId, mediaType) {
       title: baslik,
       originalTitle: isTv ? data.original_name : data.original_title,
       year: yearOf(isTv ? data.first_air_date : data.release_date),
-      imdbId: (data.external_ids && data.external_ids.imdb_id) || data.imdb_id || null
+      imdbId: (data.external_ids && data.external_ids.imdb_id) || data.imdb_id || null,
+      // Anime/çizgi film kaynaklarının yalnız ilgili yapımlarda çalışması için.
+      genreIds: Array.isArray(data.genres) ? data.genres.map(function (g) { return g && g.id; }) : undefined,
+      originalLanguage: data.original_language || null
     };
     // Mutlak bölüm numarası kullanan kaynaklar (kanal siteleri) için.
     if (isTv && Array.isArray(data.seasons)) {
@@ -589,7 +592,21 @@ var DEFAULT_CONFIG = {
     minikacocuk: { enabled: true, priority: 103, domains: ['https://www.minikacocuk.com.tr'] },
     minikago: { enabled: true, priority: 104, domains: ['https://www.minikago.com.tr'] },
     tlctr: { enabled: true, priority: 105, domains: ['https://www.tlctv.com.tr'] },
-    izle7: { enabled: true, priority: 106, domains: ['https://www.izle7.com'] }
+    izle7: { enabled: true, priority: 106, domains: ['https://www.izle7.com'] },
+    aniarsiv: { enabled: true, priority: 107, domains: ['https://aniarsiv.com'] },
+    animecix: { enabled: true, priority: 108, domains: ['https://animecix.tv'] },
+    animeler: { enabled: true, priority: 109, domains: ['https://animeler.live'] },
+    animetr: { enabled: true, priority: 110, domains: ['https://animetr.co'] },
+    animexe: { enabled: true, priority: 111, domains: ['https://animexe.com'] },
+    turkanime: { enabled: true, priority: 112, domains: ['https://turkanime.info'] },
+    onepacetr: { enabled: true, priority: 113, domains: ['https://onepacetr.net'] },
+    sonanime: { enabled: true, priority: 114, domains: ['https://sonanime.com'] },
+    openanime: { enabled: true, priority: 115, domains: ['https://openani.me'] },
+    cizgimax: { enabled: true, priority: 116, domains: ['https://cizgimax.online'] },
+    cizgisite: { enabled: true, priority: 117, domains: ['https://www.cizgi.site'] },
+    turkcecizgi: { enabled: true, priority: 118, domains: ['https://turkcecizgifilmarsivi.online'] },
+    turkceanime: { enabled: true, priority: 119, domains: ['https://turkceanime.com'] },
+    turkanimetv: { enabled: true, priority: 120, domains: ['https://turkanime.live'] }
   }
 };
 
@@ -7230,6 +7247,1369 @@ var izle7 = {
 
 ADAPTERS.push(izle7);
 
+// ===== Parti 6: anime ve çizgi film siteleri =====
+
+// ---- ortak anime yardımcıları ----
+
+function sha256Bytes(bytes) {
+  var w = sha256Words(bytes);
+  var out = [];
+  for (var i = 0; i < w.length; i += 1) out.push((w[i] >>> 24) & 255, (w[i] >>> 16) & 255, (w[i] >>> 8) & 255, w[i] & 255);
+  return out;
+}
+
+function bytesHex(bytes) {
+  var s = '';
+  for (var i = 0; i < bytes.length; i += 1) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16);
+  return s;
+}
+
+function hmacSha256(key, message) {
+  var k = key.slice();
+  if (k.length > 64) k = sha256Bytes(k);
+  while (k.length < 64) k.push(0);
+  var inner = [];
+  var outer = [];
+  for (var i = 0; i < 64; i += 1) { inner.push(k[i] ^ 0x36); outer.push(k[i] ^ 0x5c); }
+  return sha256Bytes(outer.concat(sha256Bytes(inner.concat(message))));
+}
+
+var B64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+function base64Encode(bytes) {
+  var out = '';
+  for (var i = 0; i < bytes.length; i += 3) {
+    var b1 = i + 1 < bytes.length;
+    var b2 = i + 2 < bytes.length;
+    var n = (bytes[i] << 16) | ((b1 ? bytes[i + 1] : 0) << 8) | (b2 ? bytes[i + 2] : 0);
+    out += B64_CHARS.charAt((n >> 18) & 63) + B64_CHARS.charAt((n >> 12) & 63) +
+      (b1 ? B64_CHARS.charAt((n >> 6) & 63) : '=') + (b2 ? B64_CHARS.charAt(n & 63) : '=');
+  }
+  return out;
+}
+
+// Anime aramaları için başlıklar (TMDB + Cinemeta İngilizce adı) ve mutlak bölüm numarası.
+// Aynı istek içindeki tüm anime adaptörleri tek sonucu paylaşır.
+function animeInfo(ctx, req) {
+  if (req._anime) return req._anime;
+  req._anime = (async function () {
+    var d = req.details || {};
+    var isTv = req.mediaType === 'tv' || req.mediaType === 'series';
+    var queries = queryVariants(d);
+    var absEp = isTv ? absEpisode(req) : null;
+    if (d.imdbId) {
+      try {
+        var r = await ctx.http.get('https://v3-cinemeta.strem.io/meta/' + (isTv ? 'series' : 'movie') + '/' + d.imdbId + '.json', { timeoutMs: 8000 });
+        var meta = (JSON.parse(r.text) || {}).meta || {};
+        var name = String(meta.name || '').trim();
+        if (name && queries.indexOf(name) === -1) queries.unshift(name);
+        if (isTv) {
+          var vids = (meta.videos || []).filter(function (v) { return v && Number(v.season) > 0; });
+          vids.sort(function (a, b) { return (Number(a.season) - Number(b.season)) || (Number(a.episode || a.number) - Number(b.episode || b.number)); });
+          for (var i = 0; i < vids.length; i += 1) {
+            if (Number(vids[i].season) === parseInt(req.season, 10) && Number(vids[i].episode || vids[i].number) === parseInt(req.episode, 10)) { absEp = i + 1; break; }
+          }
+        }
+      } catch (e) { /* yalnız TMDB başlıkları */ }
+    }
+    return { queries: queries, absEp: absEp || (parseInt(req.season, 10) === 1 ? parseInt(req.episode, 10) : 0) };
+  })();
+  return req._anime;
+}
+
+// TMDB türü belliyse: anime siteleri yalnız Japon/Çin/Kore animasyonlarında, çizgi film siteleri animasyonlarda çalışır.
+function animeAllowed(req, kind) {
+  var d = req.details || {};
+  if (!Array.isArray(d.genreIds)) return true;
+  if (d.genreIds.indexOf(16) === -1) return false;
+  if (kind === 'anime') return !d.originalLanguage || ['ja', 'zh', 'ko', 'cn'].indexOf(d.originalLanguage) !== -1;
+  return true;
+}
+
+function seasonBonus(text, want) {
+  var t = normalizeTitle(text);
+  var m = /(?:season|sezon)\s*(\d+)|(\d+)\s*(?:nd|rd|th|st|\.)?\s*(?:season|sezon)/.exec(t);
+  if (!m) return 0;
+  return parseInt(m[1] || m[2], 10) === want ? 0.2 : -0.15;
+}
+
+function pickNamed(list, namesOf, queries, min, bonus) {
+  var best = null;
+  var bestScore = 0;
+  (list || []).forEach(function (it) {
+    if (!it) return;
+    var names = (namesOf(it) || []).filter(Boolean);
+    var s = 0;
+    queries.forEach(function (q) {
+      names.forEach(function (n) { s = Math.max(s, titleScore(q, null, decodeEntities(String(n)), null)); });
+    });
+    if (s < (min || 0.75)) return;
+    s += bonus ? bonus(it) : 0;
+    if (s > bestScore) { bestScore = s; best = it; }
+  });
+  return best;
+}
+
+function animeEpisodeOrder(want, wantEp, absEp, seasonSpecific) {
+  var list = (seasonSpecific || want === 1) ? [wantEp, absEp] : [absEp, wantEp];
+  return list.filter(function (x, i, a) { return x > 0 && a.indexOf(x) === i; });
+}
+
+var TAU_BASE = 'https://tau-video.xyz';
+
+async function tauStreams(ctx, embedOrKey, site, label, referer) {
+  var key = (/\/embed\/([^/?#]+)/.exec(String(embedOrKey)) || [])[1] || (/^[\w-]+$/.test(String(embedOrKey)) ? String(embedOrKey) : null);
+  if (!key) return [];
+  try {
+    var r = await ctx.http.get(TAU_BASE + '/api/video/' + encodeURIComponent(key), { headers: { Referer: referer || TAU_BASE + '/' } });
+    var urls = (JSON.parse(r.text) || {}).urls || [];
+    var out = [];
+    urls.forEach(function (row) {
+      var u = String((row && row.url) || '').trim();
+      if (!/^https?:/i.test(u)) return;
+      var q = (/(\d{3,4})p?/i.exec(String(row.label || '')) || [])[1];
+      out.push(fileStream(u, { 'User-Agent': DEFAULT_UA, 'Referer': referer || TAU_BASE + '/' }, { site: site, audio: label, quality: q ? q + 'p' : undefined }));
+    });
+    return out;
+  } catch (e) { return []; }
+}
+
+// FirePlayer türü (anizmplayer, /video/<hash>): POST /player/index.php?do=getVideo → videoSource / securedLink.
+async function fireVideo(ctx, embed, referer, site, label) {
+  var clean = String(embed).split('?')[0].replace(/\/+$/, '');
+  var hash = (/\/video\/([A-Za-z0-9]+)/.exec(clean) || [])[1] || clean.split('/').pop();
+  var origin = urlOrigin(clean);
+  if (!hash || !origin) return [];
+  try {
+    var r = await ctx.http.postForm(origin + '/player/index.php?data=' + encodeURIComponent(hash) + '&do=getVideo', { hash: hash, r: referer || origin + '/' }, {
+      headers: { Referer: embed, Origin: origin, 'X-Requested-With': 'XMLHttpRequest' }
+    });
+    var data = JSON.parse(r.text) || {};
+    var link = String(data.videoSource || data.securedLink || '').replace(/\\\//g, '/').trim();
+    if (!/^https?:/i.test(link)) return [];
+    var headers = { 'User-Agent': DEFAULT_UA, 'Referer': origin + '/', 'Accept': '*/*' };
+    if (/\.m3u8|master\.txt/i.test(link) || data.hls) return hlsStream(ctx, link, headers, { site: site, audio: label });
+    return [fileStream(link, headers, { site: site, audio: label })];
+  } catch (e) { return []; }
+}
+
+async function vkStreams(ctx, frame, referer, site, label) {
+  var target = String(frame).replace('vkvideo.ru', 'vk.com');
+  try {
+    var page = await ctx.http.get(target, { headers: hfcHeaders(referer) });
+    var html = page.text;
+    var out = [];
+    var seen = {};
+    var push = function (key, u) {
+      if (!/^https?:/i.test(u) || seen[u] || (!/^mp4_/.test(key) && !/^hls/.test(key))) return;
+      seen[u] = true;
+      var q = (/mp4_(\d+)/.exec(key) || [])[1];
+      out.push(fileStream(u, { 'User-Agent': DEFAULT_UA, 'Referer': target }, { site: site, audio: label, quality: q ? q + 'p' : undefined, kind: /^hls/.test(key) ? 'hls' : undefined }));
+    };
+    var re = /"(mp4_\d+|hls|hls_fmp4)"\s*:\s*"(https?:[^"]+)"/g;
+    var m;
+    while ((m = re.exec(html))) push(m[1], m[2].replace(/\\\\\//g, '/').replace(/\\\//g, '/').replace(/\\u0026/g, '&'));
+    if (out.length) return out.reverse();
+    var oid = (/[?&]oid=(-?\d+)/.exec(target) || [])[1];
+    var vid = (/[?&]id=(\d+)/.exec(target) || [])[1];
+    var hash = (/[?&]hash=([0-9a-fA-F]+)/.exec(target) || [])[1] || '';
+    var tok = (/access_token"\s*:\s*"(anonym\.[^"]+)"/.exec(html) || [])[1];
+    if (!oid || !vid || !tok) return [];
+    var api = await ctx.http.postForm('https://api.vk.com/method/video.getEmbed?v=5.289&client_id=6287487',
+      { owner_id: oid, video_id: vid, hash: hash, access_token: tok }, { headers: { Origin: 'https://vk.com', Referer: 'https://vk.com/' } });
+    var files = ((((JSON.parse(api.text) || {}).response) || {}).video || {}).files || {};
+    Object.keys(files).forEach(function (k) { push(k, String(files[k] || '')); });
+    return out.reverse();
+  } catch (e) { return []; }
+}
+
+async function gdriveStream(ctx, url, site, label) {
+  var id = (/\/file\/d\/([A-Za-z0-9_-]+)/.exec(url) || /[?&]id=([A-Za-z0-9_-]+)/.exec(url) || [])[1];
+  if (!id) return [];
+  var dl = 'https://drive.usercontent.google.com/download?id=' + id + '&export=download&confirm=t';
+  try {
+    var r = await ctx.http.get(dl, { headers: { Range: 'bytes=0-0' }, timeoutMs: 8000 });
+    if (!r || (r.status !== 200 && r.status !== 206) || /^\s*</.test(r.text)) return [];
+  } catch (e) { return []; }
+  return [fileStream(dl, { 'User-Agent': DEFAULT_UA, 'Referer': 'https://drive.google.com/' }, { site: site, audio: label })];
+}
+
+async function makiseStreams(ctx, embed, site, label) {
+  var id = (/makisekurisu\.site\/embed\/([^/?#]+)/.exec(embed) || /makisekurisu\.site\/([^/?#]+)/.exec(embed) || [])[1];
+  if (!id) return [];
+  try {
+    var r = await ctx.http.get('https://makisekurisu.site/api/player/v1/videos/' + encodeURIComponent(id), { headers: { Referer: embed, Accept: 'application/json' } });
+    var master = (JSON.parse(r.text) || {}).master;
+    if (!/^https?:/i.test(master || '')) return [];
+    return hlsStream(ctx, master, { 'User-Agent': DEFAULT_UA, 'Referer': embed }, { site: site, audio: label });
+  } catch (e) { return []; }
+}
+
+async function pageM3u8(ctx, url, referer, streamReferer, site, label) {
+  try {
+    var r = await ctx.http.get(url, { headers: hfcHeaders(referer) });
+    var m = /https?:\/\/[^"'\s<>\\]+\.m3u8[^"'\s<>\\]*/.exec(String(r.text || '').replace(/\\u0026/g, '&').replace(/\\\//g, '/'));
+    if (!m) return [];
+    return [fileStream(m[0].replace(/&amp;/g, '&'), { 'User-Agent': DEFAULT_UA, 'Referer': streamReferer || url }, { site: site, audio: label, kind: 'hls' })];
+  } catch (e) { return []; }
+}
+
+// Anime sitelerinde görülen oynatıcıları çözer; tanımadıklarını ortak gömme çözücüsüne bırakır.
+async function animeEmbed(ctx, url, referer, site, label) {
+  url = decodeEntities(String(url || '').trim());
+  if (url.indexOf('//') === 0) url = 'https:' + url;
+  if (!/^https?:/i.test(url)) return [];
+  if (/tau-video\./i.test(url)) return tauStreams(ctx, url, site, label, url);
+  if (/makisekurisu\.site/i.test(url)) return makiseStreams(ctx, url, site, label);
+  if (/drive\.google\.com|drive\.usercontent/i.test(url)) return gdriveStream(ctx, url, site, label);
+  if (/vk\.com\/video_ext|vkvideo\.ru|video_ext\.php/i.test(url)) return vkStreams(ctx, url, referer, site, label);
+  if (/dzen\.ru\//i.test(url)) return pageM3u8(ctx, url, referer, 'https://dzen.ru/', site, label);
+  if (/nuvorel\./i.test(url)) return pageM3u8(ctx, url, referer, url, site, label);
+  var pd = /pixeldrain\.com\/(?:u|e|file|api\/file)\/([A-Za-z0-9_-]+)/i.exec(url);
+  if (pd) return [fileStream('https://pixeldrain.com/api/file/' + pd[1], { 'User-Agent': DEFAULT_UA, 'Referer': url }, { site: site, audio: label, kind: 'mp4' })];
+  if (/anizmplayer\./i.test(url) || (/\/video\/[A-Za-z0-9]{8,}/.test(url) && !/sibnet|ok\.ru|vk\.com|dailymotion|mail\.ru/i.test(url))) {
+    var fp = await fireVideo(ctx, url, referer, site, label);
+    if (fp.length) return fp;
+  }
+  return resolveEmbed(ctx, url, { referer: referer, site: site, audio: label });
+}
+
+async function animeEmbedAll(ctx, jobs, limit) {
+  var picked = jobs.slice(0, limit || 6);
+  var settled = await Promise.allSettled(picked.map(function (j) { return typeof j === 'function' ? j() : j; }));
+  var out = [];
+  settled.forEach(function (s) { if (s.status === 'fulfilled' && Array.isArray(s.value)) out = out.concat(s.value); });
+  return dedupeStreams(out);
+}
+
+function animeBase(ctx, id) {
+  return candidates(ctx.config, id).map(function (b) { return b.replace(/\/+$/, ''); });
+}
+
+function animeTv(req) {
+  return req.mediaType === 'tv' || req.mediaType === 'series';
+}
+
+// ---- Aniarşiv ----
+// /api/animes?q= → /api/anime/<slug> (bolumler) → /api/bolum/<slug>: cdn_video MP4 + links (tau / anizmplayer / doğrudan).
+
+var aniarsiv = {
+  id: 'aniarsiv',
+  name: 'Aniarşiv',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'aniarsiv');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && !hit; q += 1) {
+        try {
+          var s = await ctx.http.get(base + '/api/animes?q=' + encodeURIComponent(info.queries[q]), { headers: { Referer: base + '/', Accept: 'application/json' } });
+          hit = pickNamed(((JSON.parse(s.text) || {}).items || []).filter(function (x) { return x && x.slug; }),
+            function (x) { return [x.baslik, x.ingilizce, x.romaji]; }, info.queries, 0.75,
+            function (x) { return want > 1 ? seasonBonus([x.baslik, x.ingilizce, x.slug].join(' '), want) : 0; });
+        } catch (e) { /* sıradaki başlık */ }
+      }
+      if (!hit) continue;
+      var detail;
+      try { detail = JSON.parse((await ctx.http.get(base + '/api/anime/' + encodeURIComponent(hit.slug), { headers: { Referer: base + '/' } })).text) || {}; } catch (e) { continue; }
+      var bolumler = detail.bolumler || [];
+      var specific = seasonBonus([hit.baslik, hit.ingilizce, hit.slug].join(' '), want) > 0;
+      var order = animeEpisodeOrder(want, wantEp, info.absEp, specific);
+      var epSlug = null;
+      for (var o = 0; o < order.length && !epSlug; o += 1) {
+        for (var i = 0; i < bolumler.length; i += 1) {
+          var bl = bolumler[i] || {};
+          if (!bl.slug) continue;
+          var idx = Number(bl.index) || parseInt((/-(\d+)-bolum/.exec(String(bl.slug)) || [])[1], 10) || 0;
+          if (idx === order[o]) { epSlug = bl.slug; break; }
+        }
+      }
+      if (!epSlug) continue;
+      var epPage = base + '/bolum/' + epSlug;
+      var root;
+      try { root = JSON.parse((await ctx.http.get(base + '/api/bolum/' + encodeURIComponent(epSlug), { headers: { Referer: epPage } })).text) || {}; } catch (e) { continue; }
+      var out = [];
+      var cdn = root.cdn_video;
+      if (cdn && !cdn.is_short && /^https?:/i.test(String(cdn.video_url || ''))) {
+        out.push(fileStream(String(cdn.video_url), { 'User-Agent': DEFAULT_UA, 'Referer': base + '/' }, { site: 'Aniarşiv', audio: 'CDN', quality: cdn.height ? cdn.height + 'p' : undefined }));
+      }
+      var jobs = [];
+      (root.links || []).forEach(function (l) {
+        var embed = String((l && l.url) || '').trim();
+        if (!/^https?:/i.test(embed)) return;
+        var tag = [String(l.player || 'Kaynak').trim(), l.fansub ? '(' + String(l.fansub).trim() + ')' : ''].filter(Boolean).join(' ');
+        if (/tau-video\.|anizmplayer\./i.test(embed) || /\.(?:mp4|m3u8)(?:\?|$)/i.test(embed)) {
+          jobs.push(function () {
+            if (/\.(?:mp4|m3u8)(?:\?|$)/i.test(embed)) return [fileStream(embed, { 'User-Agent': DEFAULT_UA, 'Referer': base + '/' }, { site: 'Aniarşiv', audio: tag })];
+            return animeEmbed(ctx, embed, epPage, 'Aniarşiv', tag);
+          });
+        }
+      });
+      out = out.concat(await animeEmbedAll(ctx, jobs, 6));
+      if (out.length) return dedupeStreams(out);
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(aniarsiv);
+
+// ---- AnimeciX ----
+// /secure/search/<ad> → /secure/related-videos (sezon) → bölüm adresi yönlendirmesi /embed/<anahtar> → tau-video API.
+
+var animecix = {
+  id: 'animecix',
+  name: 'AnimeciX',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'animecix');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && !hit; q += 1) {
+        try {
+          var s = await ctx.http.get(base + '/secure/search/' + encodeURIComponent(info.queries[q]) + '?limit=20', { headers: { Referer: base + '/' } });
+          hit = pickNamed(((JSON.parse(s.text) || {}).results || []).filter(function (x) { return x && x.id; }),
+            function (x) { return [x.name, x.name_english, x.name_romanji]; }, info.queries, 0.75);
+        } catch (e) { /* sıradaki başlık */ }
+      }
+      if (!hit) continue;
+      var videos;
+      try {
+        var rv = await ctx.http.get(base + '/secure/related-videos?episode=1&season=' + want + '&videoId=0&titleId=' + encodeURIComponent(hit.id), { headers: { Referer: base + '/' } });
+        videos = (JSON.parse(rv.text) || {}).videos || [];
+      } catch (e) { continue; }
+      var chosen = videos.filter(function (v) { return v && Number(v.season_num) === want && Number(v.episode_num) === wantEp; })[0];
+      if (!chosen || !chosen.url) continue;
+      var path = String(chosen.url);
+      var epUrl = /^https?:/i.test(path) ? path : base + '/' + path.replace(/^\/+/, '');
+      var key = (/\/embed\/([A-Za-z0-9]+)/.exec(epUrl) || [])[1];
+      if (!key) {
+        try {
+          var er = await ctx.http.get(epUrl, { headers: { Referer: base + '/' } });
+          key = (/\/embed\/([A-Za-z0-9]+)/.exec(er.finalUrl || '') || /tau-video\.[a-z]+\/embed\/([A-Za-z0-9]+)/.exec(er.text || '') || [])[1];
+        } catch (e) { /* yönlendirme yok */ }
+      }
+      if (!key) continue;
+      var out = await tauStreams(ctx, key, 'AnimeciX', 'TR Altyazı', TAU_BASE + '/');
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(animecix);
+
+// ---- Animeler ----
+// /filtre?search= (article.mac kartları) → dizi sayfası /bolum-N → bölüm sayfasındaki makisekurisu / ok.ru / mail.ru / vidmoly.
+
+var animeler = {
+  id: 'animeler',
+  name: 'Animeler',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'animeler');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && !hit; q += 1) {
+        var s = await ctx.http.get(base + '/filtre?search=' + encodeURIComponent(info.queries[q]), { headers: hfcHeaders(base + '/') });
+        if (!s || s.status >= 400) continue;
+        var items = [];
+        var re = /<article[^>]*class="mac"([^>]*)>([\s\S]*?)<\/article>/gi;
+        var m;
+        while ((m = re.exec(s.text))) {
+          var href = (/href="([^"]+)"/.exec(m[2]) || [])[1];
+          if (!href || /^\/(?:filtre|genre\/)/.test(href.split('?')[0])) continue;
+          var names = [/data-title-main="([^"]*)"/.exec(m[1]), /data-title-en="([^"]*)"/.exec(m[1]), /data-title-jp="([^"]*)"/.exec(m[1]), /title="([^"]*)"/.exec(m[2])]
+            .map(function (x) { return x ? x[1].replace(/\s+\d+\.\s*B[oö]l[uü]m.*$/i, '').trim() : ''; })
+            .filter(function (x) { return x && !/\b(?:movie|film|ova|special)\b/i.test(x); });
+          items.push({ url: absUrl(href, base), names: names });
+        }
+        hit = pickNamed(items, function (x) { return x.names; }, info.queries, 0.75, function (x) { return want > 1 ? seasonBonus(x.names[0] || '', want) : 0; });
+      }
+      if (!hit) continue;
+      var detail = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!detail || detail.status >= 400) continue;
+      var seriesPath = hit.url.replace(base, '').split('?')[0].replace(/\/+$/, '');
+      var map = {};
+      var er = /href="([^"]*\/bolum-(\d+)[^"]*)"/g;
+      var em;
+      while ((em = er.exec(detail.text))) {
+        if (em[1].indexOf(seriesPath + '/bolum-') === -1) continue;
+        var n = parseInt(em[2], 10);
+        if (!map[n]) map[n] = absUrl(em[1], base);
+      }
+      var specific = seasonBonus(hit.names[0] || '', want) > 0;
+      var epUrl = animeEpisodeOrder(want, wantEp, info.absEp, specific).map(function (x) { return map[x]; }).filter(Boolean)[0];
+      if (!epUrl) continue;
+      var page = await ctx.http.get(epUrl, { headers: hfcHeaders(hit.url) });
+      if (!page || page.status >= 400) continue;
+      var raw = page.text.replace(/\\\//g, '/').replace(/\\"/g, '"');
+      var jobs = [];
+      var seen = {};
+      var add = function (u) { if (!seen[u]) { seen[u] = true; jobs.push(function () { return animeEmbed(ctx, u, epUrl, 'Animeler', 'TR Altyazı'); }); } };
+      var pats = [
+        /https?:\/\/makisekurisu\.site\/embed\/[^"'\s<>\\]+/g,
+        /https?:\/\/(?:www\.)?(?:ok\.ru|odnoklassniki\.ru)\/videoembed\/\d+/g,
+        /https?:\/\/my\.mail\.ru\/video\/embed\/\d+/g,
+        /https?:\/\/(?:www\.)?vidmoly\.[a-z]+\/embed-[^"'\s<>\\]+/g
+      ];
+      pats.forEach(function (p) { var x; while ((x = p.exec(raw))) add(x[0]); });
+      var out = await animeEmbedAll(ctx, jobs, 8);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(animeler);
+
+// ---- AnimeTR ----
+// /seriler?title= (anime-card) → dizi sayfası /bolum-N → #epspage-data JSON (fansubs[].players[]) → oynatıcılar.
+
+var animetr = {
+  id: 'animetr',
+  name: 'AnimeTR',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'animetr');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var seriesUrl = null;
+      var detailHtml = null;
+      for (var q = 0; q < info.queries.length && !seriesUrl; q += 1) {
+        var s = await ctx.http.get(base + '/seriler?title=' + encodeURIComponent(info.queries[q]), { headers: hfcHeaders(base + '/') });
+        if (!s || s.status >= 400) continue;
+        var cards = [];
+        var re = /<a[^>]+href="([^"]+)"[^>]*class="[^"]*anime-card[^"]*"[\s\S]*?(?:aria-label="([^"]*)"|alt="([^"]*)")[\s\S]*?<\/a>/gi;
+        var m;
+        while ((m = re.exec(s.text))) {
+          var label = (/<[^>]*class="[^"]*seri-title[^"]*"[^>]*>([^<]+)/.exec(m[0]) || [])[1] || m[2] || m[3] || '';
+          cards.push({ url: absUrl(m[1], base), title: label });
+        }
+        var hit = pickNamed(cards, function (x) { return [x.title]; }, info.queries, 0.75, function (x) {
+          var sm = /-(\d+)-sezon(?:[/?#]|$)/.exec(x.url);
+          var ps = sm ? parseInt(sm[1], 10) : 1;
+          return ps === want ? 0.25 : (want > 1 ? -0.2 : 0);
+        });
+        if (hit) { seriesUrl = hit.url; continue; }
+        for (var c = 0; c < cards.length && c < 3 && !seriesUrl; c += 1) {
+          var det = await ctx.http.get(cards[c].url, { headers: hfcHeaders(base + '/') });
+          if (!det || det.status >= 400) continue;
+          var kw = ((/<meta[^>]+name="keywords"[^>]+content="([^"]+)"/i.exec(det.text) || [])[1] || '').split(',').map(function (x) { return x.replace(/\s+izle\s*$/i, '').trim(); });
+          kw.push(stripTags((/<h1[^>]*>([^<]+)<\/h1>/i.exec(det.text) || [])[1] || ''));
+          if (pickNamed([{ url: cards[c].url }], function () { return kw; }, info.queries, 0.95)) { seriesUrl = cards[c].url; detailHtml = det.text; }
+        }
+      }
+      if (!seriesUrl) continue;
+      if (!detailHtml) {
+        var d = await ctx.http.get(seriesUrl, { headers: hfcHeaders(base + '/') });
+        if (!d || d.status >= 400) continue;
+        detailHtml = d.text;
+      }
+      var map = {};
+      var er = /href="([^"]*\/bolum-(\d+)[^"]*)"/g;
+      var em;
+      while ((em = er.exec(detailHtml))) { var n = parseInt(em[2], 10); if (!map[n]) map[n] = absUrl(em[1], base); }
+      var specific = /-(\d+)-sezon(?:[/?#]|$)/.test(seriesUrl);
+      var epUrl = animeEpisodeOrder(want, wantEp, info.absEp, specific).map(function (x) { return map[x]; }).filter(Boolean)[0];
+      if (!epUrl) continue;
+      var page = await ctx.http.get(epUrl, { headers: hfcHeaders(seriesUrl) });
+      var rawJson = page && (/<script type="application\/json" id="epspage-data">([\s\S]*?)<\/script>/.exec(page.text) || [])[1];
+      if (!rawJson) continue;
+      var root;
+      try { root = JSON.parse(rawJson) || {}; } catch (e) { continue; }
+      var jobs = [];
+      var seen = {};
+      (root.fansubs || []).forEach(function (fs) {
+        ((fs && fs.players) || []).forEach(function (p) {
+          if (!p || p.embeddable === false) return;
+          var embed = String(p.embed_url || p.original_url || '').trim();
+          if (!/^https?:/i.test(embed) || seen[embed]) return;
+          seen[embed] = true;
+          var label = [String(p.provider || 'Kaynak').trim(), fs.name ? '(' + String(fs.name).trim() + ')' : ''].filter(Boolean).join(' ');
+          jobs.push(function () {
+            if (/\.(?:mp4|m3u8)(?:\?|$)/i.test(embed)) return [fileStream(embed, { 'User-Agent': DEFAULT_UA, 'Referer': epUrl }, { site: 'AnimeTR', audio: label })];
+            return animeEmbed(ctx, embed, base + '/', 'AnimeTR', label);
+          });
+        });
+      });
+      var out = await animeEmbedAll(ctx, jobs, 8);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(animetr);
+
+// ---- Animexe ----
+// /search/suggest?q= → /anime/<slug> (/watch/<slug>/S/E bağlantıları) → izleme sayfası VIDEO_SOURCES + SUBS dizileri.
+
+var animexe = {
+  id: 'animexe',
+  name: 'Animexe',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var isTv = animeTv(req);
+    var want = isTv ? (parseInt(req.season, 10) || 1) : 1;
+    var wantEp = isTv ? (parseInt(req.episode, 10) || 1) : 1;
+    var bases = animeBase(ctx, 'animexe');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && !hit; q += 1) {
+        try {
+          var s = await ctx.http.get(base + '/search/suggest?q=' + encodeURIComponent(info.queries[q]), { headers: { Referer: base + '/' } });
+          hit = pickNamed(((JSON.parse(s.text) || {}).results || []).filter(function (x) { return x && String(x.slug || '').trim(); }),
+            function (x) { return [x.title, x.title_en]; }, info.queries, 0.8);
+        } catch (e) { /* sıradaki başlık */ }
+      }
+      if (!hit) continue;
+      var slug = String(hit.slug).trim();
+      var detail = await ctx.http.get(base + '/anime/' + slug, { headers: { Referer: base + '/' } });
+      if (!detail || detail.status >= 400) continue;
+      var esc = slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var pairs = [];
+      var wr = new RegExp('/watch/' + esc + '/(\\d+)/(\\d+)', 'g');
+      var wm;
+      while ((wm = wr.exec(detail.text))) pairs.push([parseInt(wm[1], 10), parseInt(wm[2], 10)]);
+      var pair = pairs.filter(function (p) { return p[0] === want && p[1] === wantEp; })[0] || (pairs.length === 1 && wantEp === 1 ? pairs[0] : null);
+      if (!pair) continue;
+      var watchUrl = base + '/watch/' + slug + '/' + pair[0] + '/' + pair[1];
+      var page = await ctx.http.get(watchUrl, { headers: { Referer: base + '/anime/' + slug } });
+      if (!page || page.status >= 400) continue;
+      var subs = [];
+      (jsonAfter(page.text, 'const SUBS =', '[') || []).forEach(function (row, i) {
+        var u = String((row && row.url) || '').trim();
+        if (!u) return;
+        var lang = subLangCode(String(row.lang || '') + ' ' + String(row.label || ''));
+        subs.push({ id: 'ax' + i, url: absUrl(u, base), language: lang, name: String(row.label || (lang === 'en' ? 'İngilizce' : 'Türkçe')) });
+      });
+      subs.sort(function (a, b2) { return (a.language === 'tr' ? 0 : 1) - (b2.language === 'tr' ? 0 : 1); });
+      var cands = [];
+      (jsonAfter(page.text, 'const VIDEO_SOURCES =', '[') || []).forEach(function (row, j) {
+        var rawU = String((row && row.url) || '').trim();
+        if (!rawU) return;
+        var real = '';
+        var um = /[?&]u=([^&#]+)/.exec(rawU);
+        if (um) { try { real = base64Latin1(decodeURIComponent(um[1]).replace(/-/g, '+').replace(/_/g, '/')); } catch (e) { real = ''; } }
+        var rm = /(?:^|[\/._-])(2160|1440|1080|720|480|360)p(?=$|[\/._-])/i.exec(real) || /\b(2160|1440|1080|720|480|360)p?\b/i.exec(String(row.quality || row.label || ''));
+        var res = rm ? parseInt(rm[1], 10) : 0;
+        var dub = /(?:^|[\/._-])(?:tr[-_]?dub|turkce[-_]?dub|dublaj)(?=$|[\/._-])/i.test(real);
+        var enDub = /(?:^|[\/._-])(?:en[-_]?dub|eng[-_]?dub)(?=$|[\/._-])/i.test(real);
+        cands.push({ res: res, dub: dub, enDub: enDub, idx: j, url: absUrl(rawU, base), hls: /(?:\.m3u8|\/m3u8(?:\?|\/|$))/i.test(real) });
+      });
+      if (cands.some(function (c) { return !c.enDub; })) cands = cands.filter(function (c) { return !c.enDub; });
+      cands.sort(function (a, c) { return (c.res - a.res) || (a.idx - c.idx); });
+      var out = [];
+      var seenKey = {};
+      cands.forEach(function (c) {
+        var k = c.res + ':' + (c.dub ? 1 : 0);
+        if (seenKey[k]) return;
+        seenKey[k] = true;
+        out.push(fileStream(c.url, { 'User-Agent': DEFAULT_UA, 'Referer': base + '/' }, {
+          site: 'Animexe', audio: c.dub ? 'TR Dublaj' : 'TR Altyazı', quality: c.res ? c.res + 'p' : undefined,
+          kind: c.hls ? 'hls' : 'mp4', subtitles: subs.slice(0, 4)
+        }));
+      });
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(animexe);
+
+// ---- TürkAnime (turkanime.info) ----
+// /arama?q= (v3-catalog-card) → bölüm ızgarası → data-episode-id + çevirmenler →
+// /bolum/<id>/cevirmen/<id> (videolar) → /player/<id> yönlendirmesi → anizmplayer / puffytr / ok.ru / vidmoly.
+
+var turkanime = {
+  id: 'turkanime',
+  name: 'TürkAnime',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'turkanime');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && !hit; q += 1) {
+        var s = await ctx.http.get(base + '/arama?q=' + encodeURIComponent(info.queries[q]), { headers: hfcHeaders(base + '/') });
+        if (!s || s.status >= 400) continue;
+        var cards = [];
+        var re = /<article class="v3-catalog-card">([\s\S]*?)<\/article>/gi;
+        var m;
+        while ((m = re.exec(s.text))) {
+          var href = (/<a[^>]+class="[^"]*v3-catalog-poster[^"]*"[^>]+href="([^"]+)"/.exec(m[1]) || [])[1];
+          var label = (/<h2[^>]*>\s*<a[^>]+>([^<]+)<\/a>/.exec(m[1]) || [])[1];
+          if (href && label) cards.push({ url: absUrl(href, base), title: label });
+        }
+        hit = pickNamed(cards, function (x) { return [x.title]; }, info.queries, 0.75, function (x) { return want > 1 ? seasonBonus(x.title, want) : 0; });
+      }
+      if (!hit) continue;
+      var detail = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!detail || detail.status >= 400) continue;
+      var grid = (/class="v3-anime-episode-grid"([\s\S]*?)<\/div>\s*<\/section>/.exec(detail.text) || [])[1] || detail.text;
+      var map = {};
+      var ar = /<a[^>]+href="([^"]+)"[^>]*>/gi;
+      var am;
+      while ((am = ar.exec(grid))) {
+        var num = parseInt((/data-episode-number="(\d+)"/.exec(am[0]) || /-(\d+)-bolum/.exec(am[1]) || [])[1], 10);
+        if (num > 0 && !map[num]) map[num] = absUrl(am[1], base);
+      }
+      var epUrl = animeEpisodeOrder(want, wantEp, info.absEp, seasonBonus(hit.title, want) > 0).map(function (x) { return map[x]; }).filter(Boolean)[0];
+      if (!epUrl) continue;
+      var ep = await ctx.http.get(epUrl, { headers: hfcHeaders(hit.url) });
+      var episodeId = ep && (/data-episode-id="(\d+)"/.exec(ep.text) || [])[1];
+      if (!episodeId) continue;
+      var trs = [];
+      var tre = /<button[^>]+data-v3-translator[^>]*>/gi;
+      var tm;
+      while ((tm = tre.exec(ep.text)) && trs.length < 2) {
+        var tid = (/data-translator-id="(\d+)"/.exec(tm[0]) || [])[1];
+        if (!tid || trs.some(function (t) { return t.id === tid; })) continue;
+        var tname = ((/title="([^"]*)"/.exec(tm[0]) || [])[1] || '').trim();
+        trs.push({ id: tid, name: tname === '-' ? '' : decodeEntities(tname) });
+      }
+      var perTr = await Promise.all(trs.map(async function (tr) {
+        try {
+          var r = await ctx.http.get(base + '/bolum/' + episodeId + '/cevirmen/' + tr.id, { headers: { Referer: epUrl, 'X-Requested-With': 'XMLHttpRequest' } });
+          return ((JSON.parse(r.text) || {}).videos || []).filter(function (v) { return v && v.id; }).slice(0, 4).map(function (v) {
+            var sn = String(v.name || 'Video').trim();
+            return { id: v.id, label: tr.name ? sn + ' · ' + tr.name : sn };
+          });
+        } catch (e) { return []; }
+      }));
+      var mirrors = [];
+      for (var rank = 0; rank < 4 && mirrors.length < 6; rank += 1) {
+        for (var t = 0; t < perTr.length && mirrors.length < 6; t += 1) if (perTr[t][rank]) mirrors.push(perTr[t][rank]);
+      }
+      var jobs = mirrors.map(function (mir) {
+        return async function () {
+          var pr = await ctx.http.get(base + '/player/' + mir.id, { headers: { Referer: epUrl } });
+          var target = pr && pr.finalUrl && pr.finalUrl !== base + '/player/' + mir.id ? pr.finalUrl : null;
+          if (!target && pr) target = (/<iframe[^>]+src="([^"]+)"/i.exec(pr.text) || [])[1] || null;
+          if (!target) return [];
+          target = absUrl(target, base);
+          if (/puffytr/i.test(target) && target.indexOf('/watch/') !== -1) {
+            var origin = target.split('/watch/')[0];
+            var pslug = target.split('/').pop().split('?')[0];
+            return hlsStream(ctx, origin + '/stream/' + pslug + '/master.txt', { 'User-Agent': DEFAULT_UA, 'Referer': target, 'Accept': '*/*' }, { site: 'TürkAnime', audio: mir.label });
+          }
+          return animeEmbed(ctx, target, epUrl, 'TürkAnime', mir.label);
+        };
+      });
+      var out = await animeEmbedAll(ctx, jobs, 6);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(turkanime);
+
+// ---- OnePaceTR ----
+// Yalnız One Piece: 1. sezon /bolum/<n>; diğer sezonlar /yolculuk → /ark/<ad> bölüm sırası → bölüm sayfası "players" JSON.
+
+var ONEPACE_SKIP = ['abyssplayer', 'short.icu', 'short.ink', 'gett.su', 'listeamed.net', 'upns.live'];
+
+var onepacetr = {
+  id: 'onepacetr',
+  name: 'OnePaceTR',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'anime')) return [];
+    var d = req.details || {};
+    var info = await animeInfo(ctx, req);
+    var isOnePiece = d.imdbId === 'tt0388629' || String(req.tmdbId) === '37854' ||
+      info.queries.some(function (q) { var n = normalizeTitle(q); return n === 'one piece' || n === 'one pace'; });
+    if (!isOnePiece) return [];
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'onepacetr');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var epUrl = null;
+      if (want === 1) epUrl = base + '/bolum/' + wantEp;
+      else {
+        var y = await ctx.http.get(base + '/yolculuk', { headers: hfcHeaders(base + '/') });
+        var arc = null;
+        if (y && y.status < 400) {
+          y.text.split('wanted-season-row').slice(1).forEach(function (row) {
+            var sn = parseInt((/class="ws-num"[^>]*>\s*S(\d+)\s*</i.exec(row) || [])[1], 10);
+            if (sn === want && !arc) arc = (/href="(\/ark\/[^"]+)"/i.exec(row) || [])[1];
+          });
+        }
+        if (arc) {
+          var ah = await ctx.http.get(base + arc, { headers: hfcHeaders(base + '/yolculuk') });
+          var links = [];
+          var lr = /href="(\/bolum\/\d+)"/gi;
+          var lm;
+          while (ah && (lm = lr.exec(ah.text))) if (links.indexOf(lm[1]) === -1) links.push(lm[1]);
+          if (wantEp >= 1 && wantEp <= links.length) epUrl = base + links[wantEp - 1];
+        }
+        if (!epUrl && info.absEp > 0) epUrl = base + '/bolum/' + info.absEp;
+      }
+      if (!epUrl) continue;
+      var page = await ctx.http.get(epUrl, { headers: hfcHeaders(base + '/') });
+      if (!page || page.status >= 400) continue;
+      var data = null;
+      var sr = /<script[^>]*>([\s\S]*?)<\/script>/gi;
+      var sm;
+      while (!data && (sm = sr.exec(page.text))) {
+        var body = String(sm[1] || '').trim();
+        if (body.charAt(0) === '{' && body.indexOf('"players"') !== -1) { try { data = JSON.parse(body); } catch (e) { /* sıradaki */ } }
+      }
+      if (!data) continue;
+      var jobs = [];
+      var seen = {};
+      (data.players || []).forEach(function (p) {
+        var embed = String((p && p.url) || '').trim();
+        if (!embed || seen[embed] || /^(gettsu|vidguard)$/i.test(String(p.name || ''))) return;
+        seen[embed] = true;
+        if (ONEPACE_SKIP.some(function (x) { return embed.indexOf(x) !== -1; })) return;
+        jobs.push(function () {
+          if (p.mode === 'video' || /\.(?:mp4|m3u8)(?:\?|$)/i.test(embed)) {
+            return [fileStream(embed, { 'User-Agent': DEFAULT_UA, 'Referer': base + '/' }, { site: 'OnePaceTR', audio: 'TR Altyazı' })];
+          }
+          if (!/drive\.google|ok\.ru|odnoklassniki|vidmoly\./i.test(embed)) return [];
+          return animeEmbed(ctx, embed, base + '/', 'OnePaceTR', 'TR Altyazı');
+        });
+      });
+      var out = await animeEmbedAll(ctx, jobs, 8);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(onepacetr);
+
+// ===== Parti 6 (devam): anime ve çizgi film siteleri =====
+
+// ---- SonAnime ----
+// api.<alan>/api/anime/search?q= → /link/<slug> (episodes: episode_link_<kalite>) → doğrudan MP4.
+
+var sonanime = {
+  id: 'sonanime',
+  name: 'SonAnime',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var isTv = animeTv(req);
+    var want = isTv ? (parseInt(req.season, 10) || 1) : 1;
+    var wantEp = isTv ? (parseInt(req.episode, 10) || 1) : 1;
+    var bases = animeBase(ctx, 'sonanime');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var api = base.replace('://www.', '://').replace('://', '://api.') + '/api/anime';
+      var hit = null;
+      for (var q = 0; q < info.queries.length && !hit; q += 1) {
+        try {
+          var s = await ctx.http.get(api + '/search?q=' + encodeURIComponent(info.queries[q]), { headers: { Referer: base + '/', Origin: base } });
+          var arr = JSON.parse(s.text);
+          hit = pickNamed((Array.isArray(arr) ? arr : (arr.results || [])).filter(function (x) { return x && String(x.anime_link || '').trim(); }),
+            function (x) { return [x.anime_name, x.anime_name_en]; }, info.queries, 0.75,
+            function (x) { return (String(x.anime_type || '').toLowerCase() === 'movie') === !isTv ? 0.1 : 0; });
+        } catch (e) { /* sıradaki başlık */ }
+      }
+      if (!hit) continue;
+      var eps;
+      try { eps = (JSON.parse((await ctx.http.get(api + '/link/' + encodeURIComponent(String(hit.anime_link).trim()), { headers: { Referer: base + '/', Origin: base } })).text) || {}).episodes || []; } catch (e) { continue; }
+      var chosen = null;
+      var byAbs = null;
+      eps.forEach(function (e) {
+        if (!e || chosen) return;
+        var se = Number(e.anime_season) || 1;
+        var en = Number(e.episode_number) || 0;
+        if (se === want && en === wantEp) chosen = e;
+        else if (info.absEp > 0 && se === 1 && en === info.absEp && !byAbs) byAbs = e;
+      });
+      chosen = chosen || byAbs || (!isTv && eps.length === 1 ? eps[0] : null);
+      if (!chosen) continue;
+      var out = [];
+      ['2160', '1440', '1080', '720', '480', '360'].forEach(function (k) {
+        var link = String(chosen['episode_link_' + k] || '').trim();
+        if (!link) return;
+        out.push(fileStream(absUrl(link, base), { 'User-Agent': DEFAULT_UA, 'Referer': base + '/' }, { site: 'SonAnime', audio: 'TR Altyazı', quality: k + 'p', kind: 'mp4' }));
+      });
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(sonanime);
+
+// ---- OpenAnime ----
+// api.<alan>: /session/init → gateway-token (HMAC-SHA256 imzalı) → /anime/search → /anime/<slug>/season/S/episode/E
+// (+ diğer fansub'lar) → CDN (/animes/<slug>/<S>/<dosya>) MP4; OpenSubtitles'tan Türkçe altyazı eklenir.
+
+var OPENANIME_KEY = 'pvxFURPt1O76RX9yoPPE4R2AHgkh';
+var openanimeSession = null;
+var openanimeCdn = null;
+
+function openanimeUuid() {
+  var hex = '0123456789abcdef';
+  var out = '';
+  for (var i = 0; i < 36; i += 1) {
+    if (i === 8 || i === 13 || i === 18 || i === 23) out += '-';
+    else if (i === 14) out += '4';
+    else { var r = Math.floor(Math.random() * 16); out += hex.charAt(i === 19 ? ((r & 3) | 8) : r); }
+  }
+  return out;
+}
+
+function openanimeToken(sessionId, host) {
+  var d = new Date();
+  var p2 = function (n) { return n < 10 ? '0' + n : String(n); };
+  var ts = d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + 'T' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ':' + p2(d.getUTCSeconds()) + 'Z';
+  var sig = bytesHex(hmacSha256(utf8Bytes(OPENANIME_KEY), utf8Bytes(sessionId + ':' + ts + ':' + host)));
+  return base64Encode(utf8Bytes(JSON.stringify({ session_id: sessionId, timestamp: ts, hostname: host, hmac: sig })));
+}
+
+async function openanimeApi(ctx, api, host, path, retried) {
+  if (retried || !openanimeSession || Date.now() - openanimeSession.at > 360000 || openanimeSession.api !== api) {
+    var init = await ctx.http.post(api + '/session/init', JSON.stringify({ cr: openanimeUuid() }), { headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
+    var sid = String(((JSON.parse(init.text) || {}).sessionId) || '').trim();
+    if (!sid) throw new Error('oturum yok');
+    openanimeSession = { id: sid, at: Date.now(), api: api };
+  }
+  var r = await ctx.http.get(api + path, { headers: { Accept: 'application/json', 'gateway-token': openanimeToken(openanimeSession.id, host) } });
+  if ((r.status === 400 || r.status === 401 || r.status === 403) && !retried) return openanimeApi(ctx, api, host, path, true);
+  if (r.status >= 400) throw new Error('HTTP ' + r.status);
+  return JSON.parse(r.text);
+}
+
+var openanime = {
+  id: 'openanime',
+  name: 'OpenAnime',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var isTv = animeTv(req);
+    var se = isTv ? (parseInt(req.season, 10) || 1) : 1;
+    var ep = isTv ? (parseInt(req.episode, 10) || 1) : 1;
+    var bases = animeBase(ctx, 'openanime');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var host = base.replace(/^https?:\/\//, '').replace(/^www\./, '');
+      var api = 'https://api.' + host;
+      try {
+        var slug = null;
+        for (var q = 0; q < info.queries.length && !slug; q += 1) {
+          var rows = await openanimeApi(ctx, api, host, '/anime/search?q=' + encodeURIComponent(info.queries[q]));
+          var hit = pickNamed((Array.isArray(rows) ? rows : []).filter(function (x) {
+            return x && String(x.slug || '').trim() && (String(x.type || '').toLowerCase() === 'movie') === !isTv;
+          }), function (x) { return [x.english, x.turkish, x.romaji, x.originalName]; }, info.queries, 0.8);
+          if (hit) slug = String(hit.slug).trim();
+        }
+        if (!slug) continue;
+        var epPath = '/anime/' + slug + '/season/' + se + '/episode/' + ep;
+        var baseEp = await openanimeApi(ctx, api, host, epPath);
+        if (!openanimeCdn || Date.now() - openanimeCdn.at > 600000 || openanimeCdn.base !== base) {
+          var home = await ctx.http.get(base + '/', { headers: hfcHeaders() });
+          var cm = /random_cdn_host\s*:\s*"(https:\/\/[^"]+)"/.exec(home.text || '');
+          if (!cm) continue;
+          openanimeCdn = { host: cm[1].replace(/\/+$/, ''), at: Date.now(), base: base };
+        }
+        var cdn = openanimeCdn.host;
+        var defaultId = String((((baseEp.episodeData || {}).fansub) || {}).id || '');
+        var alts = (baseEp.fansubs || []).filter(function (f) { return f && String(f.id || '').trim() && String(f.id) !== defaultId; })
+          .sort(function (a, c) { return (c.is4K ? 1 : 0) - (a.is4K ? 1 : 0); }).slice(0, 2);
+        var all = [baseEp];
+        for (var a = 0; a < alts.length; a += 1) {
+          try { all.push(await openanimeApi(ctx, api, host, epPath + '?fansub=' + encodeURIComponent(alts[a].id))); } catch (e) { /* fansub yok */ }
+        }
+        var files = [];
+        all.forEach(function (obj) {
+          var data = (obj && obj.episodeData) || {};
+          var fs = String((data.fansub && data.fansub.name) || 'OpenAnime').trim();
+          (data.files || []).forEach(function (f) {
+            var fn = String((f && f.file) || '').trim();
+            if (fn) files.push({ res: parseInt(f.resolution, 10) || 0, fansub: fs, url: cdn + '/animes/' + slug + '/' + se + '/' + fn });
+          });
+        });
+        files.sort(function (x, y) { return y.res - x.res; });
+        if (!files.length) continue;
+        var subs = [];
+        var imdb = (req.details || {}).imdbId;
+        if (imdb) {
+          try {
+            var path = isTv ? 'series/' + imdb + ':' + se + ':' + ep : 'movie/' + imdb;
+            var os = await ctx.http.get('https://opensubtitles-v3.strem.io/subtitles/' + path + '.json', { headers: { Accept: 'application/json' }, timeoutMs: 8000 });
+            ((JSON.parse(os.text) || {}).subtitles || []).forEach(function (s, i) {
+              var lang = String((s && s.lang) || '').toLowerCase();
+              if ((lang === 'tur' || lang === 'tr') && /^https?:/i.test(String(s.url || '')) && subs.length < 4) subs.push({ id: 'os' + i, url: s.url, language: 'tr', name: 'Türkçe (OpenSubtitles)' });
+            });
+          } catch (e) { /* altyazısız */ }
+        }
+        return dedupeStreams(files.map(function (f) {
+          return fileStream(f.url, { 'User-Agent': DEFAULT_UA }, { site: 'OpenAnime', audio: f.fansub, quality: f.res ? f.res + 'p' : undefined, kind: 'mp4', subtitles: subs });
+        }));
+      } catch (e) {
+        console.log('[turkce] openanime: ' + (e && e.message ? e.message : e));
+      }
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(openanime);
+
+// ---- ÇizgiMax ----
+// /api/search/suggest/?q= → dizi sayfası "-S-sezon-E-bolum-izle" → servers = JSON.parse(atob(...)) →
+// resolveUrl (tau) / streamUrl (+qualitiesUrl) / src (yönlendirme: dzen, ok.ru, vidmoly, doğrudan).
+
+var cizgimax = {
+  id: 'cizgimax',
+  name: 'ÇizgiMax',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'cizgi')) return [];
+    var info = await animeInfo(ctx, req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'cizgimax');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      var qs = info.queries.slice();
+      info.queries.forEach(function (x) { var c = x.replace(/[:\-–—]/g, ' ').replace(/\s+/g, ' ').trim(); if (c && qs.indexOf(c) === -1) qs.push(c); });
+      for (var q = 0; q < qs.length && !hit; q += 1) {
+        try {
+          var s = await ctx.http.get(base + '/api/search/suggest/?q=' + encodeURIComponent(qs[q]), { headers: { Referer: base + '/' } });
+          hit = pickNamed(((JSON.parse(s.text) || {}).animes || []).map(function (x) {
+            return x && x.url ? { url: absUrl(String(x.url).replace(/\\\//g, '/'), base), title: x.name } : null;
+          }), function (x) { return [x.title]; }, info.queries, 0.75);
+        } catch (e) { /* sıradaki başlık */ }
+      }
+      if (!hit) continue;
+      var detail = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!detail || detail.status >= 400) continue;
+      var epUrl = null;
+      var fallback = null;
+      var er = /href="([^"]*-(\d+)-sezon-(\d+)-bolum-izle\/?)"/g;
+      var em;
+      while ((em = er.exec(detail.text)) && !epUrl) {
+        if (parseInt(em[2], 10) === want && parseInt(em[3], 10) === wantEp) epUrl = absUrl(em[1], base);
+        else if (parseInt(em[3], 10) === wantEp && !fallback) fallback = absUrl(em[1], base);
+      }
+      epUrl = epUrl || fallback;
+      if (!epUrl) continue;
+      var page = await ctx.http.get(epUrl, { headers: hfcHeaders(hit.url) });
+      var blob = page && (/var servers\s*=\s*JSON\.parse\(atob\("([^"]+)"\)\)/.exec(page.text) || [])[1];
+      if (!blob) continue;
+      var servers;
+      try { servers = JSON.parse(utf8Text(base64Bytes(blob))) || []; } catch (e) { continue; }
+      var jobs = [];
+      servers.slice(0, 8).forEach(function (srv) {
+        if (!srv) return;
+        var l = String(srv.lang || '').toLowerCase();
+        var tag = (l.indexOf('dub') !== -1 || l === 'tr') ? 'TR Dublaj' : ((l.indexOf('alt') !== -1 || l.indexOf('sub') !== -1) ? 'TR Altyazı' : '');
+        var label = [String(srv.label || srv.type || 'Kaynak'), tag].filter(Boolean).join(' · ');
+        jobs.push(async function () {
+          if (srv.resolveUrl) {
+            var rr = await ctx.http.get(absUrl(srv.resolveUrl, base), { headers: { Referer: epUrl } });
+            var key = (JSON.parse(rr.text) || {}).id;
+            return key ? tauStreams(ctx, String(key), 'ÇizgiMax', label, TAU_BASE + '/') : [];
+          }
+          if (srv.streamUrl) {
+            var isMp4 = srv.type === 'mailru' || String(srv.streamUrl).indexOf('mp4=1') !== -1;
+            if (isMp4 && srv.qualitiesUrl) {
+              var qr = await ctx.http.get(absUrl(srv.qualitiesUrl, base), { headers: { Referer: epUrl } });
+              return ((JSON.parse(qr.text) || {}).qualities || []).filter(function (x) { return x && x.url; }).map(function (x) {
+                return fileStream(absUrl(String(x.url).replace(/\\\//g, '/'), base), { 'User-Agent': DEFAULT_UA, 'Referer': epUrl }, { site: 'ÇizgiMax', audio: label, quality: String(x.label || x.q || ''), kind: 'mp4' });
+              });
+            }
+            var su = absUrl(srv.streamUrl, base);
+            if (isMp4) return [fileStream(su, { 'User-Agent': DEFAULT_UA, 'Referer': epUrl }, { site: 'ÇizgiMax', audio: label, kind: 'mp4' })];
+            return hlsStream(ctx, su, { 'User-Agent': DEFAULT_UA, 'Referer': epUrl }, { site: 'ÇizgiMax', audio: label });
+          }
+          if (srv.src) {
+            var src = String(srv.src);
+            var embed = /^(?:https?:)?\/\//i.test(src) ? absUrl(src, base) : null;
+            if (!embed) {
+              var red = await ctx.http.get(absUrl(src, base), { headers: { Referer: epUrl } });
+              embed = red && red.finalUrl && red.finalUrl !== absUrl(src, base) ? red.finalUrl : ((/<iframe[^>]+src="([^"]+)"/i.exec((red && red.text) || '') || [])[1] || null);
+            }
+            if (!embed) return [];
+            if (/\.(?:m3u8|mp4)(?:\?|$)/i.test(embed)) return [fileStream(embed, { 'User-Agent': DEFAULT_UA, 'Referer': epUrl }, { site: 'ÇizgiMax', audio: label })];
+            return animeEmbed(ctx, embed, base + '/', 'ÇizgiMax', label);
+          }
+          return [];
+        });
+      });
+      var out = await animeEmbedAll(ctx, jobs, 8);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(cizgimax);
+
+// ---- Çizgi Site ----
+// /tr liste sayfası (div.ikon-dis) → dizi sayfası article.icerik (sezon/bölüm) → bölüm sayfası VK gömmesi ya da doğrudan dosya.
+
+var cizgisite = {
+  id: 'cizgisite',
+  name: 'Çizgi Site',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'cizgi')) return [];
+    var info = await animeInfo(ctx, req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'cizgisite');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var list = await ctx.http.get(base + '/tr', { headers: hfcHeaders(base + '/') });
+      if (!list || list.status >= 400) continue;
+      var shows = [];
+      var re = /<div class="ikon-dis"><a href="([^"]+)"[^>]*title="([^"]+)"/gi;
+      var m;
+      while ((m = re.exec(list.text))) shows.push({ url: absUrl(m[1], base), title: m[2] });
+      var hit = pickNamed(shows, function (x) { return [x.title]; }, info.queries, 0.8);
+      if (!hit) continue;
+      var detail = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/tr') });
+      if (!detail || detail.status >= 400) continue;
+      var exact = null;
+      var byEp = null;
+      var all = [];
+      detail.text.split(/<article class="icerik">/i).slice(1).forEach(function (blk) {
+        var href = (/<a[^>]+href="([^"]+)"/.exec(blk) || [])[1];
+        if (!href) return;
+        var u = absUrl(href, base);
+        all.push(u);
+        var se = parseInt(((/class="sezon"[^>]*>([^<]+)/.exec(blk) || [])[1] || '').replace(/\D+/g, ''), 10) || 1;
+        var en = parseInt(((/class="bolum"[^>]*>([^<]+)/.exec(blk) || [])[1] || '').replace(/\D+/g, ''), 10) || parseInt((/\/(\d+)-/.exec(u) || [])[1] || '0', 10);
+        if (se === want && en === wantEp && !exact) exact = u;
+        if (en === wantEp && !byEp) byEp = u;
+      });
+      var epUrl = exact || byEp || (want === 1 && wantEp <= all.length ? all[wantEp - 1] : null);
+      if (!epUrl) continue;
+      var page = await ctx.http.get(epUrl, { headers: hfcHeaders(hit.url) });
+      if (!page || page.status >= 400) continue;
+      var jobs = [];
+      var seen = {};
+      var fr = /(?:src|data-src)=["']([^"']*(?:vk\.com\/video_ext|video_ext\.php)[^"']*)["']/gi;
+      var fm;
+      while ((fm = fr.exec(page.text))) {
+        var frame = decodeEntities(absUrl(fm[1], base));
+        if (!seen[frame]) { seen[frame] = true; jobs.push(vkStreams.bind(null, ctx, frame, epUrl, 'Çizgi Site', 'TR Dublaj')); }
+      }
+      if (!jobs.length) {
+        var dr = /https?:\/\/[^"'\s<>]+?\.(?:mp4|m3u8)(?:\?[^"'\s<>]*)?/gi;
+        var dm;
+        while ((dm = dr.exec(page.text))) {
+          if (seen[dm[0]]) continue;
+          seen[dm[0]] = true;
+          jobs.push((function (direct) {
+            return function () { return [fileStream(direct, { 'User-Agent': DEFAULT_UA, 'Referer': epUrl }, { site: 'Çizgi Site', audio: 'TR Dublaj' })]; };
+          })(dm[0]));
+        }
+      }
+      var out = await animeEmbedAll(ctx, jobs, 6);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(cizgisite);
+
+// ---- Türkçe Çizgi Film Arşivi ----
+// /api/movies?q=&type=film|dizi → /api/movies/<slug> (IMDb eşleşmesi) → /api/episodes/<id> → kaynaklar
+// (pixeldrain / Google Drive / vidmoly / nuvorel).
+
+var turkcecizgi = {
+  id: 'turkcecizgi',
+  name: 'Türkçe Çizgi Film Arşivi',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'cizgi')) return [];
+    var info = await animeInfo(ctx, req);
+    var isTv = animeTv(req);
+    var imdb = (req.details || {}).imdbId || '';
+    var bases = animeBase(ctx, 'turkcecizgi');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var detail = null;
+      for (var q = 0; q < info.queries.length && !detail; q += 1) {
+        var movies;
+        try { movies = (JSON.parse((await ctx.http.get(base + '/api/movies?q=' + encodeURIComponent(info.queries[q]) + '&type=' + (isTv ? 'dizi' : 'film'), { headers: { Referer: base + '/' } })).text) || {}).movies || []; } catch (e) { continue; }
+        var ranked = [];
+        movies.forEach(function (x) {
+          if (!x || !x.slug) return;
+          var s = 0;
+          info.queries.forEach(function (qq) { [x.title, x.title_tr, x.title_en].forEach(function (n) { if (n) s = Math.max(s, titleScore(qq, null, String(n), null)); }); });
+          if (s >= 0.75) ranked.push({ m: x, s: s });
+        });
+        ranked.sort(function (a, c) { return c.s - a.s; });
+        var fallback = null;
+        for (var i = 0; i < ranked.length && i < 4 && !detail; i += 1) {
+          try {
+            var d = JSON.parse((await ctx.http.get(base + '/api/movies/' + encodeURIComponent(ranked[i].m.slug), { headers: { Referer: base + '/' } })).text);
+            if (!d) continue;
+            var siteImdb = (/tt\d+/.exec(String(d.imdb_link || '')) || [])[0];
+            if (imdb && siteImdb) { if (siteImdb === imdb) detail = d; } else if (!fallback) fallback = d;
+          } catch (e) { /* sıradaki */ }
+        }
+        detail = detail || fallback;
+      }
+      if (!detail) continue;
+      var langs = Array.isArray(detail.languages) ? detail.languages.join(' ') : '';
+      var note = /dublaj/i.test(langs) && !/altyaz/i.test(langs) ? 'TR Dublaj' : '';
+      var seasons;
+      try { seasons = (JSON.parse((await ctx.http.get(base + '/api/episodes/' + encodeURIComponent(detail.id), { headers: { Referer: base + '/' } })).text) || {}).seasons || []; } catch (e) { continue; }
+      var flat = [];
+      seasons.forEach(function (sn) {
+        ((sn && sn.episodes) || []).forEach(function (e, k) {
+          flat.push({ season: Number(e.season_no != null ? e.season_no : sn.season_no) || 1, episode: Number(e.episode_no) || (k + 1), sources: e.sources || [] });
+        });
+      });
+      var hitEp = !isTv ? flat[0] : flat.filter(function (x) { return x.season === (parseInt(req.season, 10) || 1) && x.episode === (parseInt(req.episode, 10) || 1); })[0];
+      if (!hitEp) continue;
+      var jobs = hitEp.sources.filter(function (s) { return s && s.type === 'embed' && s.url; }).map(function (s) {
+        var label = [String(s.name || 'Kaynak'), note].filter(Boolean).join(' · ');
+        return function () {
+          if (!/pixeldrain\.|drive\.google|vidmoly\.|nuvorel\./i.test(s.url)) return [];
+          return animeEmbed(ctx, String(s.url), base + '/', 'Türkçe Çizgi Film Arşivi', label);
+        };
+      });
+      var out = await animeEmbedAll(ctx, jobs, 6);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(turkcecizgi);
+
+// ---- TürkçeAnime (turkceanime.com) ----
+// /ara/?q= (article.tile) → sezon bloğu ep-card data-episode (yoksa "daha fazla" sayfaları ?sayfa=) →
+// /api/episode/<id>/sources (çevirmenler) → /player/<token>: #stream-url ya da tau-video gömmesi.
+
+var turkceanime = {
+  id: 'turkceanime',
+  name: 'TürkçeAnime',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!animeTv(req) || !animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'turkceanime');
+    var epIdIn = function (html) {
+      var re = /<a[^>]+class="[^"]*ep-card[^"]*"[^>]*>/gi;
+      var m;
+      while ((m = re.exec(String(html || '')))) {
+        var id = (/data-episode="(\d+)"/.exec(m[0]) || [])[1];
+        var href = (/href="([^"]+)"/.exec(m[0]) || [])[1] || '';
+        if (id && parseInt((/(\d+)-bolum\/?/.exec(href) || [])[1] || '1', 10) === wantEp) return id;
+      }
+      return null;
+    };
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && !hit; q += 1) {
+        var s = await ctx.http.get(base + '/ara/?q=' + encodeURIComponent(info.queries[q]), { headers: hfcHeaders(base + '/') });
+        if (!s || s.status >= 400) continue;
+        var cards = [];
+        var re = /<article class="tile[\s\S]*?<\/article>/gi;
+        var m;
+        while ((m = re.exec(s.text))) {
+          var href = (/<a[^>]+class="[^"]*tile-link[^"]*"[^>]+href="([^"]+)"/.exec(m[0]) || [])[1];
+          var label = (/<[^>]*class="[^"]*tile-title[^"]*"[^>]*>([^<]+)<\/[^>]+>/.exec(m[0]) || /alt="([^"]+)"/.exec(m[0]) || [])[1];
+          if (href && label) cards.push({ url: absUrl(href, base), title: label });
+        }
+        hit = pickNamed(cards, function (x) { return [x.title]; }, info.queries, 0.75);
+      }
+      if (!hit) continue;
+      var detail = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!detail || detail.status >= 400) continue;
+      var epId = null;
+      var more = null;
+      var br = /<section[^>]+class="[^"]*season-block[^"]*"[^>]+data-season-block="(\d+)"[^>]*>([\s\S]*?)<\/section>/gi;
+      var bm;
+      while ((bm = br.exec(detail.text))) {
+        if (parseInt(bm[1], 10) !== want) continue;
+        epId = epIdIn(bm[2]);
+        if (!epId) more = (/<p[^>]+class="[^"]*more[^"]*"[\s\S]*?<a[^>]+href="([^"]+)"/.exec(bm[2]) || [])[1];
+        break;
+      }
+      if (!epId && more) {
+        var mb = absUrl(more, base).replace(/\/+$/, '');
+        var est = Math.max(1, Math.ceil(wantEp / 48));
+        var pages = [est, est - 1, est + 1].filter(function (x, i, a) { return x >= 1 && a.indexOf(x) === i; });
+        for (var p = 0; p < pages.length && !epId; p += 1) {
+          var ph = await ctx.http.get(mb + '/?sayfa=' + pages[p], { headers: hfcHeaders(hit.url) });
+          if (ph && ph.status < 400) epId = epIdIn(ph.text);
+        }
+      }
+      if (!epId) continue;
+      var data;
+      try { data = JSON.parse((await ctx.http.get(base + '/api/episode/' + epId + '/sources', { headers: { Referer: hit.url } })).text) || {}; } catch (e) { continue; }
+      var jobs = [];
+      (data.translators || []).forEach(function (tr) {
+        var picked = 0;
+        ((tr && tr.sources) || []).forEach(function (src) {
+          if (!src || src.locked || !src.token || picked >= 2 || jobs.length >= 4) return;
+          picked += 1;
+          var label = String(tr.name || 'Çevirmen').trim() + (tr.dub ? ' · TR Dublaj' : ' · TR Altyazı');
+          var q = (/(\d{3,4})p/i.exec(String(src.quality || '')) || [])[1];
+          jobs.push(async function () {
+            var pl = await ctx.http.get(base + '/player/' + encodeURIComponent(src.token), { headers: { Referer: base + '/' } });
+            if (!pl || pl.status >= 400) return [];
+            var target = (/id="stream-url"[^>]*>([\s\S]*?)<\/script>/.exec(pl.text) || [])[1];
+            if (target) {
+              var stream = absUrl(target.trim().replace(/^"+|"+$/g, ''), base);
+              if (stream.indexOf('/hls?') !== -1) {
+                var um = /[?&]u=([^&#]+)/.exec(stream);
+                if (um) { try { var dec = decodeURIComponent(um[1].replace(/\+/g, ' ')); if (/^https?:\/\//i.test(dec)) stream = dec; } catch (e) { /* vekil adresi kalsın */ } }
+              }
+              var mp4 = stream.indexOf('.mp4') !== -1 || stream.indexOf('/mp4/') !== -1;
+              return [fileStream(stream, { 'User-Agent': DEFAULT_UA, 'Referer': base + '/' }, { site: 'TürkçeAnime', audio: label, quality: q ? q + 'p' : undefined, kind: mp4 ? 'mp4' : 'hls' })];
+            }
+            var frame = (/<iframe[^>]+src="([^"]+)"/.exec(pl.text) || [])[1];
+            if (frame && frame.indexOf('tau-video') !== -1) return tauStreams(ctx, absUrl(frame, base), 'TürkçeAnime', label, TAU_BASE + '/');
+            return [];
+          });
+        });
+      });
+      var out = await animeEmbedAll(ctx, jobs, 4);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(turkceanime);
+
+// ---- TurkAnime TV (turkanime.live) ----
+// /api/search.php?q= → /dizi|film/<slug> → "-S-sezon-E-bolum" → encodedContent (base64 iframe) →
+// oynatıcı: hlsStorageDomain + src (+ tracksData altyazıları).
+
+var turkanimetv = {
+  id: 'turkanimetv',
+  name: 'TurkAnime TV',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var isTv = animeTv(req);
+    var want = parseInt(req.season, 10) || 1;
+    var wantEp = parseInt(req.episode, 10) || 1;
+    var bases = animeBase(ctx, 'turkanimetv');
+    var jsVal = function (html, key) {
+      var m = new RegExp('\\b' + key + '\\s*:\\s*"([^"]*)"').exec(String(html || ''));
+      return m ? jsUnescape(m[1]) : null;
+    };
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && !hit; q += 1) {
+        try {
+          var s = await ctx.http.get(base + '/api/search.php?q=' + encodeURIComponent(info.queries[q]), { headers: { Referer: base + '/' } });
+          hit = pickNamed(((JSON.parse(s.text) || {}).results || []).filter(function (x) { return x && String(x.slug || '').replace(/^\/+|\/+$/g, ''); }),
+            function (x) { return [x.title]; }, info.queries, 0.75,
+            function (x) { return (String(x.type || '') === 'movie') === !isTv ? 0.1 : -0.3; });
+        } catch (e) { /* sıradaki başlık */ }
+      }
+      if (!hit) continue;
+      var pageUrl = base + '/' + (String(hit.type) === 'movie' ? 'film' : 'dizi') + '/' + String(hit.slug).replace(/^\/+|\/+$/g, '');
+      if (isTv) {
+        var detail = await ctx.http.get(pageUrl, { headers: hfcHeaders(base + '/') });
+        if (!detail || detail.status >= 400) continue;
+        var exact = null;
+        var fallback = null;
+        var er = /href="([^"]*\/bolum\/[^"]+)"/g;
+        var em;
+        while ((em = er.exec(detail.text)) && !exact) {
+          var u = absUrl(em[1], base);
+          var slot = /-(\d+)-sezon-(\d+)-bolum\/?$/.exec(u);
+          if (!slot) continue;
+          if (parseInt(slot[1], 10) === want && parseInt(slot[2], 10) === wantEp) exact = u;
+          else if (parseInt(slot[2], 10) === wantEp && !fallback) fallback = u;
+        }
+        pageUrl = exact || fallback;
+        if (!pageUrl) continue;
+      }
+      var page = await ctx.http.get(pageUrl, { headers: hfcHeaders(base + '/') });
+      var blob = page && (/encodedContent\s*=\s*'([A-Za-z0-9+/=]+)'/.exec(page.text) || [])[1];
+      if (!blob) continue;
+      var src = (/<iframe[^>]+src="([^"]+)"/.exec(base64Latin1(blob)) || [])[1];
+      if (!src) continue;
+      var iframeUrl = urlJoin(pageUrl, src);
+      var player = await ctx.http.get(iframeUrl, { headers: hfcHeaders(pageUrl) });
+      if (!player || player.status >= 400) continue;
+      var storage = jsVal(player.text, 'hlsStorageDomain');
+      var path = jsVal(player.text, 'src');
+      if (!storage || !path) continue;
+      var root = storage.replace(/\/+$/, '');
+      var master = root + '/' + path.replace(/^\/+/, '');
+      var basePath = (jsVal(player.text, 'hlsBasePath') || '').replace(/^\/+|\/+$/g, '');
+      var subs = [];
+      var tracksRaw = (/tracksData\s*:\s*(\{[\s\S]*?\})\s*,\s*hlsBasePath/.exec(player.text) || [])[1];
+      if (tracksRaw) {
+        try {
+          (JSON.parse(tracksRaw).subtitles || []).forEach(function (t, i) {
+            var p = String((t && t.url) || '').trim();
+            if (p && subs.length < 4) subs.push({ id: 'tat' + i, url: root + '/' + (basePath ? basePath + '/' : '') + p.replace(/^\/+/, ''), language: subLangCode(t.lang || t.name), name: String(t.name || t.lang || 'Türkçe') });
+          });
+        } catch (e) { /* altyazısız */ }
+      }
+      return hlsStream(ctx, master, { 'User-Agent': DEFAULT_UA, 'Referer': iframeUrl }, { site: 'TurkAnime TV', audio: 'TR Altyazı', subtitles: subs });
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(turkanimetv);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -7298,6 +8678,20 @@ module.exports = {
     tv2: tv2,
     tlctr: tlctr,
     izle7: izle7,
+    aniarsiv: aniarsiv,
+    animecix: animecix,
+    animeler: animeler,
+    animetr: animetr,
+    animexe: animexe,
+    turkanime: turkanime,
+    onepacetr: onepacetr,
+    sonanime: sonanime,
+    openanime: openanime,
+    cizgimax: cizgimax,
+    cizgisite: cizgisite,
+    turkcecizgi: turkcecizgi,
+    turkceanime: turkceanime,
+    turkanimetv: turkanimetv,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,

@@ -24,6 +24,12 @@ AsyaFilmizle, BirAsyaDizi, AsyaAnimeleri, AsyaWatch, Sinemakolik, DiziPal, Selcu
 DiziRoll, Dizist, 720pIzle, SezonlukDizi, FilmEkseni, FullHDFilm, TvDiziler, DiziBoxIzle,
 UltraFilmizle.
 
+Anime: Aniarşiv, AnimeciX, Animeler, AnimeTR, Animexe, TürkAnime, TürkçeAnime, TurkAnime TV,
+SonAnime, OpenAnime, OnePaceTR (yalnız One Piece).
+Çizgi film: ÇizgiMax, Çizgi Site, Türkçe Çizgi Film Arşivi.
+Anime siteleri yalnız TMDB'de animasyon türündeki Japon/Çin/Kore yapımlarında, çizgi film
+siteleri yalnız animasyonlarda aranır; diğer yapımlarda bu sitelere istek gitmez.
+
 Alan adları `config.json` ve `providers/turkce.js` içindeki `DEFAULT_CONFIG`'te durur;
 bir site adres değiştirirse ikisinde de güncellenir.
 

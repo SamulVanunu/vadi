@@ -783,6 +783,104 @@
       "domains": [
         "https://www.izle7.com"
       ]
+    },
+    "aniarsiv": {
+      "enabled": true,
+      "priority": 107,
+      "domains": [
+        "https://aniarsiv.com"
+      ]
+    },
+    "animecix": {
+      "enabled": true,
+      "priority": 108,
+      "domains": [
+        "https://animecix.tv"
+      ]
+    },
+    "animeler": {
+      "enabled": true,
+      "priority": 109,
+      "domains": [
+        "https://animeler.live"
+      ]
+    },
+    "animetr": {
+      "enabled": true,
+      "priority": 110,
+      "domains": [
+        "https://animetr.co"
+      ]
+    },
+    "animexe": {
+      "enabled": true,
+      "priority": 111,
+      "domains": [
+        "https://animexe.com"
+      ]
+    },
+    "turkanime": {
+      "enabled": true,
+      "priority": 112,
+      "domains": [
+        "https://turkanime.info"
+      ]
+    },
+    "onepacetr": {
+      "enabled": true,
+      "priority": 113,
+      "domains": [
+        "https://onepacetr.net"
+      ]
+    },
+    "sonanime": {
+      "enabled": true,
+      "priority": 114,
+      "domains": [
+        "https://sonanime.com"
+      ]
+    },
+    "openanime": {
+      "enabled": true,
+      "priority": 115,
+      "domains": [
+        "https://openani.me"
+      ]
+    },
+    "cizgimax": {
+      "enabled": true,
+      "priority": 116,
+      "domains": [
+        "https://cizgimax.online"
+      ]
+    },
+    "cizgisite": {
+      "enabled": true,
+      "priority": 117,
+      "domains": [
+        "https://www.cizgi.site"
+      ]
+    },
+    "turkcecizgi": {
+      "enabled": true,
+      "priority": 118,
+      "domains": [
+        "https://turkcecizgifilmarsivi.online"
+      ]
+    },
+    "turkceanime": {
+      "enabled": true,
+      "priority": 119,
+      "domains": [
+        "https://turkceanime.com"
+      ]
+    },
+    "turkanimetv": {
+      "enabled": true,
+      "priority": 120,
+      "domains": [
+        "https://turkanime.live"
+      ]
     }
   }
 }
