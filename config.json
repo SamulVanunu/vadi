@@ -262,6 +262,114 @@
       "domains": [
         "https://dizirex.com"
       ]
+    },
+    "dizigom": {
+      "enabled": true,
+      "priority": 33,
+      "domains": [
+        "https://dizigom2.biz"
+      ]
+    },
+    "canlidizi": {
+      "enabled": true,
+      "priority": 34,
+      "domains": [
+        "https://canlidizi.sbs"
+      ]
+    },
+    "ddizimag": {
+      "enabled": true,
+      "priority": 35,
+      "domains": [
+        "https://ddizimag2.icu"
+      ]
+    },
+    "diziabi": {
+      "enabled": true,
+      "priority": 36,
+      "domains": [
+        "https://www.diziabi.net"
+      ]
+    },
+    "dizibaba": {
+      "enabled": true,
+      "priority": 37,
+      "domains": [
+        "https://dizibaba.biz"
+      ]
+    },
+    "dizibol": {
+      "enabled": true,
+      "priority": 38,
+      "domains": [
+        "https://dizibol.org"
+      ]
+    },
+    "dizicehennemi": {
+      "enabled": true,
+      "priority": 39,
+      "domains": [
+        "https://dizicehennemi.live"
+      ]
+    },
+    "diziizle": {
+      "enabled": true,
+      "priority": 40,
+      "domains": [
+        "https://diziizle3.biz"
+      ]
+    },
+    "dizimom": {
+      "enabled": true,
+      "priority": 41,
+      "domains": [
+        "https://ddizimom.biz"
+      ]
+    },
+    "dizibox": {
+      "enabled": true,
+      "priority": 42,
+      "domains": [
+        "https://www.dizibox.live"
+      ]
+    },
+    "dizisol": {
+      "enabled": true,
+      "priority": 43,
+      "domains": [
+        "https://dizisol.com"
+      ]
+    },
+    "dizilla": {
+      "enabled": true,
+      "priority": 44,
+      "domains": [
+        "https://dizilla.la"
+      ],
+      "player": [
+        "https://dizilla.now/"
+      ]
+    },
+    "fullhdfilmizlesene": {
+      "enabled": true,
+      "priority": 45,
+      "domains": [
+        "https://www.fullhdfilmizlesene.now"
+      ]
+    },
+    "jetfilmizle": {
+      "enabled": true,
+      "priority": 46,
+      "domains": [
+        "https://jetfilmizle.eu"
+      ]
+    },
+    "kultfilmler": {
+      "enabled": true,
+      "priority": 47,
+      "domains": [
+        "https://kultfilmler.net"
+      ]
     }
   }
 }

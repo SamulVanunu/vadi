@@ -13,7 +13,9 @@ HDFilmCehennemi, DiziYou, HDFilmDelisi, FilmModu, DiziBak, DDiziBox, SetFilmizle
 HDFilmizle (.best ve .live/.to/.vip), DiziFilmizle, DDizi, ATV, Show TV, Kanal D,
 puhutv, YabancıDizi, Dizibal, LiderFilm, HDFilmDiziIzle, DiziPod, SinemaIzle,
 Dizimanya, RoketDizi, SinemaCX, HintFilmIzle, Filmizyon, WebteIzle, FilmMakinesi,
-FilmizleTV, DiziFilmNow, HDFilmizleyelim, Dizirex.
+FilmizleTV, DiziFilmNow, HDFilmizleyelim, Dizirex, Dizigom, CanliDizi, DDizimag,
+DiziAbi, Dizibaba, DiziBol, DiziCehennemi, Diziizle, DiziMom, DiziBox, DiziSol,
+Dizilla, FullHDFilmizlesene, JetFilmizle, KultFilmler.
 
 Alan adları `config.json` ve `providers/turkce.js` içindeki `DEFAULT_CONFIG`'te durur;
 bir site adres değiştirirse ikisinde de güncellenir.
