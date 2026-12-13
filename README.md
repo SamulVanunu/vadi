@@ -3,7 +3,7 @@
 Nuvio için film ve dizi kaynakları. İki sağlayıcı içerir:
 
 - **Türkçe Kaynaklar** — Türkçe dublaj/altyazılı film ve diziler, yerli diziler
-  (ATV, Show TV, Kanal D, puhutv, TRT1, TV8, Star TV, NOW ve DMAX'teki ücretsiz bölümler dahil;
+  (ATV, Show TV, Kanal D, puhutv, TRT1, TV8, Star TV, NOW, DMAX, TLC, TV2, Kanal 7 ve Minika'daki ücretsiz bölümler dahil;
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
@@ -11,7 +11,7 @@ Nuvio için film ve dizi kaynakları. İki sağlayıcı içerir:
 
 HDFilmCehennemi, DiziYou, HDFilmDelisi, FilmModu, DiziBak, DDiziBox, SetFilmizle,
 HDFilmizle (.best ve .live/.to/.vip), DiziFilmizle, DDizi, ATV, Show TV, Kanal D,
-puhutv, TRT1, TV8, Star TV, NOW, DMAX, YabancıDizi, Dizibal, LiderFilm, HDFilmDiziIzle, DiziPod, SinemaIzle,
+puhutv, TRT1, TV8, Star TV, NOW, DMAX, TLC, TV2, Kanal 7, Minika Çocuk, Minika Go, YabancıDizi, Dizibal, LiderFilm, HDFilmDiziIzle, DiziPod, SinemaIzle,
 Dizimanya, RoketDizi, SinemaCX, HintFilmIzle, Filmizyon, WebteIzle, FilmMakinesi,
 FilmizleTV, DiziFilmNow, HDFilmizleyelim, Dizirex, Dizigom, CanliDizi, DDizimag,
 DiziAbi, Dizibaba, DiziBol, DiziCehennemi, Diziizle, DiziMom, DiziBox, DiziSol,

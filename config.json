@@ -748,6 +748,41 @@
       "domains": [
         "https://www.dmax.com.tr"
       ]
+    },
+    "tv2": {
+      "enabled": true,
+      "priority": 102,
+      "domains": [
+        "https://www.tv2.com.tr"
+      ]
+    },
+    "minikacocuk": {
+      "enabled": true,
+      "priority": 103,
+      "domains": [
+        "https://www.minikacocuk.com.tr"
+      ]
+    },
+    "minikago": {
+      "enabled": true,
+      "priority": 104,
+      "domains": [
+        "https://www.minikago.com.tr"
+      ]
+    },
+    "tlctr": {
+      "enabled": true,
+      "priority": 105,
+      "domains": [
+        "https://www.tlctv.com.tr"
+      ]
+    },
+    "izle7": {
+      "enabled": true,
+      "priority": 106,
+      "domains": [
+        "https://www.izle7.com"
+      ]
     }
   }
 }
