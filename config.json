@@ -370,6 +370,307 @@
       "domains": [
         "https://kultfilmler.net"
       ]
+    },
+    "buzfilmizle": {
+      "enabled": true,
+      "priority": 48,
+      "domains": [
+        "https://www.buzfilmizle3.com"
+      ]
+    },
+    "zipfilmizle": {
+      "enabled": true,
+      "priority": 49,
+      "domains": [
+        "https://www.zipfilmizle.org"
+      ]
+    },
+    "sinezy": {
+      "enabled": true,
+      "priority": 50,
+      "domains": [
+        "https://sinezy.si"
+      ]
+    },
+    "bicaps": {
+      "enabled": true,
+      "priority": 51,
+      "domains": [
+        "https://www.bicaps.live"
+      ]
+    },
+    "filmdozu": {
+      "enabled": true,
+      "priority": 52,
+      "domains": [
+        "https://filmdozu.com"
+      ]
+    },
+    "filmifullizle": {
+      "enabled": true,
+      "priority": 53,
+      "domains": [
+        "https://www.filmifullizle.news"
+      ]
+    },
+    "hdfilmizlebiz": {
+      "enabled": true,
+      "priority": 54,
+      "domains": [
+        "https://hdfilmizle.biz"
+      ]
+    },
+    "filmkovasi": {
+      "enabled": true,
+      "priority": 55,
+      "domains": [
+        "https://filmkovasi.co"
+      ]
+    },
+    "izlefilm": {
+      "enabled": true,
+      "priority": 56,
+      "domains": [
+        "https://izlefilm.net"
+      ]
+    },
+    "kralfilmizle": {
+      "enabled": true,
+      "priority": 57,
+      "domains": [
+        "https://filmizlehd.click"
+      ]
+    },
+    "lovefilm": {
+      "enabled": true,
+      "priority": 58,
+      "domains": [
+        "https://lovefilmizle.net"
+      ]
+    },
+    "netfilmizle": {
+      "enabled": true,
+      "priority": 59,
+      "domains": [
+        "https://netfilmizle.com"
+      ]
+    },
+    "onlinefilmizle": {
+      "enabled": true,
+      "priority": 60,
+      "domains": [
+        "https://onlinefilmizle.net"
+      ]
+    },
+    "webfilmizle": {
+      "enabled": true,
+      "priority": 61,
+      "domains": [
+        "https://webfilmizle.com"
+      ]
+    },
+    "filmcibaba": {
+      "enabled": true,
+      "priority": 62,
+      "domains": [
+        "https://filmizleme.click"
+      ]
+    },
+    "venusfilmizle": {
+      "enabled": true,
+      "priority": 63,
+      "domains": [
+        "https://venusfilmizle.com"
+      ]
+    },
+    "filmgecesi": {
+      "enabled": true,
+      "priority": 64,
+      "domains": [
+        "https://www.filmgecesi.vip"
+      ]
+    },
+    "dizidad": {
+      "enabled": true,
+      "priority": 65,
+      "domains": [
+        "https://www.dizidad.com"
+      ]
+    },
+    "dizican": {
+      "enabled": true,
+      "priority": 66,
+      "domains": [
+        "https://dizican.cc"
+      ]
+    },
+    "dizifon": {
+      "enabled": true,
+      "priority": 67,
+      "domains": [
+        "https://www.dizifon.cc"
+      ]
+    },
+    "dizikutusu": {
+      "enabled": true,
+      "priority": 68,
+      "domains": [
+        "https://dizikutusu.com"
+      ]
+    },
+    "dizirella": {
+      "enabled": true,
+      "priority": 69,
+      "domains": [
+        "https://dizirella.one"
+      ]
+    },
+    "dizilab": {
+      "enabled": true,
+      "priority": 70,
+      "domains": [
+        "https://dizilab.cc"
+      ]
+    },
+    "trdiziizle": {
+      "enabled": true,
+      "priority": 71,
+      "domains": [
+        "https://www.trdiziizle.tv"
+      ]
+    },
+    "zdizi": {
+      "enabled": true,
+      "priority": 72,
+      "domains": [
+        "https://zdizi.com"
+      ]
+    },
+    "dizilife": {
+      "enabled": true,
+      "priority": 73,
+      "domains": [
+        "https://dizi89.life"
+      ]
+    },
+    "webdramaturkey": {
+      "enabled": true,
+      "priority": 74,
+      "domains": [
+        "https://webdramaturkey2.com"
+      ]
+    },
+    "koreanturk": {
+      "enabled": true,
+      "priority": 75,
+      "domains": [
+        "https://koreanturk.tv"
+      ]
+    },
+    "dizikorea": {
+      "enabled": true,
+      "priority": 76,
+      "domains": [
+        "https://dizikorea3.com"
+      ]
+    },
+    "asyafanatikleri": {
+      "enabled": true,
+      "priority": 77,
+      "domains": [
+        "https://asyafanatikleri.vip"
+      ]
+    },
+    "asyadizi": {
+      "enabled": true,
+      "priority": 78,
+      "domains": [
+        "https://asyadizi.com"
+      ]
+    },
+    "asyadizileriizle": {
+      "enabled": true,
+      "priority": 79,
+      "domains": [
+        "https://asyadizileriizle.com"
+      ]
+    },
+    "asyamax": {
+      "enabled": true,
+      "priority": 80,
+      "domains": [
+        "https://asyamax.com"
+      ]
+    },
+    "asyafilmizle": {
+      "enabled": true,
+      "priority": 81,
+      "domains": [
+        "https://asyafilmizle.com"
+      ]
+    },
+    "birasyadizi": {
+      "enabled": true,
+      "priority": 82,
+      "domains": [
+        "https://www.birasyadizi.cx"
+      ]
+    },
+    "asyaanimeleri": {
+      "enabled": true,
+      "priority": 83,
+      "domains": [
+        "https://asyaanimeleri.top"
+      ]
+    },
+    "asyawatch": {
+      "enabled": true,
+      "priority": 84,
+      "domains": [
+        "https://asyawatch.com"
+      ]
+    },
+    "sinemakolik": {
+      "enabled": true,
+      "priority": 85,
+      "domains": [
+        "https://sinemakolik.com"
+      ]
+    },
+    "dizipal": {
+      "enabled": true,
+      "priority": 86,
+      "domains": [
+        "https://dizipal1603.com"
+      ]
+    },
+    "selcukflix": {
+      "enabled": true,
+      "priority": 87,
+      "domains": [
+        "https://selcukflix.app"
+      ]
+    },
+    "diziroll": {
+      "enabled": true,
+      "priority": 88,
+      "domains": [
+        "https://diziroll.club"
+      ]
+    },
+    "dizist": {
+      "enabled": true,
+      "priority": 89,
+      "domains": [
+        "https://dizist.live"
+      ]
+    },
+    "p720pizle": {
+      "enabled": true,
+      "priority": 90,
+      "domains": [
+        "https://720pizle.my"
+      ]
     }
   }
 }

@@ -15,7 +15,13 @@ puhutv, YabancıDizi, Dizibal, LiderFilm, HDFilmDiziIzle, DiziPod, SinemaIzle,
 Dizimanya, RoketDizi, SinemaCX, HintFilmIzle, Filmizyon, WebteIzle, FilmMakinesi,
 FilmizleTV, DiziFilmNow, HDFilmizleyelim, Dizirex, Dizigom, CanliDizi, DDizimag,
 DiziAbi, Dizibaba, DiziBol, DiziCehennemi, Diziizle, DiziMom, DiziBox, DiziSol,
-Dizilla, FullHDFilmizlesene, JetFilmizle, KultFilmler.
+Dizilla, FullHDFilmizlesene, JetFilmizle, KultFilmler, BuzFilmizle, ZipFilmizle, Sinezy,
+BiCaps, FilmDozu, FilmiFullizle, HDFilmizle (biz), FilmKovasi, IzleFilm, KralFilmizle,
+LoveFilm, NetFilmizle, OnlineFilmizle, WebFilmizle, FilmciBaba, VenusFilmizle, FilmGecesi,
+DiziDad, DiziCan, DiziFon, DiziKutusu, Dizirella, Dizilab, TrDiziIzle, ZDizi, DiziLife,
+WebDramaTurkey, KoreanTurk, DiziKorea, AsyaFanatikleri, AsyaDizi, AsyaDizileriIzle, AsyaMax,
+AsyaFilmizle, BirAsyaDizi, AsyaAnimeleri, AsyaWatch, Sinemakolik, DiziPal, SelcukFlix,
+DiziRoll, Dizist, 720pIzle.
 
 Alan adları `config.json` ve `providers/turkce.js` içindeki `DEFAULT_CONFIG`'te durur;
 bir site adres değiştirirse ikisinde de güncellenir.
