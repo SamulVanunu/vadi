@@ -390,10 +390,14 @@ async function request(url, opts) {
     if (timedOut) throw new Error('zaman aşımı');
     var text = await res.text();
     var setCookie = '';
+    var location = '';
     try {
-      if (res.headers && typeof res.headers.get === 'function') setCookie = res.headers.get('set-cookie') || '';
+      if (res.headers && typeof res.headers.get === 'function') {
+        setCookie = res.headers.get('set-cookie') || '';
+        location = res.headers.get('location') || '';
+      }
     } catch (e) { /* başlık okunamadı */ }
-    return { status: res.status, text: text, finalUrl: res.url || url, setCookie: setCookie };
+    return { status: res.status, text: text, finalUrl: res.url || url, setCookie: setCookie, location: location };
   } catch (e) {
     if (timedOut) throw new Error('zaman aşımı');
     if (e && /abort/i.test(e.name || '')) throw new Error('zaman aşımı');
@@ -616,7 +620,16 @@ var DEFAULT_CONFIG = {
     minidiziizle: { enabled: true, priority: 127, domains: ['https://minidiziizle.com'] },
     yerlidiziler: { enabled: true, priority: 128, domains: ['https://yerlidiziler.com.tr'] },
     weboo: { enabled: true, priority: 129, domains: ['https://weboo.com.tr'] },
-    onlinedizi: { enabled: true, priority: 130, domains: ['https://onlinedizi.eu'] }
+    onlinedizi: { enabled: true, priority: 130, domains: ['https://onlinedizi.eu'] },
+    diziasia: { enabled: true, priority: 131, domains: ['https://diziasia.com'] },
+    shortizle: { enabled: true, priority: 132, domains: ['https://shortizle.com'] },
+    yesilcamtv: { enabled: true, priority: 133, domains: ['https://yesilcamtv.com.tr'] },
+    filmmirasim: { enabled: true, priority: 134, domains: ['https://filmmirasim.ktb.gov.tr'] },
+    filmizlehell: { enabled: true, priority: 135, domains: ['https://filmizlehell.net'] },
+    seicode: { enabled: true, priority: 136, domains: ['https://seicode.net'] },
+    belgeselx: { enabled: true, priority: 137, domains: ['https://belgeselx.com'] },
+    turkcedizi: { enabled: true, priority: 138, domains: ['https://turkcedizi.com'] },
+    youtubedizifilm: { enabled: true, priority: 139, domains: ['https://www.youtube.com'] }
   }
 };
 
@@ -9414,6 +9427,745 @@ var onlinedizi = {
 
 ADAPTERS.push(onlinedizi);
 
+// ===== Parti 8: kalan siteler (Asya, kısa dizi, Yeşilçam, belgesel, YouTube) =====
+
+// ---- DiziAsia ----
+// /ajax/search?q= (yedek: /arama/<ad>) → film ya da sezon akordeonundaki bölüm → btn-stream data-id →
+// POST /ajax/embed → iframe (ok.ru / VK / vidmoly).
+
+var diziasia = {
+  id: 'diziasia',
+  name: 'DiziAsia',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    var isTv = siteTv(req);
+    var queries = queryVariants(req.details || {});
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var bases = siteBases(ctx, 'diziasia');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && !hit; q += 1) {
+        var rows = [];
+        var s = await ctx.http.get(base + '/ajax/search?q=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var re = /<a[^>]+class="[^"]*ss-item[^"]*"[^>]+href="([^"]+)"[\s\S]*?<(?:div|span)[^>]*class="[^"]*ss-title[^"]*"[^>]*>([^<]+)<\/(?:div|span)>/gi;
+        var m;
+        while (s && (m = re.exec(s.text))) rows.push({ url: absUrl(m[1], base), title: decodeEntities(m[2]).trim() });
+        if (!rows.length) {
+          var a = await ctx.http.get(base + '/arama/' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+          var re2 = /<a[^>]+href="([^"]+)"[^>]*class="card[^"]*"[^>]*>([\s\S]{0,900}?)<\/a>/gi;
+          while (a && (m = re2.exec(a.text))) {
+            var t = (/<h3[^>]*class="[^"]*title[^"]*"[^>]*>([^<]+)<\/h3>/.exec(m[2]) || /alt="([^"]+)"/.exec(m[2]) || [])[1];
+            if (t) rows.push({ url: absUrl(m[1], base), title: decodeEntities(t).trim() });
+          }
+        }
+        hit = pickNamed(rows.filter(function (r) { return (r.url.indexOf('/film/') !== -1) === !isTv; }), function (r) { return [r.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var epUrl = hit.url;
+      var html;
+      if (!isTv) {
+        var fp = await ctx.http.get(epUrl, { headers: hfcHeaders(base + '/') });
+        html = fp && fp.status < 400 ? fp.text : '';
+      } else {
+        var dp = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+        if (!dp || dp.status >= 400) continue;
+        epUrl = null;
+        var blocks = dp.text.split(/<div[^>]+class="[^"]*accordion-item[^"]*"/i);
+        for (var i = 1; i < blocks.length && !epUrl; i += 1) {
+          var head = stripTags((/class="[^"]*accordion-header[^"]*"[^>]*>([\s\S]*?)<\/div>/i.exec(blocks[i]) || [])[1] || '');
+          if (parseInt((/(\d+)/.exec(head) || [])[1] || '1', 10) !== se) continue;
+          var er = /<a[^>]+class="[^"]*episode[^"]*"[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+          var em;
+          while ((em = er.exec(blocks[i])) && !epUrl) if (parseInt((/(\d+)/.exec(stripTags(em[2])) || [])[1] || '0', 10) === ep) epUrl = urlJoin(hit.url, em[1]);
+        }
+        if (!epUrl) {
+          var fb = new RegExp('href="([^"]*sezon-' + se + '[^"]*bolum-' + ep + '[^"]*)"', 'i').exec(dp.text) || new RegExp('href="([^"]*-' + se + '-sezon-' + ep + '-bolum[^"]*)"', 'i').exec(dp.text);
+          if (fb) epUrl = urlJoin(hit.url, fb[1]);
+        }
+        if (!epUrl) continue;
+        var ep2 = await ctx.http.get(epUrl, { headers: hfcHeaders(hit.url) });
+        html = ep2 && ep2.status < 400 ? ep2.text : '';
+      }
+      var ids = [];
+      var ir = /btn-stream[^>]+data-id="([^"]+)"/gi;
+      var im;
+      while ((im = ir.exec(html || ''))) if (ids.indexOf(im[1].trim()) === -1) ids.push(im[1].trim());
+      var ref = epUrl;
+      var jobs = ids.slice(0, 6).map(function (id) {
+        return async function () {
+          var r = await ctx.http.postForm(base + '/ajax/embed', { id: id }, { headers: { Referer: ref, Origin: base, 'X-Requested-With': 'XMLHttpRequest' } });
+          var src = r && (/<iframe[^>]+(?:data-src|src)="([^"]+)"/i.exec(r.text) || [])[1];
+          if (!src) return [];
+          var embed = absUrl(decodeEntities(src), base);
+          if (!/ok\.ru|odnoklassniki|vk\.com\/video_ext|vkvideo\.ru|vidmoly\./i.test(embed)) return [];
+          return animeEmbed(ctx, embed, ref, 'DiziAsia', 'TR Altyazı');
+        };
+      });
+      var out = await animeEmbedAll(ctx, jobs, 6);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(diziasia);
+
+// ---- Shortizle ----
+// /search?q= (Inertia data-page: titles.data) → /watch/<slug>/<S>/<E> (çerezler) → externalSources
+// (doğrudan url ya da resolve_url JSON; altyazı). Fragmanlar atlanır.
+
+function inertiaProps(html) {
+  var raw = (/<script[^>]*data-page[^>]*>([\s\S]*?)<\/script>/i.exec(String(html || '')) || [])[1];
+  if (!raw) {
+    var attr = (/data-page="([^"]+)"/.exec(String(html || '')) || [])[1];
+    if (attr) raw = decodeEntities(attr);
+  }
+  return ((jsonOr(raw, {}) || {}).props) || null;
+}
+
+var shortizle = {
+  id: 'shortizle',
+  name: 'Shortizle',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!siteTv(req)) return [];
+    var queries = queryVariants(req.details || {});
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var bases = siteBases(ctx, 'shortizle');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var slug = null;
+      for (var q = 0; q < queries.length && !slug; q += 1) {
+        var s = await ctx.http.get(base + '/search?q=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var props = inertiaProps(s && s.text);
+        var hit = pickNamed(((props && props.titles && props.titles.data) || []).filter(function (r) { return r && r.slug; }), function (r) { return [r.name]; }, queries, 0.85);
+        if (hit) slug = String(hit.slug).trim();
+      }
+      if (!slug) continue;
+      var epUrl = base + '/watch/' + slug + '/' + se + '/' + ep;
+      var page = await ctx.http.get(epUrl, { headers: hfcHeaders(base + '/watch/' + slug) });
+      if (!page || page.status >= 400) continue;
+      var cookie = cookieHeader(page.setCookie);
+      var ext = (inertiaProps(page.text) || {}).externalSources || {};
+      var jobs = [];
+      Object.keys(ext).forEach(function (key) {
+        if (/fragman/i.test(key)) return;
+        var label = key === 'dublaj' ? 'TR Dublaj' : (key === 'altyazi' ? 'TR Altyazı' : key);
+        (ext[key] || []).forEach(function (src) {
+          if (!src) return;
+          jobs.push(async function () {
+            var url = String(src.url || '').trim();
+            if (!url && src.resolve_url) {
+              var h = { Accept: 'application/json', Referer: epUrl };
+              if (cookie) h.Cookie = cookie;
+              var rr = await ctx.http.get(absUrl(String(src.resolve_url), base), { headers: h });
+              url = String((jsonOr(rr && rr.text, {}) || {}).url || '').trim();
+            }
+            if (!/^https?:/i.test(url)) return [];
+            var subRaw = String(src.subtitle_url || '').trim();
+            var subs = subRaw && subRaw !== 'null' ? [{ id: 'sz', url: absUrl(subRaw, base), language: 'tr', name: 'Türkçe' }] : [];
+            var hls = (src.type === 'hls' || /\.m3u8/i.test(url)) && !/\.(?:mp4|mkv|webm)(\?|$)/i.test(url);
+            var mq = (/(\d{3,4})/.exec(String(src.quality || src.label || '')) || [])[1];
+            return [fileStream(url, { 'User-Agent': DEFAULT_UA, 'Referer': base + '/' }, { site: 'Shortizle', audio: label, quality: mq ? mq + 'p' : undefined, kind: hls ? 'hls' : 'mp4', subtitles: subs })];
+          });
+        });
+      });
+      var out = await animeEmbedAll(ctx, jobs, 8);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(shortizle);
+
+// ---- YeşilçamTV ----
+// /?s= (poster kartları; başlık, en uzun kelime) → film sayfası → Rumble gömmesi (ya da oEmbed) → HLS/MP4; doğrudan dosyalar.
+
+async function rumbleStreams(ctx, page, site) {
+  var id = (/rumble\.com\/embed\/([^\/"'?#]+)/.exec(page) || [])[1];
+  if (!id) {
+    var watch = /https?:\/\/(?:www\.)?rumble\.com\/v[0-9a-zA-Z]+-[^\/"'?#\s<>]+/.exec(page);
+    if (watch) {
+      var oe = await ctx.http.get('https://rumble.com/api/Media/oembed.json?url=' + encodeURIComponent(watch[0]), { headers: hfcHeaders('https://rumble.com/') });
+      id = (/rumble\.com\\?\/embed\\?\/([^\\\/"'?#]+)/.exec((oe && oe.text) || '') || [])[1];
+    }
+  }
+  if (!id) return [];
+  var embed = await ctx.http.get('https://rumble.com/embed/' + id + '/', { headers: hfcHeaders('https://rumble.com/') });
+  var section = String((embed && embed.text) || '').split('"timeline"')[0];
+  var re = /"(\d+|tar|mp4)":\{"url":"(https:[^"]+?)","meta":\{"bitrate":\d+,"size":\d+,"w":\d+,"h":(\d+)/g;
+  var hls = [];
+  var mp4 = [];
+  var m;
+  while ((m = re.exec(section))) {
+    var u = m[2].replace(/\\\//g, '/');
+    var h = parseInt(m[3], 10) || 0;
+    if (u.indexOf('r_file=chunklist.m3u8') !== -1) hls.push([u, h]);
+    else if (/\.mp4(\?|$)/i.test(u) && h >= 240) mp4.push([u, h]);
+  }
+  var list = hls.length ? hls : mp4;
+  var seenQ = {};
+  return list.sort(function (a, c) { return c[1] - a[1]; }).filter(function (x) { if (seenQ[x[1]]) return false; seenQ[x[1]] = true; return true; }).map(function (x) {
+    return fileStream(x[0], { 'User-Agent': DEFAULT_UA, 'Referer': 'https://rumble.com/' }, { site: site, audio: 'Türkçe', quality: x[1] ? x[1] + 'p' : undefined, kind: hls.length ? 'hls' : 'mp4' });
+  });
+}
+
+var yesilcamtv = {
+  id: 'yesilcamtv',
+  name: 'YeşilçamTV',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var d = req.details || {};
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'yesilcamtv');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var esc = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var hit = null;
+      var tries = queries.slice();
+      var longest = String(queries[0] || '').split(/\s+/).sort(function (x, y) { return y.length - x.length; })[0];
+      if (longest && tries.indexOf(longest) === -1) tries.push(longest);
+      for (var q = 0; q < tries.length && !hit; q += 1) {
+        var s = await ctx.http.get(base + '/?s=' + encodeURIComponent(tries[q]), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var re = new RegExp('<div class="poster">\\s*<a href="(' + esc + '/[^"]+)"[^>]*>[\\s\\S]{0,700}?alt="([^"]*)"', 'g');
+        var m;
+        while (s && (m = re.exec(s.text))) {
+          if (/\/(?:category|tag|oyuncu|yil|page|wp-|login|uye-ol|giris)\b/i.test(m[1])) continue;
+          cards.push({ url: m[1], title: decodeEntities(m[2]), year: yearIn(m[1] + ' ' + m[2]) });
+        }
+        hit = pickBest(cards, queries, d.year, 0.85);
+      }
+      if (!hit) continue;
+      var page = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!page || page.status >= 400) continue;
+      var out = await rumbleStreams(ctx, page.text, 'YeşilçamTV');
+      var dr = /https?:\/\/[^"'\s<>]+?\.(?:m3u8|mp4)(?:\?[^"'\s<>]*)?/g;
+      var dm;
+      while ((dm = dr.exec(page.text))) out.push(fileStream(dm[0], { 'User-Agent': DEFAULT_UA, 'Referer': hit.url }, { site: 'YeşilçamTV', audio: 'Türkçe' }));
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(yesilcamtv);
+
+// ---- Film Mirasım (Kültür ve Turizm Bakanlığı arşivi) ----
+// /tr/search?q= (yedek: kategori sayfaları) → /tr/film/… → sayfadaki .m3u8 adresleri.
+
+var filmmirasim = {
+  id: 'filmmirasim',
+  name: 'Film Mirasım',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var queries = queryVariants(req.details || {});
+    var bases = siteBases(ctx, 'filmmirasim');
+    var cardsOf = function (html, base) {
+      var out = [];
+      var re = /<a([^>]*href="([^"]*\/tr\/film\/[^"]+)"[^>]*)>([\s\S]*?)<\/a>/gi;
+      var m;
+      while ((m = re.exec(String(html || '')))) {
+        var inner = stripTags(m[3]).replace(/\s+/g, ' ').trim();
+        var attr = (/title="([^"]+)"/i.exec(m[1]) || /alt="([^"]+)"/i.exec(m[3]) || [])[1] || '';
+        var label = inner && !/^oynat$/i.test(inner) ? inner : attr;
+        if (label) out.push({ url: absUrl(m[2], base), title: decodeEntities(label) });
+      }
+      return out;
+    };
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && !hit; q += 1) {
+        var s = await ctx.http.get(base + '/tr/search?q=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        hit = pickNamed(cardsOf(s && s.text, base), function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) {
+        var cats = ['/tr/categories/6', '/tr/categories/5', '/tr/categories/18', '/tr/categories/19', '/tr/categories/20', '/tr/categories/23'];
+        for (var c = 0; c < cats.length && !hit; c += 1) {
+          var cp = await ctx.http.get(base + cats[c], { headers: hfcHeaders(base + '/') });
+          hit = pickNamed(cardsOf(cp && cp.text, base), function (x) { return [x.title]; }, queries, 0.85);
+        }
+      }
+      if (!hit) continue;
+      var page = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!page || page.status >= 400) continue;
+      var out = [];
+      var seen = {};
+      var re = /https?:\/\/[^"'\s<>]+\.m3u8(?:\?[^"'\s<>]*)?/gi;
+      var m;
+      while ((m = re.exec(page.text))) {
+        if (seen[m[0]]) continue;
+        seen[m[0]] = true;
+        out = out.concat(await hlsStream(ctx, m[0], { 'User-Agent': DEFAULT_UA, 'Referer': base + '/' }, { site: 'Film Mirasım', audio: 'Türkçe' }));
+      }
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(filmmirasim);
+
+// ---- FilmizleHell ----
+// /arama?q= (/film/ kartları) → playturka.space/#<kimlik> → /api/video-url (atbash + rakam kaydırma + base64 JSON) →
+// files.masterUrl (+ altyazılar).
+
+function playturkaDecode(enc) {
+  var raw = String(enc || '').trim();
+  var out = '';
+  for (var i = 0; i < raw.length; i += 1) {
+    var c = raw.charCodeAt(i);
+    if (c >= 65 && c <= 90) out += String.fromCharCode(90 - (c - 65));
+    else if (c >= 97 && c <= 122) out += String.fromCharCode(122 - (c - 97));
+    else if (c >= 48 && c <= 52) out += String.fromCharCode(c + 5);
+    else if (c >= 53 && c <= 57) out += String.fromCharCode(c - 5);
+    else if (c === 45) out += '+';
+    else if (c === 95) out += '/';
+    else out += raw.charAt(i);
+  }
+  return jsonOr(utf8Text(base64Bytes(out)), null);
+}
+
+var filmizlehell = {
+  id: 'filmizlehell',
+  name: 'FilmizleHell',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var queries = queryVariants(req.details || {});
+    var bases = siteBases(ctx, 'filmizlehell');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && !hit; q += 1) {
+        var s = await ctx.http.get(base + '/arama?q=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var re = /<a[^>]+href="(https?:\/\/[^"]+\/film\/[^"]+|\/film\/[^"]+)"[^>]*>/gi;
+        var m;
+        while (s && (m = re.exec(s.text))) {
+          var tm = /title="([^"]+)"/i.exec(m[0]) || /aria-label="([^"]+)"/i.exec(m[0]);
+          if (tm) cards.push({ url: absUrl(m[1], base), title: decodeEntities(tm[1]) });
+        }
+        hit = pickNamed(cards, function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var page = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!page || page.status >= 400) continue;
+      var ids = [];
+      var ir = /https?:\/\/[a-z0-9.-]*playturka\.space\/#([A-Za-z0-9_-]+)/g;
+      var im;
+      while ((im = ir.exec(page.text))) if (ids.indexOf(im[1]) === -1) ids.push(im[1]);
+      var origin = 'https://p.playturka.space';
+      var jobs = ids.map(function (vid) {
+        return async function () {
+          var r = await ctx.http.get(origin + '/api/video-url?id=' + encodeURIComponent(vid), { headers: hfcHeaders(origin + '/') });
+          var j = playturkaDecode(r && r.text);
+          var master = j && j.files && j.files.masterUrl;
+          if (!master) return [];
+          var subsObj = j.files.subtitles || {};
+          var subs = Object.keys(subsObj).filter(function (k) { return subsObj[k]; }).map(function (k, i) { return { id: 'pt' + i, url: subsObj[k], language: k, name: k.toUpperCase() }; });
+          return hlsStream(ctx, master, { 'User-Agent': DEFAULT_UA, 'Referer': origin + '/' }, { site: 'FilmizleHell', audio: 'PlayTurka', subtitles: subs });
+        };
+      });
+      var out = await animeEmbedAll(ctx, jobs, 4);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(filmizlehell);
+
+// ---- SeiCode (anime) ----
+// /api/anime/search?q= (english / romaji / alternativeTitles) → /api/anime/<slug> → sezon/bölüm video_links →
+// tau-video / LPlayGo (packer) / ok.ru / vidmoly.
+
+var seicode = {
+  id: 'seicode',
+  name: 'SeiCode',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!siteTv(req) || !animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var bases = siteBases(ctx, 'seicode');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var h = { 'User-Agent': DEFAULT_UA, Origin: base, Referer: base + '/' };
+      var slug = null;
+      for (var q = 0; q < info.queries.length && !slug; q += 1) {
+        var s = await ctx.http.get(base + '/api/anime/search?q=' + encodeURIComponent(info.queries[q]), { headers: h });
+        var items = jsonOr(s && s.text, []);
+        var hit = pickNamed(Array.isArray(items) ? items.filter(function (x) { return x && x.slug; }) : [],
+          function (x) { return [x.english, x.romaji].concat(x.alternativeTitles || []); }, info.queries, 0.85);
+        if (hit) slug = hit.slug;
+      }
+      if (!slug) continue;
+      var dr = await ctx.http.get(base + '/api/anime/' + slug, { headers: h });
+      var det = jsonOr(dr && dr.text, {}) || {};
+      var links = null;
+      (det.seasons || []).forEach(function (sn) {
+        if (!sn || sn.season_number !== se) return;
+        (sn.episodes || []).forEach(function (e) { if (e && e.episode_number === ep) links = e.video_links; });
+      });
+      if (!links) continue;
+      var jobs = [];
+      Object.keys(links).forEach(function (k) {
+        var url = String(links[k] || '').trim();
+        if (!url) return;
+        jobs.push(async function () {
+          if (/lplaygo\.com/i.test(url)) {
+            var p = await ctx.http.get(url, { headers: hfcHeaders(base + '/') });
+            var sr = /<script[^>]*>([\s\S]*?)<\/script>/gi;
+            var sm;
+            while (p && (sm = sr.exec(p.text))) {
+              var body = /eval\(function\(p,a,c,k,e,d\)/.test(sm[1]) ? (unpackAny(sm[1]) || sm[1]) : sm[1];
+              var fm = /file\s*:\s*["'](https?:\/\/[^"']+\.m3u8[^"']*)/.exec(body);
+              if (fm) return hlsStream(ctx, fm[1], { 'User-Agent': DEFAULT_UA, 'Referer': url }, { site: 'SeiCode', audio: 'LPlayGo' });
+            }
+            return [];
+          }
+          if (!/tau-video\.|ok\.ru|vidmoly\./i.test(url)) return [];
+          return animeEmbed(ctx, url, base + '/', 'SeiCode', k);
+        });
+      });
+      var out = await animeEmbedAll(ctx, jobs, 6);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(seicode);
+
+// ---- BelgeselX ----
+// sitemap.xml'deki belgesel slug'ları (ad eşleşmesi, sondaki Roma rakamı / sayı) → px-ep-row (sezon/bölüm) →
+// /video/data/new*.php?id=&sira= → ok.ru / doğrudan dosya / Google kaynaklı yönlendirme.
+
+var belgeselxSlugs = null;
+var BELGESELX_SRC = { '0': 'new5', '2': 'new1', '5': 'new4', '3': 'new2', '4': 'new3' };
+var BELGESELX_ROMAN = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10' };
+
+function belgeselxRows(html) {
+  var out = [];
+  var re = /<a[^>]*px-ep-row[^>]*>/g;
+  var m;
+  while ((m = re.exec(String(html || '')))) {
+    var on = decodeEntities((/onclick="([^"]*)"/.exec(m[0]) || [])[1] || '');
+    var args = [];
+    var r2 = /'([^']*)'/g;
+    var a;
+    while ((a = r2.exec(on))) args.push(a[1]);
+    if (args.length >= 9) out.push(args);
+  }
+  return out;
+}
+
+var belgeselx = {
+  id: 'belgeselx',
+  name: 'BelgeselX',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!siteTv(req)) return [];
+    var queries = queryVariants(req.details || {});
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var bases = siteBases(ctx, 'belgeselx');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      if (!belgeselxSlugs) {
+        var sm = await ctx.http.get(base + '/sitemap.xml', { headers: hfcHeaders(base + '/') });
+        var list = [];
+        var re = /<loc>https?:\/\/[^<\/]+\/belgesel(?:dizi)?\/([^<]+)<\/loc>/g;
+        var m;
+        while (sm && (m = re.exec(sm.text))) if (list.indexOf(m[1]) === -1) list.push(m[1]);
+        if (list.length) belgeselxSlugs = list;
+      }
+      var slugs = [];
+      (belgeselxSlugs || []).forEach(function (slug) {
+        queries.forEach(function (qq) {
+          var fq = normalizeTitle(qq);
+          var toks = fq.split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1; });
+          if (!toks.length) return;
+          var tail = toks[toks.length - 1];
+          var want = BELGESELX_ROMAN[tail] || (/^\d+$/.test(tail) ? tail : '');
+          var stem = (want ? toks.slice(0, -1) : toks).join('-');
+          var rank = normalizeTitle(slug.replace(/-/g, ' ')) === fq ? 0 : (want && new RegExp('^' + stem + '[-_/ ]' + want + '$').test(slug) ? 1 : -1);
+          if (rank >= 0 && !slugs.some(function (x) { return x.slug === slug; })) slugs.push({ slug: slug, rank: rank });
+        });
+      });
+      slugs.sort(function (x, y) { return x.rank - y.rank; });
+      var hit = null;
+      for (var i = 0; i < slugs.length && i < 4 && !hit; i += 1) {
+        var paths = ['/belgeseldizi/' + slugs[i].slug, '/belgesel/' + slugs[i].slug];
+        for (var p = 0; p < paths.length && !hit; p += 1) {
+          var pg = await ctx.http.get(base + paths[p], { headers: hfcHeaders(base + '/') });
+          if (!pg || pg.status >= 400) continue;
+          var rows = belgeselxRows(pg.text);
+          var pageUrl = base + paths[p];
+          if (!rows.length) {
+            var next = (/href="(https?:\/\/[^"]+\/belgesel\/[^"]+)"/.exec(pg.text) || /href="(\/belgesel\/[^"]+)"/.exec(pg.text) || [])[1];
+            if (next) {
+              pageUrl = absUrl(next, base);
+              var pg2 = await ctx.http.get(pageUrl, { headers: hfcHeaders(base + paths[p]) });
+              rows = belgeselxRows(pg2 && pg2.text);
+            }
+          }
+          var same = rows.filter(function (r) { return (parseInt(r[7], 10) || 0) === se; });
+          var row = same.filter(function (r) { return (parseInt(r[8], 10) || 0) === ep; })[0] || (rows.length === 1 && se === 1 && ep === 1 ? rows[0] : null);
+          if (row) hit = { page: pageUrl, row: row };
+        }
+      }
+      if (!hit) continue;
+      var out = [];
+      for (var slot = 1; slot <= 3; slot += 1) {
+        var file = BELGESELX_SRC[hit.row[slot]];
+        if (!file) continue;
+        var body = await ctx.http.get(base + '/video/data/' + file + '.php?id=' + encodeURIComponent(hit.row[0]) + '&sira=' + slot, { headers: hfcHeaders(hit.page) });
+        var html = (body && body.text) || '';
+        var fr = /<iframe[^>]+src="([^"]*)"/g;
+        var fm;
+        while ((fm = fr.exec(html))) {
+          var src = fm[1].trim();
+          if (/^\d+$/.test(src)) out = out.concat(await resolveEmbed(ctx, 'https://ok.ru/videoembed/' + src, { referer: hit.page, site: 'BelgeselX', audio: 'Türkçe' }));
+          else if (/ok\.ru|odnoklassniki/.test(src)) out = out.concat(await resolveEmbed(ctx, absUrl(src, base), { referer: hit.page, site: 'BelgeselX', audio: 'Türkçe' }));
+          else if (/\.(m3u8|mp4)/.test(src)) out.push(fileStream(absUrl(src, base), { 'User-Agent': DEFAULT_UA, 'Referer': hit.page }, { site: 'BelgeselX', audio: 'Türkçe' }));
+        }
+        var ff = /file\s*:\s*"([^"]*)"/g;
+        while ((fm = ff.exec(html))) {
+          var f = fm[1].trim();
+          if (!f) continue;
+          if (f.indexOf('/video/belgeselx') !== -1) {
+            var r = await ctx.http.get(absUrl(f, base), { headers: hfcHeaders(hit.page), redirect: 'manual' });
+            var loc = (r && r.location) || '';
+            if (/^https?:/.test(loc) && loc.indexOf('/pw/') !== -1 && loc.indexOf('/ogw/') === -1) {
+              var itag = (/=m(\d+)$/.exec(loc) || /[?&]itag=(\d+)/.exec(loc) || [])[1];
+              var qmap = { 18: '360p', 22: '720p', 37: '1080p' };
+              out.push(fileStream(loc, { 'User-Agent': DEFAULT_UA }, { site: 'BelgeselX', audio: 'Türkçe', quality: qmap[itag], kind: 'mp4' }));
+            }
+          } else if (/\.(m3u8|mp4)/.test(f)) {
+            out.push(fileStream(absUrl(f, base), { 'User-Agent': DEFAULT_UA, 'Referer': hit.page }, { site: 'BelgeselX', audio: 'Türkçe' }));
+          }
+        }
+      }
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(belgeselx);
+
+// ---- TürkçeDizi ----
+// /api/search?q= (type, title, href) → sayfa (?sezon=&bolum=) → iframeUrl'ler → oynatıcı:
+// window.__PLAYER__ {stream, subs} ya da ters base64 + CryptoJS "Salted__" AES ile gizlenmiş file:.
+
+function saltedAesDecrypt(blob, pass) {
+  if (blob.length < 24 || utf8Text(blob.slice(0, 8)) !== 'Salted__') return '';
+  var salt = blob.slice(8, 16);
+  var derived = [];
+  var prev = [];
+  while (derived.length < 48) { prev = md5(prev.concat(pass).concat(salt)); derived = derived.concat(prev); }
+  try { return utf8Text(aesCbcDecrypt(derived.slice(0, 32), derived.slice(32, 48), blob.slice(16))); } catch (e) { return ''; }
+}
+
+function turkcediziPlain(html) {
+  var dec = /var\s+(_\w+)\s*=\s*function\s*\(\s*s\s*\)\s*\{\s*return\s+atob\(\s*s\.split\(\s*''\s*\)\.reverse\(\)\.join\(\s*''\s*\)\s*\)\s*\}/.exec(html);
+  if (!dec) return '';
+  var re = new RegExp(dec[1].replace(/\$/g, '\\$') + '\\("([^"]*)"\\)', 'g');
+  var parts = [];
+  var m;
+  while ((m = re.exec(html))) parts.push(m[1]);
+  if (parts.length < 2) return '';
+  var payload = utf8Text(base64Bytes(parts[0].split('').reverse().join('')));
+  var plain = saltedAesDecrypt(base64Bytes(payload), base64Bytes(parts[1].split('').reverse().join('')));
+  var jb = /\[\s*((?:"[^"]*"\s*,?\s*)+)\]\s*\.join\(\s*''\s*\)/.exec(html);
+  if (plain && jb) {
+    var junk = '';
+    var jr = /"([^"]*)"/g;
+    var jm;
+    while ((jm = jr.exec(jb[1]))) junk += jm[1];
+    if (junk) plain = plain.split(junk).join('');
+  }
+  return plain;
+}
+
+var turkcedizi = {
+  id: 'turkcedizi',
+  name: 'TürkçeDizi',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    var isTv = siteTv(req);
+    var queries = queryVariants(req.details || {});
+    var bases = siteBases(ctx, 'turkcedizi');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && !hit; q += 1) {
+        var s = await ctx.http.get(base + '/api/search?q=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var arr = jsonOr(s && s.text, []);
+        hit = pickNamed(Array.isArray(arr) ? arr.filter(function (x) { return x && x.href && (x.type === 'series') === isTv; }) : [],
+          function (x) { return [x.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var target = absUrl(hit.href, base) + (isTv ? '?sezon=' + (parseInt(req.season, 10) || 1) + '&bolum=' + (parseInt(req.episode, 10) || 1) : '');
+      var page = await ctx.http.get(target, { headers: hfcHeaders(base + '/') });
+      if (!page || page.status >= 400) continue;
+      var clean = page.text.replace(/\\\//g, '/').replace(/\\"/g, '"');
+      var frames = [];
+      var fr = /iframeUrl"\s*:\s*"([^"]+)/g;
+      var fm;
+      while ((fm = fr.exec(clean))) if (frames.indexOf(fm[1]) === -1) frames.push(fm[1]);
+      var jobs = frames.map(function (f) {
+        return async function () {
+          var u = absUrl(f, base);
+          var origin = urlOrigin(u) || base;
+          var ph = await ctx.http.get(u, { headers: hfcHeaders(target) });
+          if (!ph || ph.status >= 400) return [];
+          var headers = { 'User-Agent': DEFAULT_UA, 'Referer': origin + '/' };
+          var cfg = jsonOr((/window\.__PLAYER__\s*=\s*(\{[\s\S]*?\});/.exec(ph.text) || [])[1], null);
+          if (cfg && cfg.stream) {
+            var subs = (cfg.subs || []).filter(function (x) { return x && x.src; }).slice(0, 4).map(function (x, i) { return { id: 'td' + i, url: x.src, language: String(x.lang || 'tr'), name: String(x.label || 'Altyazı') }; });
+            if (/\.(?:mp4|mkv|webm)(\?|$)/i.test(String(cfg.stream))) return [fileStream(cfg.stream, headers, { site: 'TürkçeDizi', audio: 'Türkçe', kind: 'mp4', subtitles: subs })];
+            return hlsStream(ctx, cfg.stream, headers, { site: 'TürkçeDizi', audio: 'Türkçe', subtitles: subs });
+          }
+          var file = (/file\s*:\s*"([^"]+)/.exec(turkcediziPlain(ph.text)) || [])[1];
+          if (!/^https?:/i.test(file || '')) return [];
+          if (!/\.m3u8/i.test(file)) return [fileStream(file, headers, { site: 'TürkçeDizi', audio: 'Türkçe', kind: 'mp4' })];
+          return hlsStream(ctx, file, headers, { site: 'TürkçeDizi', audio: 'Türkçe' });
+        };
+      });
+      var out = await animeEmbedAll(ctx, jobs, 6);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(turkcedizi);
+
+// ---- YouTube (tam bölüm / tek parça film) ----
+// youtubei/v1/search (WEB) → süre, ad ve bölüm/sezon numarası tutan videolar (doğrulanmış kanal önce) →
+// youtubei/v1/player (ANDROID) → en yüksek çözünürlüklü birleşik MP4.
+
+var YT_ANDROID_UA = 'com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip';
+var YT_REJECT = /\b(?:fragman|teaser|tanitim|ozet|inceleme|analiz|hikaye|hikayesi|finalin anlami|detay|detaylar|yorum|elestiri|sahne|sahneler|sahneleri|klip|kesit|en komik|unutulmaz|replik|kamera arkasi|behind the scenes|review|react|reaction|explained|ending|recap|facts|soundtrack|ost|canli|live|shorts|part \d+|kisim \d+|parca \d+|ekstra uzun|set arkasi|ozel klip|film gecesi|roportaj)\b/;
+
+function ytText(o) {
+  if (!o) return '';
+  if (o.simpleText) return String(o.simpleText);
+  return (o.runs || []).map(function (r) { return String((r && r.text) || ''); }).join('');
+}
+
+function ytCollect(node, out) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) { node.forEach(function (n) { ytCollect(n, out); }); return; }
+  var vr = node.videoRenderer;
+  if (vr && vr.videoId) {
+    var dur = String(ytText(vr.lengthText)).trim();
+    var sec = /^\d+(?::\d{1,2}){1,2}$/.test(dur) ? dur.split(':').reduce(function (a, x) { return a * 60 + (parseInt(x, 10) || 0); }, 0) : 0;
+    var verified = (vr.ownerBadges || []).some(function (bd) { return String((bd && bd.metadataBadgeRenderer && bd.metadataBadgeRenderer.style) || '').indexOf('VERIFIED') !== -1; });
+    out.push({ id: String(vr.videoId), title: ytText(vr.title).trim(), sec: sec, owner: ytText(vr.ownerText).trim(), verified: verified });
+    return;
+  }
+  Object.keys(node).forEach(function (k) { ytCollect(node[k], out); });
+}
+
+function ytMatches(c, want, isMovie, se, ep) {
+  var w = normalizeTitle(want);
+  var full = normalizeTitle(c.title);
+  if (!w || !full || c.sec <= 0) return false;
+  if (isMovie ? c.sec < 2700 : c.sec < 900) return false;
+  if (YT_REJECT.test(full)) return false;
+  if (!c.verified && !(/[çğıİöşüÇĞÖŞÜ]/.test(c.title + ' ' + c.owner) || /\b(?:turkce|yerli|tek parca|bolum|sezon|dublaj|altyaz|filmi|yesilcam|sinema)\b/.test(full))) return false;
+  var h = normalizeTitle(c.verified ? c.title.split('|')[0] : c.title);
+  if (isMovie) {
+    if (/\b(?:\d+\s*\.?\s*bolum|bolum\s*\d+|\d+\s*\.?\s*sezon|sezon\s*\d+)\b/.test(full)) return false;
+  } else {
+    var sawEp = false;
+    var er = /\b(?:(\d+)\s*\.?\s*bolum|bolum\s*(\d+))\b/g;
+    var m;
+    while ((m = er.exec(full))) { if (parseInt(m[1] || m[2], 10) === ep) sawEp = true; else return false; }
+    if (!sawEp) return false;
+    var sawSe = se === 1;
+    var sr = /\b(?:(\d+)\s*\.?\s*sezon|sezon\s*(\d+))\b/g;
+    while ((m = sr.exec(full))) { if (parseInt(m[1] || m[2], 10) === se) sawSe = true; else return false; }
+    if (!sawSe) return false;
+  }
+  if (h.indexOf(w) !== 0) return false;
+  var rest = h.slice(w.length)
+    .replace(/\b(?:\d+\s*\.?\s*bolum|bolum\s*\d+|\d+\s*\.?\s*sezon|sezon\s*\d+)\b/g, ' ')
+    .replace(/\b(?:19|20)\d{2}\b/g, ' ')
+    .replace(/\b(?:simdi|kalitesiyle|tek|parca|full|hd|4k|uhd|izle|yeni|turkce|dublaj|altyazili|altyazi|yerli|sinema|film|filmi|dram|komedi|aksiyon|korku|macera|romantik|gerilim|aile|sansursuz|orijinal|bolum|bolumler)\b/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  return rest === '';
+}
+
+var youtubedizifilm = {
+  id: 'youtubedizifilm',
+  name: 'YouTube',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    var isMovie = !siteTv(req);
+    var d = req.details || {};
+    var title = d.title || d.originalTitle;
+    if (!title) return [];
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var bases = siteBases(ctx, 'youtubedizifilm');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var query = isMovie ? title + ' tek parça full film' : title + (se > 1 ? ' ' + se + '. Sezon' : '') + ' ' + ep + '. Bölüm';
+      var s = await ctx.http.post(base + '/youtubei/v1/search?prettyPrint=false', JSON.stringify({
+        query: query, context: { client: { clientName: 'WEB', clientVersion: '2.20250312.01.00', hl: 'tr', gl: 'TR' } }
+      }), { headers: { 'Content-Type': 'application/json', 'User-Agent': DEFAULT_UA, 'Accept-Language': 'tr-TR,tr;q=0.9' } });
+      var all = [];
+      ytCollect(jsonOr(s && s.text, {}), all);
+      var hits = all.filter(function (c) { return ytMatches(c, title, isMovie, se, ep); });
+      hits.sort(function (x, y) { return (x.verified !== y.verified) ? (x.verified ? -1 : 1) : y.sec - x.sec; });
+      var out = [];
+      for (var i = 0; i < hits.length && i < 2; i += 1) {
+        var p = await ctx.http.post(base + '/youtubei/v1/player?prettyPrint=false', JSON.stringify({
+          videoId: hits[i].id, context: { client: { clientName: 'ANDROID', clientVersion: '20.10.38', androidSdkVersion: 34, hl: 'tr', gl: 'TR' } }
+        }), { headers: { 'Content-Type': 'application/json', 'User-Agent': YT_ANDROID_UA } });
+        var j = jsonOr(p && p.text, {}) || {};
+        if (!j.playabilityStatus || j.playabilityStatus.status !== 'OK') continue;
+        var best = null;
+        var bestH = -1;
+        ((j.streamingData && j.streamingData.formats) || []).forEach(function (f) {
+          if (!f || !/^https?:/i.test(String(f.url || ''))) return;
+          var hh = Number(f.height) || parseInt(String(f.qualityLabel || ''), 10) || 360;
+          if (hh > bestH) { bestH = hh; best = f; }
+        });
+        if (best) out.push(fileStream(String(best.url), { 'User-Agent': YT_ANDROID_UA }, { site: 'YouTube', audio: hits[i].owner || 'YouTube', quality: bestH + 'p', kind: 'mp4' }));
+      }
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(youtubedizifilm);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -9506,6 +10258,15 @@ module.exports = {
     yerlidiziler: yerlidiziler,
     weboo: weboo,
     onlinedizi: onlinedizi,
+    diziasia: diziasia,
+    shortizle: shortizle,
+    yesilcamtv: yesilcamtv,
+    filmmirasim: filmmirasim,
+    filmizlehell: filmizlehell,
+    seicode: seicode,
+    belgeselx: belgeselx,
+    turkcedizi: turkcedizi,
+    youtubedizifilm: youtubedizifilm,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,

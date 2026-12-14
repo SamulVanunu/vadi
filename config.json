@@ -951,6 +951,69 @@
       "domains": [
         "https://onlinedizi.eu"
       ]
+    },
+    "diziasia": {
+      "enabled": true,
+      "priority": 131,
+      "domains": [
+        "https://diziasia.com"
+      ]
+    },
+    "shortizle": {
+      "enabled": true,
+      "priority": 132,
+      "domains": [
+        "https://shortizle.com"
+      ]
+    },
+    "yesilcamtv": {
+      "enabled": true,
+      "priority": 133,
+      "domains": [
+        "https://yesilcamtv.com.tr"
+      ]
+    },
+    "filmmirasim": {
+      "enabled": true,
+      "priority": 134,
+      "domains": [
+        "https://filmmirasim.ktb.gov.tr"
+      ]
+    },
+    "filmizlehell": {
+      "enabled": true,
+      "priority": 135,
+      "domains": [
+        "https://filmizlehell.net"
+      ]
+    },
+    "seicode": {
+      "enabled": true,
+      "priority": 136,
+      "domains": [
+        "https://seicode.net"
+      ]
+    },
+    "belgeselx": {
+      "enabled": true,
+      "priority": 137,
+      "domains": [
+        "https://belgeselx.com"
+      ]
+    },
+    "turkcedizi": {
+      "enabled": true,
+      "priority": 138,
+      "domains": [
+        "https://turkcedizi.com"
+      ]
+    },
+    "youtubedizifilm": {
+      "enabled": true,
+      "priority": 139,
+      "domains": [
+        "https://www.youtube.com"
+      ]
     }
   }
 }

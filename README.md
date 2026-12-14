@@ -25,10 +25,12 @@ DiziRoll, Dizist, 720pIzle, SezonlukDizi, FilmEkseni, FullHDFilm, TvDiziler, Diz
 UltraFilmizle.
 
 Kore/Asya ve diğer diziler: Sinemetrik, FilmizleCH, HDKore, DramaDizilerim, DramaDünyam,
-DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi.
+DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi, DiziAsia, Shortizle, TürkçeDizi,
+FilmizleHell, YeşilçamTV, Film Mirasım (Kültür Bakanlığı arşivi), BelgeselX, YouTube (resmi
+kanallardaki tam bölüm / tek parça filmler).
 
 Anime: Aniarşiv, AnimeciX, Animeler, AnimeTR, Animexe, TürkAnime, TürkçeAnime, TurkAnime TV,
-SonAnime, OpenAnime, OnePaceTR (yalnız One Piece).
+SonAnime, OpenAnime, SeiCode, OnePaceTR (yalnız One Piece).
 Çizgi film: ÇizgiMax, Çizgi Site, Türkçe Çizgi Film Arşivi.
 Anime siteleri yalnız TMDB'de animasyon türündeki Japon/Çin/Kore yapımlarında, çizgi film
 siteleri yalnız animasyonlarda aranır; diğer yapımlarda bu sitelere istek gitmez.
