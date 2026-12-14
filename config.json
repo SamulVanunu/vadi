@@ -1014,6 +1014,32 @@
       "domains": [
         "https://www.youtube.com"
       ]
+    },
+    "dizigecesi": {
+      "enabled": true,
+      "priority": 140,
+      "domains": [
+        "https://dizigecesi.com"
+      ]
+    },
+    "rectv": {
+      "enabled": true,
+      "priority": 141,
+      "domains": [
+        "https://a.psrectv80.xyz"
+      ]
+    },
+    "inattv": {
+      "enabled": true,
+      "priority": 142,
+      "domains": [
+        "https://diziboxen.top"
+      ],
+      "hosts": [
+        "diziboxen.top",
+        "sprbox.top",
+        "dizilabmedia.top"
+      ]
     }
   }
 }

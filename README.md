@@ -27,7 +27,8 @@ UltraFilmizle.
 Kore/Asya ve diğer diziler: Sinemetrik, FilmizleCH, HDKore, DramaDizilerim, DramaDünyam,
 DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi, DiziAsia, Shortizle, TürkçeDizi,
 FilmizleHell, YeşilçamTV, Film Mirasım (Kültür Bakanlığı arşivi), BelgeselX, YouTube (resmi
-kanallardaki tam bölüm / tek parça filmler).
+kanallardaki tam bölüm / tek parça filmler), DiziGecesi (Filemoon oynatıcısı), RecTV ve İnat TV
+(uygulama arayüzleri).
 
 Anime: Aniarşiv, AnimeciX, Animeler, AnimeTR, Animexe, TürkAnime, TürkçeAnime, TurkAnime TV,
 SonAnime, OpenAnime, SeiCode, OnePaceTR (yalnız One Piece).

@@ -1,13 +1,13 @@
 {
   "name": "Türkçe Kaynaklar",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "description": "Türkçe ve Türkçe dışı (İngilizce/çok dilli) film ve dizi kaynakları",
   "scrapers": [
     {
       "id": "turkce",
       "name": "Türkçe Kaynaklar",
-      "description": "Türkçe film/dizi kaynakları (139 site)",
-      "version": "0.19.0",
+      "description": "Türkçe film/dizi kaynakları (142 site)",
+      "version": "0.20.0",
       "author": "SamulVanunu",
       "supportedTypes": [
         "movie",
