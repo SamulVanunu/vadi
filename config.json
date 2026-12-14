@@ -1110,6 +1110,58 @@
       "domains": [
         "https://animeizle.org"
       ]
+    },
+    "sinewix": {
+      "enabled": true,
+      "priority": 153,
+      "domains": [
+        "https://ydfvfdizipanel.ru"
+      ]
+    },
+    "film666": {
+      "enabled": true,
+      "priority": 154,
+      "domains": [
+        "https://666filmizle.site"
+      ],
+      "player": [
+        "https://p.rapidplay.website"
+      ]
+    },
+    "superfilmizle": {
+      "enabled": true,
+      "priority": 155,
+      "domains": [
+        "https://superfilmizle2.icu"
+      ]
+    },
+    "tavsiyefilmizle": {
+      "enabled": true,
+      "priority": 156,
+      "domains": [
+        "https://tavsiyefilmizle.net"
+      ]
+    },
+    "sinematv": {
+      "enabled": true,
+      "priority": 157,
+      "domains": [
+        "https://sinematv.az"
+      ]
+    },
+    "diziwatch": {
+      "enabled": true,
+      "priority": 158,
+      "domains": [
+        "https://diziwatch.app"
+      ]
+    },
+    "cizgivedizi": {
+      "enabled": true,
+      "priority": 159,
+      "domains": [
+        "https://www.cizgivedizi.com"
+      ]
     }
   }
 }

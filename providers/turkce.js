@@ -642,7 +642,14 @@ var DEFAULT_CONFIG = {
     animom: { enabled: true, priority: 149, domains: ['https://animom.org'] },
     hdfilmus: { enabled: true, priority: 150, domains: ['https://hdfilm.us'] },
     dizi78: { enabled: true, priority: 151, domains: ['https://dizi88.life'] },
-    animeizle: { enabled: true, priority: 152, domains: ['https://animeizle.org'] }
+    animeizle: { enabled: true, priority: 152, domains: ['https://animeizle.org'] },
+    sinewix: { enabled: true, priority: 153, domains: ['https://ydfvfdizipanel.ru'] },
+    film666: { enabled: true, priority: 154, domains: ['https://666filmizle.site'], player: ['https://p.rapidplay.website'] },
+    superfilmizle: { enabled: true, priority: 155, domains: ['https://superfilmizle2.icu'] },
+    tavsiyefilmizle: { enabled: true, priority: 156, domains: ['https://tavsiyefilmizle.net'] },
+    sinematv: { enabled: true, priority: 157, domains: ['https://sinematv.az'] },
+    diziwatch: { enabled: true, priority: 158, domains: ['https://diziwatch.app'] },
+    cizgivedizi: { enabled: true, priority: 159, domains: ['https://www.cizgivedizi.com'] }
   }
 };
 
@@ -11942,6 +11949,541 @@ var animeizle = {
 
 ADAPTERS.push(animeizle);
 
+// ===== Parti 12: SineWix (uygulama arayüzü), 666Film, SuperFilmizle, TavsiyeFilmizle, SinemaTV, DiziWatch, ÇizgiVeDizi =====
+
+// ---- SineWix (EasyPlex uygulama arayüzü): arama → ayrıntı (IMDb ya da ad + yıl) → videolar ----
+
+var SINEWIX_HEADERS = {
+  hash256: '711bff4afeb47f07ab08a0b07e85d3835e739295e8a6361db77eebd93d96306b',
+  signature: '3082058830820370a00302010202145bbfbba9791db758ad12295636e094ab4b07dc24300d06092a864886f70d01010b05003074310b3009060355040613025553311330110603550408130a43616c69666f726e6961311630140603550407130d4d6f756e7461696e205669657731143012060355040a130b476f6f676c6520496e632e3110300e060355040b1307416e64726f69643110300e06035504031307416e64726f69643020170d3231313231353232303433335a180f32303531313231353232303433335a3074310b3009060355040613025553311330110603550408130a43616c69666f726e6961311630140603550407130d4d6f756e7461696e205669657731143012060355040a130b476f6f676c6520496e632e3110300e060355040b1307416e64726f69643110300e06035504031307416e64726f696430820222300d06092a864886f70d01010105000382020f003082020a0282020100a5106a24bb3f9c0aaf3a2b228f794b5eaf1757ba758b19736a39d1bdc73fc983a7237b8d5ca5156cfa999c1dab3418bbc2be0920e0ee001c8aa4812d1dae75d080f09e91e0abda83ff9a76e8384a4429f4849248069a59505b12ac2c14ba2e4d1a13afcdaf54e508697ff928a9f738e6f4a6fc27409c55329eb149b5ff89c5a2d7c06bf9e62086f955cad17d7be2623ee9d5ec56068eadc23cb0965a13ff97d49fe10ef41afc6eeca36b4ace9582097faff89f590bc831cdb3a69eec5d15b67c3f2cad49e37ed053733e3d2d400c47755b932bdbe15d749fd6ad1dce30ba5e66094dfb6ee6f64cafb807e11b19a990c5d078c6d6701cda0bdeb21e99404ff166074f4c89b04c418f4e7940db5c78647c475bcfb85d4c4e836ee7d7c1d53e9e736b5d96d4b4d8b98209064b729ac6a682d55a6a930e518d849898bb28329ca0aaa133b5e5270a9d5940cac6af4802a57fd971efda91abb602882dd6aa6ce2b236b57b52ee2481498f0cacbcc2c36c238bc84becad7eaaf1125b9a1ca9ded6c79f3f283a52050377809b2a9995d66e1636b0ed426fdd8685c47cb18e82077f4aefcc07887e1dc58b4d64be1632f0e7b4625da6f40c65a8512a6454a4b96963e7f876136e6c0069a519a79ad632078ed965aa12482458060c030ed50db706d854f88cb004630b49285d8af8b471ff8f6070687826412287b50049bcb7d1b6b62ef90203010001a310300e300c0603551d13040530030101ff300d06092a864886f70d01010b0500038202010051c0b7bd793181dc29ca777d3773f928a366c8469ecf2fa3cfb076e8831970d19bb2b96e44e8ccc647cf0696bb824ac61c23d958525d283cab26037b04d58aa79bf92192db843adf5c26a980f081d2f0e14f759fc5ff4c5bb3dce0860299bfe7b349a8155a2efaf731ba25ce796a80c1442c7bf80f8c1a7912ff0b6f6592264315337251a846460194fa594f81f38f9e5233a63201e931ad9cab5bf119f24025613f307194eaa6eb39a83f3c05a49ba34455b1aff7c6839bbb657d9392ffdf397432af6e56ba9534a8b07d7060fe09691c6cf07cb5324f67b3cc0871a8c621d81fe71d71085c55206a4f57e25f774fd4b979b299e8bb076b50fca42fa57da2d519fd35a4a7c0137babaed4345f8031b63b6a71f5e8268f709d658ccd7c2a58849379d25bfa598c3f4a2c3d9b7d89285fefeb7f0ec65137d38b08ce432a15688b624a179e6a4a505ebc3bcdfbc4d4330508ee2d8d0f016924dcec21a6838ef7d834c6f43bde4a5201ed0b3bb4e9bd377b470e36bcf5bc3d56169dbd8e39567aa7dce4d1a8a8a54a5e1aa6fb1a8aab0062669a966f96e15ccce6fe12ea5e6a8b8c8823bdc94988ca39759fd1cc8fd8ae5c3d74db50b174cf7d77655016c075c91d439ed01cc0a9f695c99fad3b5495fb6cb1e01a5fa020cc6022a85c07ec55f9eba89719f86e49d34ab5bd208c5f70cced2b7b7963c014f8404432979b506de29e',
+  'User-Agent': 'EasyPlex (Android 14; SM-A546B; Samsung Galaxy A54 5G; tr)',
+  Accept: 'application/json'
+};
+
+var sinewix = {
+  id: 'sinewix',
+  name: 'SineWix',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    var isTv = siteTv(req);
+    var d = req.details || {};
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var src = ctx.config.sources.sinewix || {};
+    var token = src.token || '9iQNC5HQwPlaFuJDkhncJ5XTJ8feGXOJatAA';
+    var bases = siteBases(ctx, 'sinewix');
+    for (var b = 0; b < bases.length; b += 1) {
+      var api = bases[b] + '/public/api';
+      var origin = bases[b];
+      var qs = [d.originalTitle, d.title].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+      var match = null;
+      for (var q = 0; q < qs.length && !match; q += 1) {
+        var sr = await ctx.http.get(api + '/search/' + encodeURIComponent(qs[q]) + '/' + token, { headers: SINEWIX_HEADERS });
+        var items = ((jsonOr(sr && sr.text, {}) || {}).search || []).slice(0, 8);
+        var details = await Promise.allSettled(items.map(function (it) {
+          return ctx.http.get(api + '/' + (isTv ? 'series/show' : 'media/detail') + '/' + it.id + '/' + token, { headers: SINEWIX_HEADERS });
+        }));
+        details.forEach(function (x) {
+          if (match || x.status !== 'fulfilled') return;
+          var it = jsonOr(x.value && x.value.text, null);
+          if (!it) return;
+          if (it.imdb_external_id && d.imdbId) { if (it.imdb_external_id === d.imdbId) match = it; return; }
+          var y = String(it.release_date || it.first_air_date || '').slice(0, 4);
+          if (normalizeTitle(it.name || it.title || '') === normalizeTitle(qs[q]) && y === String(d.year)) match = it;
+        });
+      }
+      if (!match) continue;
+      var vids = [];
+      if (!isTv) vids = match.videos || [];
+      else {
+        var sn = (match.seasons || []).filter(function (s) { return parseInt(s.season_number, 10) === se; })[0];
+        var en = sn && (sn.episodes || []).filter(function (e) { return parseInt(e.episode_number, 10) === ep; })[0];
+        vids = (en && en.videos) || [];
+      }
+      var hdr = { 'User-Agent': DEFAULT_UA, Referer: origin + '/', Origin: origin };
+      var settled = await Promise.allSettled(vids.slice(0, 8).map(async function (v) {
+        var link = String(v && (v.link || v.embed) || '').trim();
+        if (!/^https?:/.test(link)) return [];
+        var label = String(v.server || v.lang || '').trim();
+        if (/mediafire\.com/i.test(link)) {
+          var mr = await ctx.http.get(link, { headers: hfcHeaders() });
+          var dm = /href="(https:\/\/download\d+\.mediafire\.com[^"]+)"/.exec(mr && mr.text || '');
+          return dm ? [fileStream(decodeEntities(dm[1]), { 'User-Agent': DEFAULT_UA }, { site: 'SineWix', audio: label || 'MediaFire' })] : [];
+        }
+        if (/\.m3u8|\/master/i.test(link)) return hlsStream(ctx, link, hdr, { site: 'SineWix', audio: label });
+        if (/\.(mp4|mkv)(\?|$)/i.test(link)) return [fileStream(link, hdr, { site: 'SineWix', audio: label })];
+        return resolveEmbed(ctx, link, { site: 'SineWix', referer: origin + '/', audio: label });
+      }));
+      var out = [];
+      settled.forEach(function (s) { if (s.status === 'fulfilled' && Array.isArray(s.value)) out = out.concat(s.value); });
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(sinewix);
+
+// ---- 666Film (yalnız film): /arama/?q= → film kartı → oynatıcı düğmeleri (RapidPlay #kimlik, VidMoly, doğrudan) ----
+
+var film666 = {
+  id: 'film666',
+  name: '666Film',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var d = req.details || {};
+    var rapid = (sourceList(ctx.config, 'film666', 'player')[0] || 'https://p.rapidplay.website').replace(/\/+$/, '');
+    var bases = siteBases(ctx, 'film666');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var filmUrl = null;
+      var qs = [d.title, d.originalTitle].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+      for (var q = 0; q < qs.length && !filmUrl; q += 1) {
+        var sr = await ctx.http.get(base + '/arama/?q=' + encodeURIComponent(qs[q]), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var cr = /<a\b[^>]*class="[^"]*film-card__link[^"]*"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>|<a\b[^>]*href="([^"]+)"[^>]*class="[^"]*film-card__link[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
+        var cm;
+        while ((cm = cr.exec(String(sr && sr.text || '')))) {
+          var href = cm[1] || cm[3];
+          var inner = cm[2] || cm[4] || '';
+          var t = decodeEntities(((/<h3[^>]*>([\s\S]*?)<\/h3>/i.exec(inner) || [])[1] || '').replace(/<[^>]+>/g, '')).trim();
+          cards.push({ url: urlJoin(base + '/', decodeEntities(href)), title: t, names: [t] });
+        }
+        var hit = pickNamed(cards, function (x) { return x.names; }, [qs[q]], 0.85);
+        if (hit) filmUrl = hit.url;
+      }
+      if (!filmUrl) continue;
+      var pr = await ctx.http.get(filmUrl, { headers: hfcHeaders(base + '/') });
+      var html = String(pr && pr.text || '');
+      var links = [];
+      var br = /<button\b[^>]*class="[^"]*player-sources__btn[^"]*"[^>]*>([\s\S]*?)<\/button>/gi;
+      var bm;
+      while ((bm = br.exec(html))) {
+        var f = (/data-frame="([^"]+)"/.exec(bm[0]) || [])[1];
+        if (f) links.push({ url: urlJoin(filmUrl, decodeEntities(f.trim())), label: decodeEntities(bm[1].replace(/<[^>]+>/g, '')).trim() });
+      }
+      pageEmbeds(html, filmUrl).forEach(function (u) { links.push({ url: u, label: '' }); });
+      var seen = {};
+      links = links.filter(function (l) { if (seen[l.url]) return false; seen[l.url] = 1; return true; });
+      var out = [];
+      for (var i = 0; i < links.length && i < 6; i += 1) {
+        var u = links[i].url;
+        var label = links[i].label;
+        if (/rapidplay\.website/i.test(u)) {
+          var idm = /#([^&]+)/.exec(u);
+          if (!idm) continue;
+          out = out.concat(await hlsStream(ctx, rapid + '/videos/' + idm[1].replace('=', '') + '/master.m3u8', { 'User-Agent': DEFAULT_UA, Referer: rapid + '/', Origin: rapid }, { site: '666Film', audio: label }));
+        } else if (/strp2p\.com|strp\.watch/i.test(u)) {
+          continue;
+        } else {
+          out = out.concat(await resolveEmbed(ctx, u, { site: '666Film', referer: filmUrl, audio: label }));
+        }
+      }
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(film666);
+
+// ---- SuperFilmizle: /ara?q= kartları (ad + yıl) → film (/izle/) ya da bölüm (sezon-S/bolum-E) → pilavyer __PLAYER__ ----
+
+async function superfilmPlayer(ctx, pageUrl, base) {
+  var out = await pilavyerResolve(ctx, pageUrl, { siteBase: base, name: 'SuperFilmizle' });
+  if (out.length) return out;
+  var pr = await ctx.http.get(pageUrl, { headers: hfcHeaders(base + '/') });
+  var html = String(pr && pr.text || '');
+  var ir = /<iframe[^>]*src="(https?:\/\/[^"]+\/embed\/[^"]+)"/g;
+  var m;
+  while ((m = ir.exec(html))) {
+    var host = urlOrigin(m[1]);
+    var slug = m[1].split('/').pop().split('?')[0];
+    var er = await ctx.http.get(host + '/assets/js/s.php?s=' + encodeURIComponent(slug), { headers: hfcHeaders(base + '/') });
+    var cfg = jsonOr(extractBalancedObject(String(er && er.text || ''), '__PLAYER__'), null);
+    if (cfg && cfg.stream) {
+      var subs = (cfg.subs || []).filter(function (s) { return s && s.src; }).map(function (s, k) { return { id: 'sf' + k, url: s.src, language: subLangCode(s.lang || s.label || ''), name: s.label || s.lang || 'Türkçe' }; });
+      return hlsStream(ctx, cfg.stream, { 'User-Agent': DEFAULT_UA, Referer: host + '/' }, { site: 'SuperFilmizle', subtitles: subs });
+    }
+  }
+  return [];
+}
+
+var superfilmizle = {
+  id: 'superfilmizle',
+  name: 'SuperFilmizle',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    var isTv = siteTv(req);
+    var d = req.details || {};
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'superfilmizle');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/ara?q=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var cr = /<a href="(https?:\/\/[^"]+)" class="group block">([\s\S]*?)<\/a>/g;
+        var cm;
+        while ((cm = cr.exec(String(sr && sr.text || '')))) {
+          var t = decodeEntities(((/<h3[^>]*>([^<]+)<\/h3>/.exec(cm[2]) || [])[1] || '').trim());
+          var y = parseInt(((/text-xs text-content-muted">([^<]+)</.exec(cm[2]) || [])[1] || ''), 10);
+          var series = /\/dizi(?:ler)?\//.test(cm[1]) || /badge-(?:dizi|series)/i.test(cm[2]);
+          if (t && cm[1].indexOf(base) === 0 && !/canli-diziler\//.test(cm[1])) cards.push({ url: cm[1], title: t, year: y || null, series: series });
+        }
+        cards = cards.filter(function (c) { return (c.series === isTv) && (!c.year || !d.year || Math.abs(c.year - d.year) <= 1); });
+        hit = pickNamed(cards, function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      if (!isTv) {
+        var mv = await superfilmPlayer(ctx, hit.url, base);
+        if (!mv.length) mv = await superfilmPlayer(ctx, hit.url.replace(/\/+$/, '') + '/izle/', base);
+        if (mv.length) return mv;
+        continue;
+      }
+      var epUrl = null;
+      var pages = [hit.url, hit.url + (hit.url.indexOf('?') === -1 ? '?' : '&') + 'sezon=' + se];
+      for (var p = 0; p < pages.length && !epUrl; p += 1) {
+        var sp = await ctx.http.get(pages[p], { headers: hfcHeaders(base + '/') });
+        var er = /<a href="(https?:\/\/[^"]*bolum[^"]*)"/g;
+        var em;
+        while (!epUrl && (em = er.exec(String(sp && sp.text || '')))) {
+          if (em[1].indexOf(base) !== 0) continue;
+          var a = /\/sezon-(\d+)\/bolum-(\d+)/.exec(em[1]);
+          var bb = /\/bolum\/[a-z0-9-]*?-(\d+)-sezon-(\d+)-bolum/.exec(em[1]);
+          var s0 = a ? +a[1] : (bb ? +bb[1] : 0);
+          var e0 = a ? +a[2] : (bb ? +bb[2] : 0);
+          if (s0 === se && e0 === ep) epUrl = em[1];
+        }
+      }
+      if (!epUrl) continue;
+      var tv = await superfilmPlayer(ctx, epUrl, base);
+      if (tv.length) return tv;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(superfilmizle);
+
+// ---- TavsiyeFilmizle (yalnız film): ?s= aramasında ad benzerliği → sayfadaki gömmeler ----
+
+var tavsiyefilmizle = {
+  id: 'tavsiyefilmizle',
+  name: 'TavsiyeFilmizle',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var d = req.details || {};
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'tavsiyefilmizle');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/?s=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var cands = [];
+        var ar = /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+        var am;
+        while ((am = ar.exec(String(sr && sr.text || '')))) {
+          var href = urlJoin(base + '/', decodeEntities(am[1]));
+          if (href.indexOf(base + '/') !== 0 || href === base + '/' || /\/(category|kategori|tag|etiket|page|sayfa)\//.test(href)) continue;
+          var name = decodeEntities(((/\btitle="([^"]+)"/.exec(am[0]) || [])[1] || am[2].replace(/<[^>]+>/g, ' ')).trim()).replace(/\s*(?:İzle|izle|HD)$/gi, '').trim();
+          if (name && !cands.some(function (c) { return c.url === href; })) cands.push({ url: href, name: name, year: yearIn(name + ' ' + href) });
+        }
+        cands = cands.filter(function (c) { return !c.year || !d.year || Math.abs(c.year - d.year) <= 1; });
+        hit = pickNamed(cands, function (c) { return [c.name.replace(/\(?\b(19|20)\d{2}\b\)?/g, '').trim()]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var pr = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      if (!pr || pr.status >= 400) continue;
+      var out = await resolveEmbeds(ctx, pageEmbeds(pr.text, hit.url), { site: 'TavsiyeFilmizle', referer: hit.url }, 5);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(tavsiyefilmizle);
+
+// ---- SinemaTV (yalnız film): DLE araması → sayfa iframe'leri → VidMoly / vv-player kataloğu / doğrudan m3u8 ----
+
+var sinematv = {
+  id: 'sinematv',
+  name: 'SinemaTV',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var d = req.details || {};
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'sinematv');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/?do=search&subaction=search&story=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var cands = [];
+        var html = String(sr && sr.text || '');
+        var starts = [];
+        var ir = /<(?:a|div)\b[^>]*class="(?:[^"]*\s)?poster-item(?:\s[^"]*)?"[^>]*>/gi;
+        var im;
+        while ((im = ir.exec(html))) starts.push(im.index);
+        for (var si = 0; si < starts.length; si += 1) {
+          var blk = html.slice(starts[si], si + 1 < starts.length ? starts[si + 1] : starts[si] + 4000);
+          var href = (/href="([^"]+)"/.exec(blk) || [])[1];
+          var t = decodeEntities(((/class="[^"]*(?:poster-item__title|poster-title|title)[^"]*"[^>]*>([\s\S]*?)</.exec(blk) || [])[1] || (/\btitle="([^"]+)"/.exec(blk) || [])[1] || '').trim());
+          if (!href || !t) continue;
+          var url = urlJoin(base + '/', decodeEntities(href));
+          if (/\/(serial|dorama)\//.test(url)) continue;
+          cands.push({ url: url, title: t });
+        }
+        hit = pickNamed(cands, function (c) { return [c.title]; }, queries, 0.8);
+      }
+      if (!hit) continue;
+      var pr = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      var page = String(pr && pr.text || '');
+      var frames = [];
+      var fr = /<iframe\b[^>]*>/gi;
+      var fm;
+      while ((fm = fr.exec(page))) {
+        var src = (/(?:data-src|src)="([^"]+)"/.exec(fm[0]) || [])[1];
+        var title = ((/\btitle="([^"]*)"/.exec(fm[0]) || [])[1] || '').toLowerCase();
+        if (!src || /trailer|трейлер/.test(title)) continue;
+        src = urlJoin(hit.url, decodeEntities(src));
+        if (frames.indexOf(src) === -1) frames.push(src);
+      }
+      var out = [];
+      for (var i = 0; i < frames.length && i < 4; i += 1) {
+        var f = frames[i];
+        if (/vv-player\.php/.test(f)) {
+          var mid = (/movie_id=([^&]+)/.exec(f) || [])[1];
+          if (!mid) continue;
+          var ar = await ctx.http.get(base + '/vv-api.php?path=/balancer-api/proxy/playlists/catalog-api/episodes&content-id=' + mid, { headers: { 'User-Agent': DEFAULT_UA, Referer: f, 'X-Has-Token': '1' } });
+          var mr = /https?:\/\/[^\s"'<>\\]+?\.m3u8[^\s"'<>\\]*/g;
+          var mm;
+          var seen = {};
+          while ((mm = mr.exec(String(ar && ar.text || '')))) {
+            if (seen[mm[0]]) continue;
+            seen[mm[0]] = 1;
+            out = out.concat(await hlsStream(ctx, mm[0], { 'User-Agent': DEFAULT_UA, Referer: f }, { site: 'SinemaTV', audio: 'VV' }));
+          }
+          continue;
+        }
+        out = out.concat(await resolveEmbed(ctx, f, { site: 'SinemaTV', referer: hit.url }));
+      }
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(sinematv);
+
+// ---- DiziWatch (yalnız dizi): /api/mj araması → bölüm RSC player.enc (PBKDF2-SHA512 + AES-256-CBC) → pichive NP_CONFIG (iş kanıtı) ----
+
+function rscText(html) {
+  var re = /self\.__next_f\.push\(\[1,([\s\S]*?)\]\)/g;
+  var m;
+  var out = '';
+  while ((m = re.exec(String(html || '')))) {
+    var body = m[1].trim();
+    if (body.charAt(0) === '"') body = body.slice(1);
+    if (body.charAt(body.length - 1) === '"') body = body.slice(0, -1);
+    out += body;
+  }
+  try { return JSON.parse('"' + out.replace(/\n/g, '\\n') + '"'); } catch (e) { return jsUnescape(out).replace(/\\n/g, '\n'); }
+}
+
+function rscObject(text, key) {
+  var needle = '"' + key + '":';
+  var from = 0;
+  while (from < text.length) {
+    var at = text.indexOf(needle, from);
+    if (at === -1) return null;
+    var i = at + needle.length;
+    while (/\s/.test(text.charAt(i))) i += 1;
+    if (text.charAt(i) === '{') {
+      var raw = sliceBalancedAt(text, i);
+      var v = raw ? jsonOr(raw, null) : null;
+      if (v) return v;
+    }
+    from = at + needle.length;
+  }
+  return null;
+}
+
+function diziwatchGate(n, salt) {
+  var prefix = utf8Bytes(String(n) + ':' + salt + ':');
+  for (var i = 0; i < 200000; i += 1) {
+    var nonce = i.toString(36);
+    var h = sha256Bytes(prefix.concat(utf8Bytes(nonce)));
+    if (((((h[12] << 24) | (h[13] << 16) | (h[14] << 8) | h[15]) >>> 0) & 0xfff) === 0) return nonce;
+  }
+  return '';
+}
+
+var diziwatch = {
+  id: 'diziwatch',
+  name: 'DiziWatch',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!siteTv(req)) return [];
+    var d = req.details || {};
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var queries = queryVariants(d);
+    var salt = (ctx.config.sources.diziwatch || {}).gateSalt || 'MOT_u8HCc5';
+    var bases = siteBases(ctx, 'diziwatch');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var ar = await ctx.http.post(base + '/api/mj', JSON.stringify({ action: 'searchContent', params: [queries[q]] }), { headers: { 'Content-Type': 'application/json', Accept: 'application/json', Referer: base + '/', 'User-Agent': DEFAULT_UA } });
+        var res = jsonOr(ar && ar.text, null);
+        if (res && typeof res === 'object' && 'result' in res) res = res.result;
+        var list = Array.isArray(res) ? res : ((res && Array.isArray(res.items)) ? res.items : []);
+        var items = [];
+        list.forEach(function (it) {
+          if (!it) return;
+          var ty = String(it.used_type || it.type || '');
+          var slug = String(it.used_slug || '').trim().replace(/^\/+/, '');
+          if (!/^series$/i.test(ty) || !slug) return;
+          items.push({ slug: slug.replace(/^dizi\//, ''), names: [it.object_name || it.title, it.object_alternative_name || it.object_name_alternative].filter(Boolean), year: parseInt(it.object_release_year, 10) || null });
+        });
+        if (!items.length) {
+          var sp = await ctx.http.get(base + '/arama-yap?s=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+          var st = rscText(sp && sp.text);
+          var ia = st.indexOf('"items":');
+          var arr = ia === -1 ? [] : (jsonOr(sliceBalancedAt(st, st.indexOf('[', ia)), []) || []);
+          (Array.isArray(arr) ? arr : []).forEach(function (x) {
+            var m = /\/dizi\/([^/?#]+)/.exec(String(x && x.href || ''));
+            if (m && (x.kind || 'dizi') === 'dizi') items.push({ slug: m[1], names: [x.t || x.title, x.alt].filter(Boolean), year: parseInt(x.year, 10) || null });
+          });
+        }
+        items = items.filter(function (it) { return !it.year || !d.year || Math.abs(it.year - d.year) <= 1; });
+        hit = pickNamed(items, function (it) { return it.names; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var epUrl = base + '/dizi/' + hit.slug + '/sezon-' + se + '/bolum-' + ep;
+      var er = await ctx.http.get(epUrl, { headers: hfcHeaders(base + '/dizi/' + hit.slug) });
+      if (!er || er.status >= 400) continue;
+      var player = rscObject(rscText(er.text), 'player') || {};
+      var enc = player.enc;
+      if (!enc || !enc.ciphertext || !enc.iv || !enc.salt || !player.k || player.error) continue;
+      var embed = '';
+      try {
+        var key = pbkdf2Sha512(utf8Bytes(String(player.k)), hexBytes(enc.salt), 999, 32);
+        embed = utf8Text(aesCbcDecrypt(key, hexBytes(enc.iv), base64Bytes(enc.ciphertext))).replace(/\u0000+$/, '').trim();
+      } catch (e) { embed = ''; }
+      if (embed.indexOf('//') === 0) embed = 'https:' + embed;
+      if (!/^https?:/.test(embed)) continue;
+      var origin = urlOrigin(embed);
+      var pr = await ctx.http.get(embed, { headers: hfcHeaders(origin + '/') });
+      var html = String(pr && pr.text || '');
+      var cfg = null;
+      var at = html.indexOf('window.NP_CONFIG');
+      if (at !== -1) {
+        var raw = sliceBalancedAt(html, html.indexOf('{', at));
+        cfg = jsonOr(raw, null) || jsonOr(String(raw || '').replace(/,\s*([}\]])/g, '$1'), null);
+      }
+      var hdr = { 'User-Agent': DEFAULT_UA, Referer: origin + '/' };
+      if (!cfg) {
+        var dm = /https?:\/\/[^"'\s\\]+\.m3u8[^"'\s\\]*/i.exec(html);
+        if (dm) return hlsStream(ctx, dm[0], hdr, { site: 'DiziWatch' });
+        continue;
+      }
+      var gate = cfg.gate && typeof cfg.gate.n === 'string' ? cfg.gate.n.trim() : '';
+      var nonce = gate ? diziwatchGate(gate, salt) : '';
+      var sfx = function (u) { return nonce ? u + (u.indexOf('?') >= 0 ? '&' : '?') + 'p=' + nonce : u; };
+      var subs = (Array.isArray(cfg.subtitles) ? cfg.subtitles : []).filter(function (s) { return s && s.url; }).map(function (s, k) { return { id: 'dw' + k, url: sfx(String(s.url)), language: subLangCode((s.lang || '') + ' ' + (s.label || '')), name: s.label || 'Türkçe' }; });
+      var out = [];
+      var srcs = (Array.isArray(cfg.sources) ? cfg.sources : []).filter(function (s) { return s && (s.master || s.url); });
+      for (var i = 0; i < srcs.length && i < 4; i += 1) {
+        var s = srcs[i];
+        out = out.concat(await hlsStream(ctx, sfx(String(s.master || s.url)), hdr, { site: 'DiziWatch', audio: s.title || s.label || '', subtitles: subs }));
+      }
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(diziwatch);
+
+// ---- ÇizgiVeDizi (çizgi film/dizi): ajax araması → (dizi) mutlak bölüm → ?ajax=page __embeds_b64 → Sibnet / VidMoly / Mail.ru ----
+
+var cizgivedizi = {
+  id: 'cizgivedizi',
+  name: 'ÇizgiVeDizi',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'cartoon')) return [];
+    var isTv = siteTv(req);
+    var d = req.details || {};
+    var queries = queryVariants(d);
+    var abs = isTv ? (absEpisode(req) || (parseInt(req.season, 10) === 1 ? parseInt(req.episode, 10) : 0)) : 0;
+    if (isTv && !abs) return [];
+    var enc = function (s) { return String(s || '').split('').map(function (c) { return c.charCodeAt(0) > 127 ? encodeURIComponent(c) : c; }).join(''); };
+    var bases = siteBases(ctx, 'cizgivedizi');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var anchor = isTv ? base + '/dizi/gmb/gumball' : base + '/film/_/_';
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 4 && !hit; q += 1) {
+        var sr = await ctx.http.get(anchor + '?ajax=search&q=' + encodeURIComponent(queries[q]), { headers: Object.assign(hfcHeaders(base + '/'), { Accept: 'application/json, */*', 'X-Requested-With': 'XMLHttpRequest' }) });
+        var items = jsonOr(sr && sr.text, []);
+        items = (Array.isArray(items) ? items : []).filter(function (it) { return it && it.id && it.slug && it.name; });
+        items = items.filter(function (it) { var y = (/\b(19[89]\d|20[0-3]\d)\b/.exec(it.name) || [])[1]; return !y || !d.year || Number(y) === Number(d.year); });
+        hit = pickNamed(items, function (it) { return [String(it.name).replace(/\(?\b(19|20)\d{2}\b\)?/g, '').trim()]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var root = base + '/' + (isTv ? 'dizi' : 'film') + '/' + enc(hit.id) + '/' + enc(hit.slug);
+      var pageUrl = root;
+      if (isTv) {
+        var jr = await ctx.http.get(root + '?ajax=episodes&diziid=' + enc(hit.id), { headers: hfcHeaders(root) });
+        var all = ((jsonOr(jr && jr.text, {}) || {}).all) || [];
+        var e = all[abs - 1] && all[abs - 1].link ? all[abs - 1] : all.filter(function (x) { return x && Number(x.display_id) === abs; })[0];
+        pageUrl = e && e.link ? base + e.link : root + '/' + abs + '/-';
+      }
+      var pr = await ctx.http.get(pageUrl + (pageUrl.indexOf('?') === -1 ? '?' : '&') + 'ajax=page', { headers: hfcHeaders(base + '/') });
+      var html = String(pr && pr.text || '');
+      var list = [];
+      var bm = /window\.__embeds_b64\s*=\s*['"]([^'"]+)['"]/.exec(html);
+      if (bm) list = jsonOr(utf8Text(base64Bytes(bm[1])), []) || [];
+      if (!list.length) {
+        var dm = /window\.__embeds\s*=\s*(\[[^\]]{10,}\])/.exec(html);
+        if (dm) list = jsonOr(dm[1], []) || [];
+      }
+      if (!list.length) {
+        var ur = /["']((?:https?:)?\/\/(?:video\.sibnet\.ru\/shell\.php[^"'\s<>]+|my\.mail\.ru\/video\/embed\/[^"'\s<>]+|vidmoly\.[a-z]+\/embed-[^"'\s<>]+))["']/g;
+        var um;
+        while ((um = ur.exec(html))) list.push(um[1]);
+      }
+      list = list.filter(function (u) { return typeof u === 'string' && !/mp4upload/i.test(u); }).map(function (u) { return u.indexOf('//') === 0 ? 'https:' + u : u; });
+      var out = await resolveEmbeds(ctx, list, { site: 'ÇizgiVeDizi', referer: base + '/' }, 5);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(cizgivedizi);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -12056,6 +12598,13 @@ module.exports = {
     hdfilmus: hdfilmus,
     dizi78: dizi78,
     animeizle: animeizle,
+    sinewix: sinewix,
+    film666: film666,
+    superfilmizle: superfilmizle,
+    tavsiyefilmizle: tavsiyefilmizle,
+    sinematv: sinematv,
+    diziwatch: diziwatch,
+    cizgivedizi: cizgivedizi,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,
