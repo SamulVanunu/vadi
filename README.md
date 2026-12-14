@@ -63,6 +63,8 @@ Japonca anime (altyazılı/İngilizce dublaj; bölüm AniList üzerinden eşleni
 
 TMDB kimliğiyle çalışan ek yayın API'leri: VidBolt (7 sunucu, çoklu ses), Cinezo (4K/HDR), VidSpark (6 arka uç), FrameX TV, ThugTV, VidRift (4K'ya kadar), NetMirrors (Hintçe ve diğer dublajlar), 123Movies, Movix (Fransızca VF/VOSTFR). Ölü bağlantılar ve 1080p altı kopyalar (daha iyisi varken) elenir.
 
+Doğrulamalı indirme arşivleri: FzMovies ve TvSeries.in (IMDb kimliği eşleşmeli MP4), Waploaded (film/dizi, İngilizce/Türkçe altyazı), PurStream (Fransızca, TMDB kimliği eşleşmeli), RareFilmm (nadir eski filmler, ok.ru).
+
 Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 
 ## Kurulum
