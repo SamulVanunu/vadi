@@ -423,6 +423,7 @@ var DEFAULT_CONFIG = {
     purstream: { enabled: true, priority: 59, player: ['https://purstream.club'], domains: ['https://api.purstream.club/api/v1'] },
     rarefilmm: { enabled: true, priority: 60, player: ['https://ok.ru'], domains: ['https://rarefilmm.com'] },
     lmscript: { enabled: true, priority: 61, domains: ['https://lmscript.xyz'] },
+    zenkaii: { enabled: true, priority: 62, player: ['https://flixcloud.cc'], domains: ['https://zenkaii.pages.dev'] },
     opensubtitles: { enabled: true, priority: 100, domains: ['https://opensubtitles-v3.strem.io'] }
   }
 };
@@ -4872,6 +4873,25 @@ var kurage = {
   run: function (ctx, req) { return gWithin(25000, kurageRun(ctx, req), []); }
 };
 
+// FlixCloud gömüsü (/e/<id>) → indirme verisi → hazırsa imzalı dosya adresi.
+async function flixcloudDownload(ctx, flix, embedUrl) {
+  var m = /\/e\/([a-z0-9]+)/i.exec(String(embedUrl || ''));
+  if (!m) return null;
+  var dl = { Accept: '*/*', Referer: flix + '/', 'User-Agent': G_UA };
+  var r = await ctx.http.get(flix + '/d/' + m[1] + '/__data.json', { headers: dl });
+  var t = String(r && r.text || '');
+  var fid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.exec(t);
+  var tok = /eyJ[\w-]+\.[\w-]+\.[\w-]+/.exec(t);
+  var host = /https:\/\/[a-z0-9-]+\.flixcloud\.cc/i.exec(t);
+  if (!fid || !tok) return null;
+  var h = host ? host[0] : flix;
+  var pr = await ctx.http.get(h + '/download/' + fid[0] + '/progress?token=' + tok[0], { headers: dl });
+  if (!pr || !/"ready"/.test(pr.text || '')) return null;
+  var res = /(\d{3,4}p)/.exec(t);
+  var size = /"(\d+(?:\.\d+)?\s*[KMG]B)"/i.exec(t);
+  return { url: h + '/download/' + fid[0] + '?token=' + tok[0], quality: res ? res[1] : '1080p', size: size ? size[1] : '', headers: dl };
+}
+
 // ---- ReAnime (flix sunucuları → FlixCloud indirme) ----
 
 async function reanimeRun(ctx, req) {
@@ -4887,25 +4907,13 @@ async function reanimeRun(ctx, req) {
     var j = gJson(await gGet(ctx, base + '/api/flix/' + al.alId + '/' + al.episode, { referer: base + '/watch/anime?ep=' + al.episode, headers: { Accept: 'application/json' } }));
     if (j && j.success && Array.isArray(j.servers)) servers = j.servers;
   }
-  var dl = { Accept: '*/*', Referer: flix + '/', 'User-Agent': G_UA };
   var got = await gMapLimit(servers.filter(function (s) { return s && s.dataLink; }).slice(0, 6), 3, async function (s) {
-    var m = /\/e\/([a-z0-9]+)/i.exec(s.dataLink);
-    if (!m) return null;
-    var r = await ctx.http.get(flix + '/d/' + m[1] + '/__data.json', { headers: dl });
-    var t = String(r && r.text || '');
-    var fid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.exec(t);
-    var tok = /eyJ[\w-]+\.[\w-]+\.[\w-]+/.exec(t);
-    var host = /https:\/\/[a-z0-9-]+\.flixcloud\.cc/i.exec(t);
-    if (!fid || !tok) return null;
-    var h = host ? host[0] : flix;
-    var pr = await ctx.http.get(h + '/download/' + fid[0] + '/progress?token=' + tok[0], { headers: dl });
-    if (!pr || !/"ready"/.test(pr.text || '')) return null;
-    var res = /(\d{3,4}p)/.exec(t);
-    var size = /"(\d+(?:\.\d+)?\s*[KMG]B)"/i.exec(t);
+    var f = await flixcloudDownload(ctx, flix, s.dataLink);
+    if (!f) return null;
     var lang = String(s.dataType || 'sub').toLowerCase();
-    return gStream('ReAnime', h + '/download/' + fid[0] + '?token=' + tok[0], {
-      server: (s.serverName || 'HD') + ' · ' + (lang === 'dub' ? 'English Dub' : 'Japanese Sub'), quality: res ? res[1] : '1080p',
-      size: size ? size[1] : '', kind: 'mkv', headers: dl, language: 'ja'
+    return gStream('ReAnime', f.url, {
+      server: (s.serverName || 'HD') + ' · ' + (lang === 'dub' ? 'English Dub' : 'Japanese Sub'), quality: f.quality,
+      size: f.size, kind: 'mkv', headers: f.headers, language: 'ja'
     });
   });
   return got.filter(Boolean);
@@ -6300,6 +6308,35 @@ var lmscript = {
 
 ADAPTERS.push(lmscript);
 
+// ---- Zenkaii (ReAnime gömüsü: AniList kimliği → FlixCloud) ----
+
+async function zenkaiiRun(ctx, req) {
+  var base = gFirstBase(ctx, 'zenkaii');
+  if (!base || !req.details || !gAnim(req)) return [];
+  var al = await gAnilist(ctx, req);
+  if (!al) return [];
+  var flix = (((ctx.config.sources.zenkaii || {}).player || [])[0] || 'https://flixcloud.cc').replace(/\/$/, '');
+  var got = await Promise.all(['sub', 'dub'].map(async function (lang) {
+    var r = await ctx.http.get(base + '/api/embed/reanime?id=' + al.alId + '&ep=' + al.episode + '&audio=' + lang, { headers: { Accept: 'text/html', 'User-Agent': G_UA }, redirect: 'manual', timeoutMs: 8000 });
+    var href = String(r && (r.location || (r.headers && r.headers.location)) || '');
+    if (!href) href = (/https?:\/\/flixcloud\.cc\/e\/[A-Za-z0-9_-]+[^"'<\s]*/.exec(r && r.text || '') || [])[0] || '';
+    if (!href) return null;
+    href = gAbs(href, base + '/');
+    var f = await flixcloudDownload(ctx, flix, href);
+    if (!f) return null;
+    return gStream('Zenkaii', f.url, { server: 'ReAnime · ' + (lang === 'dub' ? 'English Dub' : 'Japanese Sub'), quality: f.quality, size: f.size, kind: 'mkv', headers: f.headers, language: 'ja' });
+  }));
+  var seen = {};
+  return got.filter(function (s) { if (!s || seen[s.url]) return false; seen[s.url] = 1; return true; });
+}
+
+var zenkaii = {
+  id: 'zenkaii', name: 'Zenkaii', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(25000, zenkaiiRun(ctx, req), []); }
+};
+
+ADAPTERS.push(zenkaii);
+
 module.exports = {
   getStreams,
   // test kancaları
@@ -6377,6 +6414,7 @@ module.exports = {
     purstream: purstream,
     rarefilmm: rarefilmm,
     lmscript: lmscript,
+    zenkaii: zenkaii,
     g: G_TEST
   }
 };

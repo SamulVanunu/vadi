@@ -1089,6 +1089,27 @@
       "domains": [
         "https://animom.org"
       ]
+    },
+    "hdfilmus": {
+      "enabled": true,
+      "priority": 150,
+      "domains": [
+        "https://hdfilm.us"
+      ]
+    },
+    "dizi78": {
+      "enabled": true,
+      "priority": 151,
+      "domains": [
+        "https://dizi88.life"
+      ]
+    },
+    "animeizle": {
+      "enabled": true,
+      "priority": 152,
+      "domains": [
+        "https://animeizle.org"
+      ]
     }
   }
 }

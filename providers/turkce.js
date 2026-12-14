@@ -639,7 +639,10 @@ var DEFAULT_CONFIG = {
     streamcore: { enabled: true, priority: 146, domains: ['https://streamcorecdn.com'] },
     jpvid: { enabled: true, priority: 147, domains: ['https://japierdolevid.com'] },
     arc018: { enabled: true, priority: 148, domains: ['https://arc018.stream'] },
-    animom: { enabled: true, priority: 149, domains: ['https://animom.org'] }
+    animom: { enabled: true, priority: 149, domains: ['https://animom.org'] },
+    hdfilmus: { enabled: true, priority: 150, domains: ['https://hdfilm.us'] },
+    dizi78: { enabled: true, priority: 151, domains: ['https://dizi88.life'] },
+    animeizle: { enabled: true, priority: 152, domains: ['https://animeizle.org'] }
   }
 };
 
@@ -11669,6 +11672,276 @@ var animom = {
 
 ADAPTERS.push(animom);
 
+// ===== Parti 11: HDFilm (hdfilm.us), Dizi78, AnimeIzle =====
+
+function p11Slug(s) {
+  var map = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i' };
+  return String(s || '').toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g, function (c) { return map[c]; })
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function p11Slugs(req) {
+  var d = req.details || {};
+  var out = [];
+  [d.title, d.originalTitle].concat(queryVariants(d)).forEach(function (t) { var s = p11Slug(t); if (s.length >= 3 && out.indexOf(s) === -1) out.push(s); });
+  return out;
+}
+
+function p11Tokens(slug) {
+  var out = {};
+  String(slug || '').split('-').forEach(function (w) { if (w.length >= 4) out[w] = 1; });
+  return out;
+}
+
+// ---- HDFilm (yalnız film): ?s= → film sayfası (+ /2/, /3/) → base64 <script> "<!--baslik:… Türkçe Dublaj -->" iframe → FirePlayer ----
+
+var hdfilmus = {
+  id: 'hdfilmus',
+  name: 'HDFilm',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var d = req.details || {};
+    var slugs = p11Slugs(req);
+    var year = parseInt(d.year, 10);
+    if (!slugs.length || !year) return [];
+    var bases = siteBases(ctx, 'hdfilmus');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var host = base.replace(/^https?:\/\//, '').replace(/\./g, '\\.');
+      var page = null;
+      var qs = [d.title, d.originalTitle].filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 2);
+      for (var q = 0; q < qs.length && !page; q += 1) {
+        var sr = await ctx.http.get(base + '/?s=' + encodeURIComponent(qs[q]), { headers: hfcHeaders(base + '/') });
+        var re = new RegExp('href="(https://' + host + '/([a-z0-9-]+)/)"', 'g');
+        var m;
+        var cands = [];
+        while ((m = re.exec(String(sr && sr.text || '')))) {
+          var slug = m[2];
+          if (slugs.some(function (s) { return slug.indexOf(s) !== -1; }) && cands.indexOf(m[1]) === -1) cands.push(m[1]);
+        }
+        for (var c = 0; c < cands.length && c < 3 && !page; c += 1) {
+          var pr = await ctx.http.get(cands[c], { headers: hfcHeaders(base + '/') });
+          if (pr && pr.status < 400 && String(pr.text || '').indexOf(String(year)) !== -1) page = { url: cands[c], html: pr.text };
+        }
+      }
+      if (!page) continue;
+      var parts = [page.html];
+      var extra = await Promise.allSettled([2, 3].map(function (n) { return ctx.http.get(page.url + n + '/', { headers: hfcHeaders(page.url) }); }));
+      extra.forEach(function (x) { if (x.status === 'fulfilled' && x.value && x.value.status < 400) parts.push(String(x.value.text || '')); });
+      var frames = [];
+      parts.forEach(function (h) {
+        var sr2 = /<script[^>]*>\s*(PCEtLWJhc2xpazp[A-Za-z0-9+\/=]+)\s*<\/script>/g;
+        var sm;
+        while ((sm = sr2.exec(h))) {
+          var t = '';
+          try { t = utf8Text(base64Bytes(sm[1])); } catch (e) { t = ''; }
+          if (!/dublaj|,\s*tr\s*-->/i.test(t)) continue;
+          var fm = /<iframe[^>]+src="(https:\/\/[^"]+)"/.exec(t);
+          if (fm && frames.indexOf(fm[1]) === -1) frames.push(fm[1]);
+        }
+      });
+      var settled = await Promise.allSettled(frames.slice(0, 2).map(function (f) { return fireVideo(ctx, f, base + '/', 'HDFilm', 'Türkçe Dublaj'); }));
+      var out = [];
+      settled.forEach(function (s) { if (s.status === 'fulfilled' && Array.isArray(s.value)) out = out.concat(s.value); });
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(hdfilmus);
+
+// ---- Dizi78 (dizi88.life): /ara?q= → ad + yıl eşleşmesi → film ya da /dizi/<slug>/sezon/<s>/bolum/<b> → /player/ ----
+
+var dizi78 = {
+  id: 'dizi78',
+  name: 'Dizi78',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    var isTv = siteTv(req);
+    var d = req.details || {};
+    var slugs = p11Slugs(req);
+    var year = parseInt(d.year, 10) || 0;
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    if (!slugs.length) return [];
+    var type = isTv ? 'dizi' : 'film';
+    var bases = siteBases(ctx, 'dizi78');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      var qs = [d.title, d.originalTitle].filter(function (x, i, a) { return x && String(x).trim().length >= 3 && a.indexOf(x) === i; }).slice(0, 2);
+      for (var q = 0; q < qs.length && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/ara?q=' + encodeURIComponent(qs[q]), { headers: hfcHeaders(base + '/') });
+        var re = new RegExp('href="(?:https://dizi\\d+\\.life)?/' + type + '/([a-z0-9-]+)"([\\s\\S]*?)</a>', 'g');
+        var m;
+        var best = null;
+        var score = 0;
+        var n = 0;
+        while ((m = re.exec(String(sr && sr.text || ''))) && n < 24) {
+          n += 1;
+          var hs = m[1];
+          var hy = Number((/<span>(\d{4})<\/span>/.exec(m[2]) || [])[1]) || 0;
+          var ht = p11Tokens(hs);
+          var s = slugs.indexOf(hs) !== -1 ? 100 : 0;
+          if (!s) {
+            slugs.forEach(function (want) {
+              var share = Object.keys(p11Tokens(want)).filter(function (w) { return ht[w]; }).length;
+              if (share >= 2) s = Math.max(s, 40 + share * 10);
+              else if (want.length >= 8 && (hs.indexOf(want) !== -1 || want.indexOf(hs) !== -1)) s = Math.max(s, 60);
+            });
+          }
+          if (!s) continue;
+          if (year && hy && Math.abs(hy - year) > 1) continue;
+          if (year && hy) s += 10;
+          if (s > score) { score = s; best = hs; }
+        }
+        hit = best;
+      }
+      if (!hit) continue;
+      var pageUrl = isTv ? base + '/dizi/' + hit + '/sezon/' + se + '/bolum/' + ep : base + '/film/' + hit;
+      var pr = await ctx.http.get(pageUrl, { headers: hfcHeaders(base + '/') });
+      if (!pr || pr.status >= 400) continue;
+      var frames = [];
+      var fr = /<iframe[^>]+src="(https:\/\/[a-z0-9.-]+\/player\/[A-Za-z0-9_-]{8,})"/gi;
+      var fm;
+      while ((fm = fr.exec(String(pr.text || '')))) if (frames.indexOf(fm[1]) === -1) frames.push(fm[1]);
+      var settled = await Promise.allSettled(frames.slice(0, 2).map(async function (f) {
+        var pp = await ctx.http.get(f, { headers: hfcHeaders(pageUrl) });
+        var plain = reversedSaltedPlain(pp && pp.text);
+        var mm = /file:\s*["']([^"']+\.m3u8[^"']*)["']/i.exec(plain);
+        if (mm) {
+          var po = urlOrigin(f);
+          return hlsStream(ctx, mm[1], { 'User-Agent': DEFAULT_UA, Referer: po + '/', Origin: po }, { site: 'Dizi78', audio: 'Türkçe Dublaj' });
+        }
+        return pp && pp.status < 400 ? parseEmbedPage(ctx, f, pp.text, { site: 'Dizi78', referer: pageUrl, audio: 'Türkçe Dublaj' }) : [];
+      }));
+      var out = [];
+      settled.forEach(function (s) { if (s.status === 'fulfilled' && Array.isArray(s.value)) out = out.concat(s.value); });
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(dizi78);
+
+// ---- AniList eşlemesi (Cinemeta bölüm tarihi + AniList arama tarihi penceresi) ----
+
+function trAnilist(ctx, req) {
+  if (req._trAl !== undefined) return req._trAl;
+  req._trAl = (async function () {
+    var d = req.details || {};
+    var tv = siteTv(req);
+    var s = parseInt(req.season, 10) || 1;
+    var e = parseInt(req.episode, 10) || 1;
+    var date = '';
+    if (d.imdbId) {
+      try {
+        var r = await ctx.http.get('https://v3-cinemeta.strem.io/meta/' + (tv ? 'series' : 'movie') + '/' + d.imdbId + '.json', { timeoutMs: 8000 });
+        var meta = (jsonOr(r && r.text, {}) || {}).meta || {};
+        if (!tv) date = String(meta.released || '').slice(0, 10);
+        else {
+          var v = (meta.videos || []).filter(function (x) { return x && Number(x.season) === s && Number(x.episode || x.number) === e; })[0];
+          if (v && v.released) date = String(v.released).slice(0, 10);
+        }
+      } catch (x) { date = ''; }
+    }
+    if (!date && !tv && d.year) date = d.year + '-01-01';
+    if (!/^\d{4}-\d{2}-\d{2}/.test(date)) return null;
+    var q = 'query($search:String){Page(perPage:20){media(search:$search,type:ANIME){id format episodes title{romaji english native}synonyms startDate{year month day}endDate{year month day}}}}';
+    var titles = [d.originalTitle, d.title].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    var target = Date.parse(date);
+    var day = 86400000;
+    for (var t = 0; t < titles.length; t += 1) {
+      var ar = await ctx.http.post('https://graphql.anilist.co', JSON.stringify({ query: q, variables: { search: titles[t] } }), { headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
+      var list = ((jsonOr(ar && ar.text, {}) || {}).data || {}).Page;
+      list = (list && list.media) || [];
+      for (var i = 0; i < list.length; i += 1) {
+        var a = list[i];
+        var st = a.startDate || {};
+        if (!st.year || !st.month || !st.day) continue;
+        var start = Date.UTC(st.year, st.month - 1, st.day);
+        var single = a.format === 'MOVIE' || a.format === 'SPECIAL' || a.episodes === 1;
+        var ok = false;
+        if (single) ok = Math.abs(target - start) <= 2 * day;
+        else if (target >= start - 2 * day) {
+          var en = a.endDate || {};
+          ok = en.year ? target <= Date.UTC(en.year, (en.month || 12) - 1, en.day || 31) + 2 * day : true;
+        }
+        if (!ok) continue;
+        var names = [a.title && a.title.english, a.title && a.title.romaji].concat(a.synonyms || []).filter(Boolean);
+        return { id: a.id, episode: !single && tv ? e : 1, names: names };
+      }
+    }
+    return null;
+  })();
+  return req._trAl;
+}
+
+// ---- AnimeIzle (Next.js): AniList adlarından slug → /anime/<slug> (og:image anilist/<id>-banner doğrulaması) → /izle/<slug>/<bölüm> ----
+
+function animeizleEpisode(html) {
+  var h = String(html || '').split('\\"').join('"');
+  var p = /"epId":(\d+),"src":"([^"]+)","format":"(hls|mp4)"/.exec(h);
+  if (!p) return null;
+  var facts = {};
+  var fr = /"dt",null,\{"children":"([^"]{2,20})"\}\][^\]]{0,40}"dd",null,\{"children":(\[[^\]]*\]|"[^"]*")/g;
+  var fm;
+  while ((fm = fr.exec(h))) facts[fm[1]] = fm[2].replace(/[\[\]"]/g, ' ').replace(/\s+/g, ' ').trim();
+  var sm = /"subs":(\[[^\]]*\])/.exec(h.slice(p.index));
+  var subs = (jsonOr(sm && sm[1], []) || []).filter(function (s) { return s && s.turkish === true && typeof s.src === 'string'; }).map(function (s) { return s.src; });
+  return { src: p[2], format: p[3], dub: /türkçe dublaj/i.test(facts['Ses'] || ''), sub: /^türkçe/i.test(facts['Altyazı'] || ''), subs: subs };
+}
+
+var animeizle = {
+  id: 'animeizle',
+  name: 'AnimeIzle',
+  types: ['tv', 'movie'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'anime')) return [];
+    var al = await trAnilist(ctx, req);
+    if (!al) return [];
+    var bases = siteBases(ctx, 'animeizle');
+    var slugs = [];
+    al.names.concat(p11Slugs(req)).forEach(function (n) { var s = p11Slug(n); if (s.length >= 2 && slugs.indexOf(s) === -1) slugs.push(s); });
+    slugs = slugs.slice(0, 4);
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var slug = null;
+      for (var i = 0; i < slugs.length && !slug; i += 1) {
+        var r = await ctx.http.get(base + '/anime/' + slugs[i], { headers: Object.assign(hfcHeaders(base + '/'), { Accept: 'text/html' }) });
+        if (!r || r.status >= 400) continue;
+        if (Number((/property="og:image" content="[^"]*\/anilist\/(\d+)-banner/.exec(r.text || '') || [])[1]) !== Number(al.id)) continue;
+        var fu = String(r.finalUrl || base + '/anime/' + slugs[i]);
+        slug = (/\/anime\/([a-z0-9-]+)$/.exec(fu.split('?')[0]) || [])[1] || null;
+      }
+      if (!slug) continue;
+      var er = await ctx.http.get(base + '/izle/' + slug + '/' + al.episode, { headers: hfcHeaders(base + '/anime/' + slug) });
+      var info = animeizleEpisode(er && er.text);
+      if (!info || !(info.dub || info.sub)) continue;
+      var media = new RegExp('^' + base.replace(/[.]/g, '\\.') + '/[vs]/\\d{9,11}\\.\\d{1,9}\\.[\\w-]{16,64}/[\\w.-]{3,40}(\\?v=\\d+)?$');
+      var url = urlJoin(base + '/', info.src);
+      if (!media.test(url)) continue;
+      var subs = info.subs.map(function (s) { return urlJoin(base + '/', s); }).filter(function (u) { return media.test(u); }).slice(0, 2)
+        .map(function (u, k) { return { id: 'ai' + k, url: u, language: 'tr', name: 'Türkçe' }; });
+      var hdr = { 'User-Agent': DEFAULT_UA, Referer: base + '/' };
+      var audio = info.dub ? 'Türkçe Dublaj' : 'Türkçe Altyazılı';
+      if (info.format === 'hls') return hlsStream(ctx, url, hdr, { site: 'AnimeIzle', audio: audio, subtitles: subs });
+      return [fileStream(url, hdr, { site: 'AnimeIzle', audio: audio, subtitles: subs, kind: 'mp4' })];
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(animeizle);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -11780,6 +12053,9 @@ module.exports = {
     jpvid: jpvid,
     arc018: arc018,
     animom: animom,
+    hdfilmus: hdfilmus,
+    dizi78: dizi78,
+    animeizle: animeizle,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,

@@ -22,7 +22,7 @@ DiziDad, DiziCan, DiziFon, DiziKutusu, Dizirella, Dizilab, TrDiziIzle, ZDizi, Di
 WebDramaTurkey, KoreanTurk, DiziKorea, AsyaFanatikleri, AsyaDizi, AsyaDizileriIzle, AsyaMax,
 AsyaFilmizle, BirAsyaDizi, AsyaAnimeleri, AsyaWatch, Sinemakolik, DiziPal, SelcukFlix,
 DiziRoll, Dizist, 720pIzle, SezonlukDizi, FilmEkseni, FullHDFilm, TvDiziler, DiziBoxIzle,
-UltraFilmizle, SiyahFilmizle, Dizi75, FilmizleHub, StreamCore, JPVid, Arc018.
+UltraFilmizle, SiyahFilmizle, Dizi75, Dizi78, FilmizleHub, StreamCore, JPVid, Arc018, HDFilm (hdfilm.us).
 
 Kore/Asya ve diğer diziler: Sinemetrik, FilmizleCH, HDKore, DramaDizilerim, DramaDünyam,
 DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi, DiziAsia, Shortizle, TürkçeDizi,
@@ -31,7 +31,7 @@ kanallardaki tam bölüm / tek parça filmler), DiziGecesi (Filemoon oynatıcıs
 (uygulama arayüzleri).
 
 Anime: Aniarşiv, AnimeciX, Animeler, AnimeTR, Animexe, TürkAnime, TürkçeAnime, TurkAnime TV,
-SonAnime, OpenAnime, SeiCode, AniMOM, OnePaceTR (yalnız One Piece).
+SonAnime, OpenAnime, SeiCode, AniMOM, AnimeIzle, OnePaceTR (yalnız One Piece).
 Çizgi film: ÇizgiMax, Çizgi Site, Türkçe Çizgi Film Arşivi.
 Anime siteleri yalnız TMDB'de animasyon türündeki Japon/Çin/Kore yapımlarında, çizgi film
 siteleri yalnız animasyonlarda aranır; diğer yapımlarda bu sitelere istek gitmez.
@@ -65,7 +65,7 @@ TMDB kimliğiyle çalışan ek yayın API'leri: VidBolt (7 sunucu, çoklu ses), 
 
 Doğrulamalı indirme arşivleri: FzMovies ve TvSeries.in (IMDb kimliği eşleşmeli MP4), Waploaded (film/dizi, İngilizce/Türkçe altyazı), PurStream (Fransızca, TMDB kimliği eşleşmeli), RareFilmm (nadir eski filmler, ok.ru).
 
-LMScript (film/dizi API'si, IMDb/TMDB kimliği eşleşmeli). VidCloud'a yedek API adresi eklendi.
+LMScript (film/dizi API'si, IMDb/TMDB kimliği eşleşmeli). VidCloud'a yedek API adresi eklendi. Zenkaii (ReAnime gömüsü, FlixCloud MKV; yalnız animasyonlarda).
 
 Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 
