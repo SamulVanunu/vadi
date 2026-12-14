@@ -449,7 +449,7 @@ var DEFAULT_CONFIG = {
   version: 1,
   tmdbApiKey: '',
   sources: {
-    hdfilmcehennemi: { enabled: true, priority: 1, domains: ['https://www.hdfilmcehennemi.land', 'https://www.hdfilmcehennemi2.biz'] },
+    hdfilmcehennemi: { enabled: true, priority: 1, domains: ['https://www.hdfilmcehennemi.nl', 'https://www.hdfilmcehennemi.land', 'https://www.hdfilmcehennemi2.biz'] },
     diziyou: { enabled: true, priority: 2, domains: ['https://diziyou.net', 'https://www.diziyou.love'] },
     hdfilmdelisi: {
       enabled: true, priority: 3,
@@ -461,7 +461,7 @@ var DEFAULT_CONFIG = {
     },
     filmmodu: {
       enabled: true, priority: 5,
-      domains: ['https://filmmodu.live'], player: ['https://play2.pilavyerplay.top']
+      domains: ['https://filmmodu.icu', 'https://filmmodu.live'], player: ['https://play2.pilavyerplay.top']
     },
     ddizibox: {
       enabled: true, priority: 6,
@@ -518,7 +518,7 @@ var DEFAULT_CONFIG = {
     hintfilmizle: { enabled: true, priority: 25, domains: ['https://www.hintfilmizle.com'] },
     filmizyon: { enabled: true, priority: 26, domains: ['https://www.filmizyon.net'], embed: ['https://ha.vixolity.com'] },
     webteizle: { enabled: true, priority: 27, domains: ['https://webteizle.info'] },
-    filmmakinesi: { enabled: true, priority: 28, domains: ['https://filmmakinesi.to'] },
+    filmmakinesi: { enabled: true, priority: 28, domains: ['https://filmmakinesi.co', 'https://filmmakinesi.to'] },
     filmizletv: { enabled: true, priority: 29, domains: ['https://filmizletv.to'] },
     dizifilmnow: { enabled: true, priority: 30, domains: ['https://dizifilmnow.com'] },
     hdfilmizleyelim: { enabled: true, priority: 31, domains: ['https://hdfilmizleyelim3.com'], player: ['https://player.izlsene.shop'] },
@@ -531,12 +531,12 @@ var DEFAULT_CONFIG = {
     dizibol: { enabled: true, priority: 38, domains: ['https://dizibol.org'] },
     dizicehennemi: { enabled: true, priority: 39, domains: ['https://dizicehennemi.live'] },
     diziizle: { enabled: true, priority: 40, domains: ['https://diziizle3.biz'] },
-    dizimom: { enabled: true, priority: 41, domains: ['https://ddizimom.biz'] },
+    dizimom: { enabled: true, priority: 41, domains: ['https://ddizimom.icu', 'https://ddizimom.biz'] },
     dizibox: { enabled: true, priority: 42, domains: ['https://www.dizibox.live'] },
     dizisol: { enabled: true, priority: 43, domains: ['https://dizisol.com'] },
     dizilla: { enabled: true, priority: 44, domains: ['https://dizilla.la'], player: ['https://dizilla.now/'] },
     fullhdfilmizlesene: { enabled: true, priority: 45, domains: ['https://www.fullhdfilmizlesene.now'] },
-    jetfilmizle: { enabled: true, priority: 46, domains: ['https://jetfilmizle.eu'] },
+    jetfilmizle: { enabled: true, priority: 46, domains: ['https://jetfilmizle.app', 'https://jetfilmizle.eu'] },
     kultfilmler: { enabled: true, priority: 47, domains: ['https://kultfilmler.net'] },
     buzfilmizle: { enabled: true, priority: 48, domains: ['https://www.buzfilmizle3.com'] },
     zipfilmizle: { enabled: true, priority: 49, domains: ['https://www.zipfilmizle.org'] },
@@ -576,7 +576,7 @@ var DEFAULT_CONFIG = {
     asyaanimeleri: { enabled: true, priority: 83, domains: ['https://asyaanimeleri.top'] },
     asyawatch: { enabled: true, priority: 84, domains: ['https://asyawatch.com'] },
     sinemakolik: { enabled: true, priority: 85, domains: ['https://sinemakolik.com'] },
-    dizipal: { enabled: true, priority: 86, domains: ['https://dizipal1603.com'] },
+    dizipal: { enabled: true, priority: 86, domains: ['https://dizipal2165.com', 'https://dizipal2166.com', 'https://dizipal1603.com'] },
     selcukflix: { enabled: true, priority: 87, domains: ['https://selcukflix.app'] },
     diziroll: { enabled: true, priority: 88, domains: ['https://diziroll.club'] },
     dizist: { enabled: true, priority: 89, domains: ['https://dizist.live'] },
@@ -651,7 +651,10 @@ var DEFAULT_CONFIG = {
     diziwatch: { enabled: true, priority: 158, domains: ['https://diziwatch.app'] },
     cizgivedizi: { enabled: true, priority: 159, domains: ['https://www.cizgivedizi.com'] },
     superfilmgeldi: { enabled: true, priority: 160, domains: ['https://www.superfilmgeldi.me'] },
-    ugurfilm: { enabled: true, priority: 161, domains: ['https://ugurfilm8.com'] }
+    ugurfilm: { enabled: true, priority: 161, domains: ['https://ugurfilm8.com'] },
+    anizium: { enabled: true, priority: 162, domains: ['https://api.anizium.co'], player: ['https://anizium.co'] },
+    animeprax: { enabled: true, priority: 163, domains: ['https://animeprax.com'] },
+    dizipalhub: { enabled: true, priority: 164, domains: ['https://ddizipal.biz'] }
   }
 };
 
@@ -12629,6 +12632,218 @@ var ugurfilm = {
 
 ADAPTERS.push(ugurfilm);
 
+// ===== Parti 14: Anizium (API), AnimePrax =====
+
+// ---- Anizium: Cf-Control başlığı (İstanbul gününe göre XOR anahtar) → arama → sezon/bölüm eşlemesi → /anime/source grupları ----
+
+function aniziumControl(tokenKey) {
+  var days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  var now = new Date();
+  var ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 3 * 3600000);
+  var key = tokenKey + '_' + days[ist.getDay()];
+  var payload = {};
+  payload[Math.random().toString(36).substring(2, 8)] = Date.now();
+  var text = JSON.stringify(payload);
+  var out = '';
+  for (var i = 0; i < text.length; i += 1) {
+    var h = (text.charCodeAt(i) ^ key.charCodeAt(i % key.length)).toString(16);
+    out += h.length < 2 ? '0' + h : h;
+  }
+  return out;
+}
+
+async function aniziumGet(ctx, api, site, tokenKey, path, params) {
+  var parts = [];
+  Object.keys(params || {}).forEach(function (k) { if (params[k] !== undefined && params[k] !== null) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k])); });
+  var url = api + path + (parts.length ? '?' + parts.join('&') : '');
+  for (var a = 0; a < 2; a += 1) {
+    var r = await ctx.http.get(url, { headers: { 'User-Agent': DEFAULT_UA, Origin: site, Referer: site + '/', Accept: 'application/json, text/plain, */*', 'Cf-Control': aniziumControl(tokenKey), device: 'browser', language: 'tr', site: 'main' }, timeoutMs: 9000 });
+    if (r && r.status === 429 && a === 0) { await p10Sleep(650); continue; }
+    return r && r.status < 400 ? jsonOr(r.text, null) : null;
+  }
+  return null;
+}
+
+var anizium = {
+  id: 'anizium',
+  name: 'Anizium',
+  types: ['movie', 'tv'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'anime')) return [];
+    var isTv = siteTv(req);
+    var info = await animeInfo(ctx, req);
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var src = ctx.config.sources.anizium || {};
+    var site = (sourceList(ctx.config, 'anizium', 'player')[0] || 'https://anizium.co').replace(/\/+$/, '');
+    var tokenKey = src.token || 'hlxjl1c2w281ax473rt1ofgrvhyjvi';
+    var bases = siteBases(ctx, 'anizium');
+    for (var b = 0; b < bases.length; b += 1) {
+      var api = bases[b];
+      var best = null;
+      var bestScore = -1;
+      for (var q = 0; q < info.queries.length && q < 4 && bestScore < 1500; q += 1) {
+        var sj = await aniziumGet(ctx, api, site, tokenKey, '/page/search', { value: info.queries[q], page: 1 });
+        var items = (sj && sj.page && sj.page.data) || [];
+        var qn = normalizeTitle(info.queries[q]);
+        items.forEach(function (it, i) {
+          var n = normalizeTitle(String(it && it.name || ''));
+          if (!n || !qn) return;
+          var ts = n === qn ? 500 : (n.indexOf(qn) === 0 ? 260 - Math.min(200, (n.length - qn.length) * 3) : ((n.indexOf(qn) !== -1 || qn.indexOf(n) !== -1) ? 140 - Math.min(120, Math.abs(n.length - qn.length) * 3) : -1));
+          if (ts < 0) return;
+          var sc = ((it.type === 'movie') === !isTv ? 1000 : -500) + ts - i * 0.1;
+          if (sc > bestScore) { bestScore = sc; best = it; }
+        });
+      }
+      if (!best || bestScore < 600) continue;
+      var params = { id: best.ID, site: 'main', server: '1' };
+      if (isTv && best.type !== 'movie') {
+        var dj = await aniziumGet(ctx, api, site, tokenKey, '/anime/get', { id: best.ID });
+        var seasons = ((dj && dj.success && dj.data && dj.data.seasons) || []).slice().sort(function (x, y) { return (parseInt(x.number, 10) || 1) - (parseInt(y.number, 10) || 1); });
+        var flat = [];
+        var direct = false;
+        seasons.forEach(function (s) {
+          var sn = parseInt(s.number, 10) || 1;
+          (s.episodes || []).slice().sort(function (x, y) { return (parseInt(x.number, 10) || 0) - (parseInt(y.number, 10) || 0); }).forEach(function (e, i) {
+            var en = parseInt(e.number, 10) || i + 1;
+            flat.push({ s: sn, e: en });
+            if (sn === se && en === ep) direct = true;
+          });
+        });
+        var pos = { s: se, e: ep };
+        if (!direct && flat.length) {
+          var abs = info.absEp || (se === 1 ? ep : 0);
+          if (abs && seasons.length === 1 && flat.some(function (f) { return f.e === abs; })) pos = { s: flat[0].s, e: abs };
+          else if (abs && abs <= flat.length) pos = flat[abs - 1];
+        }
+        params.season = pos.s;
+        params.episode = pos.e;
+      }
+      var data = await aniziumGet(ctx, api, site, tokenKey, '/anime/source', params);
+      if (!data || !data.success || !Array.isArray(data.groups)) continue;
+      var subs = (data.subtitles || []).filter(function (s) { return s && s.link; }).map(function (s, i) {
+        var g = String(s.group || '').toLowerCase();
+        return { id: 'az' + i, url: s.link, language: g || 'tr', name: s.name || (g === 'tr' ? 'Türkçe' : g.toUpperCase()), format: 'vtt' };
+      });
+      var hdr = { 'User-Agent': DEFAULT_UA, Referer: site + '/' };
+      var out = [];
+      data.groups.forEach(function (g) {
+        var tag = g.group === 'trdub' ? 'Türkçe Dublaj' : (g.group === 'original' ? 'Japonca · Türkçe Altyazılı' : (g.group === 'endub' ? 'İngilizce Dublaj' : (g.name || 'Japonca')));
+        (g.items || []).slice().sort(function (x, y) { return (parseInt(y.quality, 10) || 0) - (parseInt(x.quality, 10) || 0); }).forEach(function (it) {
+          if (!it || !/^https?:/.test(it.link || '')) return;
+          out.push(buildStream({ site: 'Anizium', url: it.link, quality: (parseInt(it.quality, 10) || 1080) + 'p', audio: tag, headers: hdr, subtitles: g.group === 'trdub' ? [] : subs, kind: it.type === 'hls' || /\.m3u8/.test(it.link) ? 'hls' : 'mp4' }));
+        });
+      });
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(anizium);
+
+// ---- AnimePrax: /api/search → bölüm sayfası (çeviri grupları) → /sources?team= → Sibnet / OK.ru / Dailymotion ----
+
+var animeprax = {
+  id: 'animeprax',
+  name: 'AnimePrax',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!siteTv(req) || !animeAllowed(req, 'anime')) return [];
+    var info = await animeInfo(ctx, req);
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var bases = siteBases(ctx, 'animeprax');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/api/search?q=' + encodeURIComponent(info.queries[q]), { headers: { 'User-Agent': DEFAULT_UA, Accept: 'application/json' } });
+        var list = jsonOr(sr && sr.text, []);
+        hit = pickNamed((Array.isArray(list) ? list : []).filter(function (x) { return x && x.slug; }), function (x) { return [decodeEntities(String(x.title || ''))]; }, info.queries, 0.85);
+      }
+      if (!hit) continue;
+      var epUrl = base + '/anime/' + hit.slug + '/season/' + se + '/episode/' + ep;
+      var pr = await ctx.http.get(epUrl, { headers: hfcHeaders(base + '/') });
+      if (!pr || pr.status >= 400) continue;
+      var teams = [];
+      var tr = /data-team-id="(\d+)"\s*data-team-name="([^"]*)"/g;
+      var tm;
+      while ((tm = tr.exec(pr.text || ''))) if (!teams.some(function (t) { return t.id === tm[1]; })) teams.push({ id: tm[1], name: decodeEntities(tm[2]) });
+      var out = [];
+      for (var t = 0; t < teams.length && t < 4 && out.length < 8; t += 1) {
+        var jr = await ctx.http.get(epUrl + '/sources?team=' + encodeURIComponent(teams[t].id) + '&t=' + Date.now(), { headers: { 'User-Agent': DEFAULT_UA, Referer: epUrl, 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json, text/plain, */*' } });
+        var sources = ((jsonOr(jr && jr.text, {}) || {}).sources) || [];
+        for (var s = 0; s < sources.length && s < 4; s += 1) {
+          var emb = String(sources[s] && sources[s].embed_url || '');
+          if (!emb) continue;
+          var url = emb.indexOf('//') === 0 ? 'https:' + emb : urlJoin(base + '/', emb);
+          var label = teams[t].name;
+          var dm = /dailymotion\.com\/(?:embed\/)?video\/([a-zA-Z0-9]+)/i.exec(url);
+          if (dm) {
+            var dj = jsonOr((await ctx.http.get('https://api.dailymotion.com/video/' + dm[1] + '?fields=stream_hls_url', { headers: { 'User-Agent': DEFAULT_UA } }) || {}).text, null);
+            if (dj && dj.stream_hls_url) out = out.concat(await hlsStream(ctx, dj.stream_hls_url, { 'User-Agent': DEFAULT_UA, Referer: 'https://www.dailymotion.com/' }, { site: 'AnimePrax', audio: label }));
+            continue;
+          }
+          if (/sibnet\.ru|ok\.ru|odnoklassniki/i.test(url)) out = out.concat(await resolveEmbed(ctx, url, { site: 'AnimePrax', referer: base + '/', audio: label }));
+        }
+      }
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(animeprax);
+
+// ---- DiziPalHub (pilavyer CMS): /ara?q= kartları (ad + yıl) → /dizi/<slug>/sezon-S/bolum-E → pilavyer __PLAYER__ ----
+
+var dizipalhub = {
+  id: 'dizipalhub',
+  name: 'DiziPalHub',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!siteTv(req)) return [];
+    var d = req.details || {};
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'dizipalhub');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/ara?q=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var ar = /<a\b[^>]*class="[^"]*\bgroup\b[^"]*"[^>]*>[\s\S]*?<\/a>|<a\b[^>]*href="[^"]*\/dizi\/[^"]*"[^>]*class="[^"]*\bgroup\b[^"]*"[^>]*>[\s\S]*?<\/a>/gi;
+        var am;
+        while ((am = ar.exec(String(sr && sr.text || '')))) {
+          var href = (/href="([^"]+)"/.exec(am[0]) || [])[1];
+          var u = href ? urlJoin(base + '/', decodeEntities(href)) : '';
+          var sm = u.indexOf(base + '/') === 0 ? /^\/dizi\/([a-z0-9][a-z0-9-]*)\/?$/i.exec(u.slice(base.length)) : null;
+          var alt = decodeEntities((/<img\b[^>]*\balt="([^"]*)"/i.exec(am[0]) || [])[1] || '').replace(/\s+dizi\s+izle$/i, '').trim();
+          if (!sm || !alt) continue;
+          var y = parseInt((/((?:19|20)\d{2})\s*$/.exec(am[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()) || [])[1] || '', 10);
+          cards.push({ slug: sm[1], title: alt, year: y || null });
+        }
+        cards = cards.filter(function (c) { return !c.year || !d.year || Math.abs(c.year - d.year) <= 1; });
+        hit = pickNamed(cards, function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var out = await pilavyerResolve(ctx, base + '/dizi/' + hit.slug + '/sezon-' + se + '/bolum-' + ep, { siteBase: base, name: 'DiziPalHub' });
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(dizipalhub);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -12752,6 +12967,9 @@ module.exports = {
     cizgivedizi: cizgivedizi,
     superfilmgeldi: superfilmgeldi,
     ugurfilm: ugurfilm,
+    anizium: anizium,
+    animeprax: animeprax,
+    dizipalhub: dizipalhub,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,

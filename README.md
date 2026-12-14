@@ -22,7 +22,7 @@ DiziDad, DiziCan, DiziFon, DiziKutusu, Dizirella, Dizilab, TrDiziIzle, ZDizi, Di
 WebDramaTurkey, KoreanTurk, DiziKorea, AsyaFanatikleri, AsyaDizi, AsyaDizileriIzle, AsyaMax,
 AsyaFilmizle, BirAsyaDizi, AsyaAnimeleri, AsyaWatch, Sinemakolik, DiziPal, SelcukFlix,
 DiziRoll, Dizist, 720pIzle, SezonlukDizi, FilmEkseni, FullHDFilm, TvDiziler, DiziBoxIzle,
-UltraFilmizle, SiyahFilmizle, Dizi75, Dizi78, FilmizleHub, StreamCore, JPVid, Arc018, HDFilm (hdfilm.us), 666Film, SuperFilmizle, TavsiyeFilmizle, SinemaTV, DiziWatch, SuperFilmGeldi, UğurFilm.
+UltraFilmizle, SiyahFilmizle, Dizi75, Dizi78, FilmizleHub, StreamCore, JPVid, Arc018, HDFilm (hdfilm.us), 666Film, SuperFilmizle, TavsiyeFilmizle, SinemaTV, DiziWatch, SuperFilmGeldi, UğurFilm, DiziPalHub.
 
 Kore/Asya ve diğer diziler: Sinemetrik, FilmizleCH, HDKore, DramaDizilerim, DramaDünyam,
 DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi, DiziAsia, Shortizle, TürkçeDizi,
@@ -31,7 +31,7 @@ kanallardaki tam bölüm / tek parça filmler), DiziGecesi (Filemoon oynatıcıs
 (uygulama arayüzleri).
 
 Anime: Aniarşiv, AnimeciX, Animeler, AnimeTR, Animexe, TürkAnime, TürkçeAnime, TurkAnime TV,
-SonAnime, OpenAnime, SeiCode, AniMOM, AnimeIzle, OnePaceTR (yalnız One Piece).
+SonAnime, OpenAnime, SeiCode, AniMOM, AnimeIzle, Anizium, AnimePrax, OnePaceTR (yalnız One Piece).
 Çizgi film: ÇizgiMax, Çizgi Site, Türkçe Çizgi Film Arşivi, ÇizgiVeDizi.
 Anime siteleri yalnız TMDB'de animasyon türündeki Japon/Çin/Kore yapımlarında, çizgi film
 siteleri yalnız animasyonlarda aranır; diğer yapımlarda bu sitelere istek gitmez.

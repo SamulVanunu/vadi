@@ -6,6 +6,7 @@
       "enabled": true,
       "priority": 1,
       "domains": [
+        "https://www.hdfilmcehennemi.nl",
         "https://www.hdfilmcehennemi.land",
         "https://www.hdfilmcehennemi2.biz"
       ]
@@ -42,6 +43,7 @@
       "enabled": true,
       "priority": 5,
       "domains": [
+        "https://filmmodu.icu",
         "https://filmmodu.live"
       ],
       "player": [
@@ -229,6 +231,7 @@
       "enabled": true,
       "priority": 28,
       "domains": [
+        "https://filmmakinesi.co",
         "https://filmmakinesi.to"
       ]
     },
@@ -323,6 +326,7 @@
       "enabled": true,
       "priority": 41,
       "domains": [
+        "https://ddizimom.icu",
         "https://ddizimom.biz"
       ]
     },
@@ -361,6 +365,7 @@
       "enabled": true,
       "priority": 46,
       "domains": [
+        "https://jetfilmizle.app",
         "https://jetfilmizle.eu"
       ]
     },
@@ -641,6 +646,8 @@
       "enabled": true,
       "priority": 86,
       "domains": [
+        "https://dizipal2165.com",
+        "https://dizipal2166.com",
         "https://dizipal1603.com"
       ]
     },
@@ -1175,6 +1182,30 @@
       "priority": 161,
       "domains": [
         "https://ugurfilm8.com"
+      ]
+    },
+    "anizium": {
+      "enabled": true,
+      "priority": 162,
+      "domains": [
+        "https://api.anizium.co"
+      ],
+      "player": [
+        "https://anizium.co"
+      ]
+    },
+    "animeprax": {
+      "enabled": true,
+      "priority": 163,
+      "domains": [
+        "https://animeprax.com"
+      ]
+    },
+    "dizipalhub": {
+      "enabled": true,
+      "priority": 164,
+      "domains": [
+        "https://ddizipal.biz"
       ]
     }
   }
