@@ -1162,6 +1162,20 @@
       "domains": [
         "https://www.cizgivedizi.com"
       ]
+    },
+    "superfilmgeldi": {
+      "enabled": true,
+      "priority": 160,
+      "domains": [
+        "https://www.superfilmgeldi.me"
+      ]
+    },
+    "ugurfilm": {
+      "enabled": true,
+      "priority": 161,
+      "domains": [
+        "https://ugurfilm8.com"
+      ]
     }
   }
 }

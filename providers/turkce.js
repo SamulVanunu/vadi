@@ -649,7 +649,9 @@ var DEFAULT_CONFIG = {
     tavsiyefilmizle: { enabled: true, priority: 156, domains: ['https://tavsiyefilmizle.net'] },
     sinematv: { enabled: true, priority: 157, domains: ['https://sinematv.az'] },
     diziwatch: { enabled: true, priority: 158, domains: ['https://diziwatch.app'] },
-    cizgivedizi: { enabled: true, priority: 159, domains: ['https://www.cizgivedizi.com'] }
+    cizgivedizi: { enabled: true, priority: 159, domains: ['https://www.cizgivedizi.com'] },
+    superfilmgeldi: { enabled: true, priority: 160, domains: ['https://www.superfilmgeldi.me'] },
+    ugurfilm: { enabled: true, priority: 161, domains: ['https://ugurfilm8.com'] }
   }
 };
 
@@ -12484,6 +12486,149 @@ var cizgivedizi = {
 
 ADAPTERS.push(cizgivedizi);
 
+// ===== Parti 13: SuperFilmGeldi, UğurFilm (Cloudstream eklentilerinden) =====
+
+function p13Clean(t) {
+  var s = String(t || '').trim();
+  [' izle', ' full film', ' filmini full', ' full türkçe', ' alt yazılı', ' altyazılı', ' tr dublaj', ' hd türkçe', ' türkçe dublaj', ' yeşilçam ', ' erotik fil', ' türkçe', ' yerli'].forEach(function (suf) {
+    var i = s.toLocaleLowerCase('tr').indexOf(suf);
+    if (i !== -1) s = s.slice(0, i).trim();
+  });
+  return s;
+}
+
+// ---- SuperFilmGeldi (yalnız film): ?s= → film sayfası → div#vast iframe → Mix oynatıcısı (videoUrl) ya da gömme ----
+
+var superfilmgeldi = {
+  id: 'superfilmgeldi',
+  name: 'SuperFilmGeldi',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var d = req.details || {};
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'superfilmgeldi');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/?s=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var parts = String(sr && sr.text || '').split(/<div[^>]*class="[^"]*movie-preview-content[^"]*"/i).slice(1);
+        parts.forEach(function (blk) {
+          var a = /<span[^>]*class="[^"]*movie-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(blk);
+          if (!a) return;
+          cards.push({ url: urlJoin(base + '/', decodeEntities(a[1])), title: p13Clean(decodeEntities(a[2].replace(/<[^>]+>/g, '')).split(' izle')[0]), year: yearIn(blk.slice(0, 2000)) });
+        });
+        cards = cards.filter(function (c) { return !c.year || !d.year || Math.abs(c.year - d.year) <= 1; });
+        hit = pickNamed(cards, function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var pr = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      var page = String(pr && pr.text || '');
+      var yr = parseInt(((/<div[^>]*class="[^"]*release[^"]*"[^>]*>[\s\S]*?<a[^>]*>(\d{4})<\/a>/i.exec(page) || [])[1] || ''), 10);
+      if (yr && d.year && Math.abs(yr - d.year) > 1) continue;
+      var im = /<div[^>]*id="vast"[^>]*>[\s\S]*?<iframe[^>]+src="([^"]+)"/i.exec(page);
+      if (!im) continue;
+      var iframe = urlJoin(hit.url, decodeEntities(im[1]));
+      if (/mix/i.test(iframe) && /index\.php\?data=/.test(iframe)) {
+        var ir = await ctx.http.get(iframe, { headers: hfcHeaders(base + '/') });
+        var mp = /videoUrl":"(.*?)","videoServer/.exec(ir && ir.text || '');
+        if (!mp) continue;
+        var end = /mixlion/i.test(iframe) ? '?s=3&d=' : (/mixeagle/i.test(iframe) ? '?s=1&d=' : '?s=0&d=');
+        var m3u = iframe.split('/player')[0] + mp[1].replace(/\\/g, '') + end;
+        var out = await hlsStream(ctx, m3u, { 'User-Agent': DEFAULT_UA, Referer: iframe }, { site: 'SuperFilmGeldi' });
+        if (out.length) return out;
+        continue;
+      }
+      var res = await resolveEmbed(ctx, iframe, { site: 'SuperFilmGeldi', referer: base + '/' });
+      if (res.length) return res;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(superfilmgeldi);
+
+// ---- UğurFilm (yalnız film): ?s= → film sayfası → parça sekmeleri → div#vast iframe → play.php?vid= kaynakları (ajax_sources) ----
+
+var ugurfilm = {
+  id: 'ugurfilm',
+  name: 'UğurFilm',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var d = req.details || {};
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'ugurfilm');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/?s=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var html = String(sr && sr.text || '');
+        var at = html.search(/<div[^>]*class="[^"]*\bicerik\b[^"]*"/i);
+        var cards = [];
+        if (at !== -1) {
+          html.slice(at).split(/<div\b/i).slice(1, 80).forEach(function (blk) {
+            var a = /<a\b[^>]*href="([^"]+)"/i.exec(blk);
+            var sp = /<span[^>]*>([\s\S]*?)<\/span>/i.exec(blk);
+            if (!a || !sp) return;
+            var t = decodeEntities(sp[1].replace(/<[^>]+>/g, '')).trim();
+            var u = urlJoin(base + '/', decodeEntities(a[1]));
+            if (t && u.indexOf(base) === 0 && !cards.some(function (c) { return c.url === u; })) cards.push({ url: u, title: t });
+          });
+        }
+        hit = pickNamed(cards, function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var pr = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      var page = String(pr && pr.text || '');
+      var yr = parseInt((/<a[^>]*href="[^"]*\/yil\/[^"]*"[^>]*>\s*(\d{4})\s*<\/a>/i.exec(page) || [])[1] || '', 10);
+      if (yr && d.year && Math.abs(yr - d.year) > 1) continue;
+      var tabs = [];
+      var tr = /<li[^>]*class="[^"]*parttab[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+      var tm;
+      while ((tm = tr.exec(page))) tabs.push({ url: urlJoin(hit.url, decodeEntities(tm[1])), label: decodeEntities(tm[2].replace(/<[^>]+>/g, '')).trim() });
+      if (!tabs.length) tabs.push({ url: hit.url, label: '' });
+      var out = [];
+      var done = {};
+      for (var t = 0; t < tabs.length && t < 4; t += 1) {
+        var sub = tabs[t].url === hit.url ? pr : await ctx.http.get(tabs[t].url, { headers: hfcHeaders(hit.url) });
+        var im = /<div[^>]*id="vast"[^>]*>[\s\S]*?<iframe[^>]+src="([^"]+)"/i.exec(sub && sub.text || '');
+        if (!im) continue;
+        var iframe = urlJoin(tabs[t].url, decodeEntities(im[1]));
+        var audio = /dublaj/i.test(tabs[t].label) ? 'Türkçe Dublaj' : (/altyaz/i.test(tabs[t].label) ? 'Altyazılı' : tabs[t].label);
+        if (iframe.indexOf(base) === 0 && /\/play\.php\?vid=/.test(iframe)) {
+          var vid = iframe.split('/play.php?vid=')[1].trim();
+          var ip = await ctx.http.get(iframe, { headers: hfcHeaders(hit.url) });
+          var opts = [];
+          var lr = /<li\b[^>]*class="[^"]*c-dropdown__item[^"]*"[^>]*>/gi;
+          var lm;
+          while ((lm = lr.exec(ip && ip.text || ''))) opts.push({ alt: (/data-dropdown-value="([^"]*)"/.exec(lm[0]) || [])[1] || '', ord: (/data-order-value="([^"]*)"/.exec(lm[0]) || [])[1] || '' });
+          for (var o = 0; o < opts.length && o < 4; o += 1) {
+            var ar = await ctx.http.postForm(base + '/player/ajax_sources.php', { vid: vid, alternative: opts[o].alt, ord: opts[o].ord }, { headers: { Referer: iframe, 'X-Requested-With': 'XMLHttpRequest' } });
+            var aj = jsonOr(ar && ar.text, null);
+            if (!aj || !aj.iframe || done[aj.iframe]) continue;
+            done[aj.iframe] = 1;
+            out = out.concat(await resolveEmbed(ctx, urlJoin(base + '/', aj.iframe), { site: 'UğurFilm', referer: base + '/', audio: audio }));
+          }
+        } else if (!done[iframe]) {
+          done[iframe] = 1;
+          out = out.concat(await resolveEmbed(ctx, iframe, { site: 'UğurFilm', referer: base + '/', audio: audio }));
+        }
+      }
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(ugurfilm);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -12605,6 +12750,8 @@ module.exports = {
     sinematv: sinematv,
     diziwatch: diziwatch,
     cizgivedizi: cizgivedizi,
+    superfilmgeldi: superfilmgeldi,
+    ugurfilm: ugurfilm,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,
