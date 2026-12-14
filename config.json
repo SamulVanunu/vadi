@@ -184,6 +184,7 @@
       "enabled": true,
       "priority": 22,
       "domains": [
+        "https://www.hdfilmizle.ink",
         "https://www.hdfilmizle.live",
         "https://www.hdfilmizle.to",
         "https://www.hdfilmizle.vip"
@@ -1206,6 +1207,28 @@
       "priority": 164,
       "domains": [
         "https://ddizipal.biz"
+      ]
+    },
+    "asyalog": {
+      "enabled": true,
+      "priority": 165,
+      "domains": [
+        "https://asyalog.co"
+      ]
+    },
+    "cizgidizinet": {
+      "enabled": true,
+      "priority": 166,
+      "domains": [
+        "https://www.cizgidizi.net"
+      ]
+    },
+    "wfilmizle": {
+      "enabled": true,
+      "priority": 167,
+      "domains": [
+        "https://wfilmizle.click",
+        "https://wfilmizle.pro"
       ]
     }
   }

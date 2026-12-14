@@ -512,7 +512,7 @@ var DEFAULT_CONFIG = {
     dizipod: { enabled: true, priority: 19, domains: ['https://dizipod.com'], player: ['https://player.dizipod.com'] },
     sinemaizle: { enabled: true, priority: 20, domains: ['https://sinemaizle.org'] },
     dizimanya: { enabled: true, priority: 21, domains: ['https://dizimanya.com'] },
-    hdfilmizlelive: { enabled: true, priority: 22, domains: ['https://www.hdfilmizle.live', 'https://www.hdfilmizle.to', 'https://www.hdfilmizle.vip'] },
+    hdfilmizlelive: { enabled: true, priority: 22, domains: ['https://www.hdfilmizle.ink', 'https://www.hdfilmizle.live', 'https://www.hdfilmizle.to', 'https://www.hdfilmizle.vip'] },
     roketdizi: { enabled: true, priority: 23, domains: ['https://roketdizi.life'] },
     sinemacx: { enabled: true, priority: 24, domains: ['https://sinemacc.com'] },
     hintfilmizle: { enabled: true, priority: 25, domains: ['https://www.hintfilmizle.com'] },
@@ -654,7 +654,10 @@ var DEFAULT_CONFIG = {
     ugurfilm: { enabled: true, priority: 161, domains: ['https://ugurfilm8.com'] },
     anizium: { enabled: true, priority: 162, domains: ['https://api.anizium.co'], player: ['https://anizium.co'] },
     animeprax: { enabled: true, priority: 163, domains: ['https://animeprax.com'] },
-    dizipalhub: { enabled: true, priority: 164, domains: ['https://ddizipal.biz'] }
+    dizipalhub: { enabled: true, priority: 164, domains: ['https://ddizipal.biz'] },
+    asyalog: { enabled: true, priority: 165, domains: ['https://asyalog.co'] },
+    cizgidizinet: { enabled: true, priority: 166, domains: ['https://www.cizgidizi.net'] },
+    wfilmizle: { enabled: true, priority: 167, domains: ['https://wfilmizle.click', 'https://wfilmizle.pro'] }
   }
 };
 
@@ -12844,6 +12847,235 @@ var dizipalhub = {
 
 ADAPTERS.push(dizipalhub);
 
+// ===== Parti 15: AsyaLog, ÇizgiDizi (cizgidizi.net), Wfilmizle (derlenmiş Cloudstream eklentilerinden) =====
+
+// TRPlayer gömmesi: sayfadaki `var video = {uid, md5, id}` → /m3u8/<uid>/<md5>/master.txt
+async function trPlayerStream(ctx, url, referer, site, audio) {
+  var r = await ctx.http.get(url, { headers: hfcHeaders(referer) });
+  var vm = /var\s+video\s*=\s*(\{[\s\S]*?\});/.exec(r && r.text || '');
+  if (!vm) return null;
+  var t = vm[1];
+  var uid = (/"uid"\s*:\s*"?(\w+)"?/.exec(t) || [])[1];
+  var md = (/"md5"\s*:\s*"([a-f0-9]+)"/.exec(t) || [])[1];
+  var id = (/"id"\s*:\s*"?(\d+)"?/.exec(t) || [])[1];
+  if (!uid || !md || !id) return null;
+  var o = urlOrigin(url);
+  return hlsStream(ctx, o + '/m3u8/' + uid + '/' + md + '/master.txt?s=1&id=' + id + '&cache=' + ((/"status"\s*:\s*"?(\w+)"?/.exec(t) || [])[1] || '1'), { 'User-Agent': DEFAULT_UA, Referer: o + '/', Origin: o }, { site: site, audio: audio });
+}
+
+// ---- AsyaLog (Asya dizileri): ?s= → dizi sayfası bölüm bağlantıları (S-E-bolum / E-bolum) → bölüm iframe'leri (OK.ru) ----
+
+var asyalog = {
+  id: 'asyalog',
+  name: 'AsyaLog',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!siteTv(req)) return [];
+    var d = req.details || {};
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'asyalog');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/?s=' + String(queries[q]).trim().split(/\s+/).map(encodeURIComponent).join('+'), { headers: hfcHeaders(base + '/') });
+        var html = String(sr && sr.text || '');
+        var cards = [];
+        var ar = /<a\b[^>]*class="[^"]*\b(?:resim|baslik)\b[^"]*"[^>]*>[\s\S]*?<\/a>/gi;
+        var am;
+        while ((am = ar.exec(html))) {
+          var href = (/href="([^"]+)"/.exec(am[0]) || [])[1];
+          var title = decodeEntities(((/\btitle="([^"]+)"/.exec(am[0]) || [])[1] || am[0].replace(/<[^>]+>/g, ' ')).trim()).replace(/\s+/g, ' ');
+          if (!href || !title) continue;
+          var u = urlJoin(base + '/', decodeEntities(href));
+          if (!cards.some(function (c) { return c.url === u && c.title === title; })) cards.push({ url: u, title: title });
+        }
+        hit = pickNamed(cards, function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var sp = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      var epUrl = null;
+      var lr = /<a\b[^>]*href="([^"]*\/bolum\/[^"]*|[^"]*-bolum[^"]*)"/gi;
+      var lm;
+      while (!epUrl && (lm = lr.exec(String(sp && sp.text || '')))) {
+        var link = urlJoin(base + '/', decodeEntities(lm[1]));
+        if (/fragman/i.test(link)) continue;
+        var tail = link.replace(/\/+$/, '').split('/').pop();
+        var two = /(\d+)-(\d+)-bolum/.exec(tail);
+        var one = /(\d+)-bolum/.exec(tail);
+        if ((two && +two[1] === se && +two[2] === ep) || (!two && one && se === 1 && +one[1] === ep)) epUrl = link;
+      }
+      if (!epUrl) continue;
+      var er = await ctx.http.get(epUrl, { headers: hfcHeaders(hit.url) });
+      if (!er || er.status >= 400) continue;
+      var frames = [];
+      var ir = /<iframe\b[^>]*>/gi;
+      var im;
+      while ((im = ir.exec(er.text || ''))) {
+        var src = (/\b(?:src|data-url|data-src)="([^"]+)"/.exec(im[0]) || [])[1];
+        if (!src || /^javascript/i.test(src)) continue;
+        src = urlJoin(epUrl, decodeEntities(src)).replace('odnoklassniki.ru', 'ok.ru');
+        if (frames.indexOf(src) === -1) frames.push(src);
+      }
+      var out = await resolveEmbeds(ctx, frames, { site: 'AsyaLog', referer: epUrl, audio: 'Türkçe Altyazılı' }, 4);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(asyalog);
+
+// ---- ÇizgiDizi (cizgidizi.net): /ara?s= → sezon sekmeleri → bölüm sayfası → CSRF + data-stream → POST /episode/embed → iframe ----
+
+var cizgidizinet = {
+  id: 'cizgidizinet',
+  name: 'ÇizgiDizi',
+  types: ['tv'],
+
+  async run(ctx, req) {
+    if (!siteTv(req) || !animeAllowed(req, 'cartoon')) return [];
+    var d = req.details || {};
+    var se = parseInt(req.season, 10) || 1;
+    var ep = parseInt(req.episode, 10) || 1;
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'cizgidizinet');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/ara?s=' + encodeURIComponent(queries[q]), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var ar = /<a\b[^>]*class="[^"]*archive-list-item__title[^"]*"[^>]*>[\s\S]*?<\/a>/gi;
+        var am;
+        while ((am = ar.exec(String(sr && sr.text || '')))) {
+          var href = (/href="([^"]+)"/.exec(am[0]) || [])[1];
+          var title = decodeEntities(am[0].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+          if (href && title) cards.push({ url: urlJoin(base + '/', decodeEntities(href)), title: title });
+        }
+        hit = pickNamed(cards, function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var sp = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      var html = String(sp && sp.text || '');
+      var epUrl = null;
+      var tabs = html.split(/<div\b(?=[^>]*class="[^"]*series-episodes-tab__content)/i).slice(1);
+      tabs.forEach(function (blk) {
+        if (epUrl) return;
+        var sn = parseInt((/data-season="\s*(\d+)\s*"/.exec(blk) || [])[1] || '1', 10);
+        if (sn !== se) return;
+        var lr = /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+        var lm;
+        while (!epUrl && (lm = lr.exec(blk))) {
+          var link = urlJoin(base + '/', decodeEntities(lm[1]));
+          var n = parseInt((/(\d+)(?!.*\d)/.exec(link.replace(/\/+$/, '').split('/').pop()) || [])[1] || (/(\d+)/.exec(lm[2].replace(/<[^>]+>/g, '')) || [])[1] || '0', 10);
+          if (n === ep && /bolum|sezon|episode/i.test(link)) epUrl = link;
+        }
+      });
+      if (!epUrl) continue;
+      var er = await ctx.http.get(epUrl, { headers: hfcHeaders(hit.url) });
+      var eh = String(er && er.text || '');
+      var cookie = cookieHeader([sp && sp.setCookie, er && er.setCookie].filter(Boolean).join(', '));
+      var token = (/<meta\s+name="csrf-token"\s+content="([^"]+)"/i.exec(eh) || [])[1] || (/<input[^>]+name="_token"[^>]+value="([^"]+)"/i.exec(eh) || [])[1] || (/_token["']?\s*[:=]\s*["']([^"']+)/.exec(eh) || [])[1] || '';
+      var ids = [];
+      var sr2 = /<(?:a|button)\b[^>]*(?:class="[^"]*stream[^"]*"|data-stream=)[^>]*>/gi;
+      var sm;
+      while ((sm = sr2.exec(eh))) {
+        var sid = (/data-stream="\s*([^"]+?)\s*"/.exec(sm[0]) || [])[1] || (/data-id="\s*([^"]+?)\s*"/.exec(sm[0]) || [])[1];
+        if (sid && ids.indexOf(sid) === -1) ids.push(sid);
+      }
+      var frames = pageEmbeds(eh, epUrl);
+      for (var i = 0; i < ids.length && i < 4 && token; i += 1) {
+        var pr = await ctx.http.postForm(base + '/episode/embed', { _token: token, id: ids[i] }, { headers: Object.assign({ Referer: epUrl, 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': token }, cookie ? { Cookie: cookie } : {}) });
+        var pj = jsonOr(pr && pr.text, null);
+        var emb = pj && pj.status && pj.data && pj.data.embed;
+        var src = (/<iframe[^>]+src="([^"]+)"/i.exec(String(emb || '')) || [])[1];
+        if (src) frames.push(src.indexOf('//') === 0 ? 'https:' + src : urlJoin(epUrl, decodeEntities(src)));
+      }
+      var out = await resolveEmbeds(ctx, frames, { site: 'ÇizgiDizi', referer: epUrl, audio: 'Türkçe Dublaj' }, 5);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(cizgidizinet);
+
+// ---- Wfilmizle (yalnız film): ?s= → film sayfası (+ kaynak sekmeleri) → VidMoxy / TRPlayer gömmeleri ----
+
+var wfilmizle = {
+  id: 'wfilmizle',
+  name: 'Wfilmizle',
+  types: ['movie'],
+
+  async run(ctx, req) {
+    if (siteTv(req)) return [];
+    var d = req.details || {};
+    var queries = queryVariants(d);
+    var bases = siteBases(ctx, 'wfilmizle');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/?s=' + String(queries[q]).trim().split(/\s+/).map(encodeURIComponent).join('+'), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var ar = /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+        var am;
+        while ((am = ar.exec(String(sr && sr.text || '')))) {
+          var alt = decodeEntities((/<img\b[^>]*\balt="([^"]+)"/i.exec(am[2]) || [])[1] || '').trim();
+          var u = urlJoin(base + '/', decodeEntities(am[1]));
+          if (alt && u.indexOf(base + '/') === 0 && !cards.some(function (c) { return c.url === u; })) cards.push({ url: u, title: alt.replace(/\s*(?:izle|İzle).*$/, '').trim(), year: yearIn(alt) });
+        }
+        cards = cards.filter(function (c) { return !c.year || !d.year || Math.abs(c.year - d.year) <= 1; });
+        hit = pickNamed(cards, function (c) { return [c.title]; }, queries, 0.85);
+      }
+      if (!hit) continue;
+      var pr = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      var page = String(pr && pr.text || '');
+      var pages = [{ url: hit.url, html: page, label: '' }];
+      var sr2 = /<a\b[^>]*class="[^"]*(?:post-page-numbers)[^"]*"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>|<div[^>]*class="[^"]*sources[^"]*"[^>]*>[\s\S]*?<\/div>/gi;
+      var links = [];
+      var m;
+      while ((m = sr2.exec(page))) {
+        if (m[1]) links.push({ url: urlJoin(hit.url, decodeEntities(m[1])), label: decodeEntities(m[2].replace(/<[^>]+>/g, '')).trim() });
+        else {
+          var lr = /<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+          var lm;
+          while ((lm = lr.exec(m[0]))) links.push({ url: urlJoin(hit.url, decodeEntities(lm[1])), label: decodeEntities(lm[2].replace(/<[^>]+>/g, '')).trim() });
+        }
+      }
+      var seen = {};
+      seen[hit.url] = 1;
+      for (var i = 0; i < links.length && pages.length < 5; i += 1) {
+        if (seen[links[i].url]) continue;
+        seen[links[i].url] = 1;
+        var sp = await ctx.http.get(links[i].url, { headers: hfcHeaders(hit.url) });
+        if (sp && sp.status < 400) pages.push({ url: links[i].url, html: String(sp.text || ''), label: links[i].label });
+      }
+      var out = [];
+      var done = {};
+      for (var p = 0; p < pages.length; p += 1) {
+        var audio = /dublaj/i.test(pages[p].label) ? 'Türkçe Dublaj' : (/altyaz/i.test(pages[p].label) ? 'Altyazılı' : pages[p].label);
+        var frames = pageEmbeds(pages[p].html, pages[p].url);
+        for (var f = 0; f < frames.length && f < 3; f += 1) {
+          if (done[frames[f]]) continue;
+          done[frames[f]] = 1;
+          var tp = /vidmoxy|imgphotos/i.test(frames[f]) ? null : await trPlayerStream(ctx, frames[f], pages[p].url, 'Wfilmizle', audio);
+          out = out.concat(tp || await resolveEmbed(ctx, frames[f], { site: 'Wfilmizle', referer: pages[p].url, audio: audio }));
+        }
+      }
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(wfilmizle);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -12970,6 +13202,9 @@ module.exports = {
     anizium: anizium,
     animeprax: animeprax,
     dizipalhub: dizipalhub,
+    asyalog: asyalog,
+    cizgidizinet: cizgidizinet,
+    wfilmizle: wfilmizle,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,

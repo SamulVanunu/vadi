@@ -22,17 +22,17 @@ DiziDad, DiziCan, DiziFon, DiziKutusu, Dizirella, Dizilab, TrDiziIzle, ZDizi, Di
 WebDramaTurkey, KoreanTurk, DiziKorea, AsyaFanatikleri, AsyaDizi, AsyaDizileriIzle, AsyaMax,
 AsyaFilmizle, BirAsyaDizi, AsyaAnimeleri, AsyaWatch, Sinemakolik, DiziPal, SelcukFlix,
 DiziRoll, Dizist, 720pIzle, SezonlukDizi, FilmEkseni, FullHDFilm, TvDiziler, DiziBoxIzle,
-UltraFilmizle, SiyahFilmizle, Dizi75, Dizi78, FilmizleHub, StreamCore, JPVid, Arc018, HDFilm (hdfilm.us), 666Film, SuperFilmizle, TavsiyeFilmizle, SinemaTV, DiziWatch, SuperFilmGeldi, UğurFilm, DiziPalHub.
+UltraFilmizle, SiyahFilmizle, Dizi75, Dizi78, FilmizleHub, StreamCore, JPVid, Arc018, HDFilm (hdfilm.us), 666Film, SuperFilmizle, TavsiyeFilmizle, SinemaTV, DiziWatch, SuperFilmGeldi, UğurFilm, DiziPalHub, Wfilmizle.
 
 Kore/Asya ve diğer diziler: Sinemetrik, FilmizleCH, HDKore, DramaDizilerim, DramaDünyam,
-DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi, DiziAsia, Shortizle, TürkçeDizi,
+DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi, DiziAsia, AsyaLog, Shortizle, TürkçeDizi,
 FilmizleHell, YeşilçamTV, Film Mirasım (Kültür Bakanlığı arşivi), BelgeselX, YouTube (resmi
 kanallardaki tam bölüm / tek parça filmler), DiziGecesi (Filemoon oynatıcısı), RecTV, İnat TV ve SineWix
 (uygulama arayüzleri).
 
 Anime: Aniarşiv, AnimeciX, Animeler, AnimeTR, Animexe, TürkAnime, TürkçeAnime, TurkAnime TV,
 SonAnime, OpenAnime, SeiCode, AniMOM, AnimeIzle, Anizium, AnimePrax, OnePaceTR (yalnız One Piece).
-Çizgi film: ÇizgiMax, Çizgi Site, Türkçe Çizgi Film Arşivi, ÇizgiVeDizi.
+Çizgi film: ÇizgiMax, Çizgi Site, Türkçe Çizgi Film Arşivi, ÇizgiVeDizi, ÇizgiDizi.
 Anime siteleri yalnız TMDB'de animasyon türündeki Japon/Çin/Kore yapımlarında, çizgi film
 siteleri yalnız animasyonlarda aranır; diğer yapımlarda bu sitelere istek gitmez.
 
@@ -65,7 +65,7 @@ TMDB kimliğiyle çalışan ek yayın API'leri: VidBolt (7 sunucu, çoklu ses), 
 
 Doğrulamalı indirme arşivleri: FzMovies ve TvSeries.in (IMDb kimliği eşleşmeli MP4), Waploaded (film/dizi, İngilizce/Türkçe altyazı), PurStream (Fransızca, TMDB kimliği eşleşmeli), RareFilmm (nadir eski filmler, ok.ru).
 
-LMScript (film/dizi API'si, IMDb/TMDB kimliği eşleşmeli). VidCloud'a yedek API adresi eklendi. Zenkaii (ReAnime gömüsü, FlixCloud MKV; yalnız animasyonlarda).
+LMScript (film/dizi API'si, IMDb/TMDB kimliği eşleşmeli). VidCloud'a yedek API adresi eklendi. Zenkaii (ReAnime gömüsü, FlixCloud MKV; yalnız animasyonlarda). DocumentaryArea (belgeseller, HD/SD MP4 + altyazı).
 
 Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 

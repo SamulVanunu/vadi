@@ -424,6 +424,7 @@ var DEFAULT_CONFIG = {
     rarefilmm: { enabled: true, priority: 60, player: ['https://ok.ru'], domains: ['https://rarefilmm.com'] },
     lmscript: { enabled: true, priority: 61, domains: ['https://lmscript.xyz'] },
     zenkaii: { enabled: true, priority: 62, player: ['https://flixcloud.cc'], domains: ['https://zenkaii.pages.dev'] },
+    documentaryarea: { enabled: true, priority: 63, domains: ['https://www.documentaryarea.com'] },
     opensubtitles: { enabled: true, priority: 100, domains: ['https://opensubtitles-v3.strem.io'] }
   }
 };
@@ -6337,6 +6338,56 @@ var zenkaii = {
 
 ADAPTERS.push(zenkaii);
 
+// ---- DocumentaryArea (belgeseller, yalnız film): /results/search= → yazı → videoHD.php / video.php MP4 + SRT altyazılar ----
+
+async function documentaryareaRun(ctx, req) {
+  var base = gFirstBase(ctx, 'documentaryarea');
+  if (!base || gIsTv(req) || !req.details) return [];
+  var d = req.details;
+  var names = gNames(req);
+  var year = Number(d.year) || 0;
+  var queries = [d.originalTitle, d.title].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+  for (var q = 0; q < queries.length; q += 1) {
+    var sr = await gGet(ctx, base + '/results/search=' + encodeURIComponent(queries[q]), { referer: base + '/' });
+    var html = String(sr && sr.text || '');
+    var at = html.indexOf('col-md-8');
+    var rows = [];
+    var re = /<article\b[\s\S]*?<\/article>/gi;
+    var m;
+    while ((m = re.exec(at === -1 ? html : html.slice(at)))) {
+      var a = /<h2[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(m[0]);
+      if (!a) continue;
+      var t = gNorm(decodeEntities(stripTags(a[2])));
+      if (names.indexOf(t) !== -1) rows.push(gAbs(decodeEntities(a[1]), base + '/'));
+    }
+    for (var r = 0; r < rows.length && r < 3; r += 1) {
+      var pg = await gGet(ctx, rows[r], { referer: base + '/' });
+      var ph = String(pg && pg.text || '');
+      var py = Number((/<div[^>]*class="[^"]*s-author[^"]*"[^>]*>[\s\S]*?<p[^>]*>[\s\S]*?(\d{4})/i.exec(ph) || [])[1]) || 0;
+      if (year && py && Math.abs(py - year) > 1) continue;
+      var fm = /file:\s*"(https?:\/\/[^"]*?video(?:HD)?\.php[^"]*)"/.exec(ph);
+      if (!fm) continue;
+      var subs = [];
+      var sre = /file:\s*"([^"]*?\.srt)",[\s\S]*?label:\s*"([^"]*)"/g;
+      var sm;
+      while ((sm = sre.exec(ph))) subs.push(gSub('da-' + subs.length, gAbs(sm[1], rows[r]), sm[2]));
+      var hdr = { Referer: base + '/', 'User-Agent': G_UA };
+      var hd = fm[1];
+      var out = [gStream('DocumentaryArea', hd, { server: /videoHD\.php/.test(hd) ? 'HD' : 'SD', quality: /videoHD\.php/.test(hd) ? '1080p' : '480p', kind: 'mp4', headers: hdr, subtitles: subs })];
+      if (/videoHD\.php/.test(hd)) out.push(gStream('DocumentaryArea', hd.replace('videoHD.php', 'video.php'), { server: 'SD', quality: '480p', kind: 'mp4', headers: hdr, subtitles: subs }));
+      return out;
+    }
+  }
+  return [];
+}
+
+var documentaryarea = {
+  id: 'documentaryarea', name: 'DocumentaryArea', types: ['movie'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(20000, documentaryareaRun(ctx, req), []); }
+};
+
+ADAPTERS.push(documentaryarea);
+
 module.exports = {
   getStreams,
   // test kancaları
@@ -6415,6 +6466,7 @@ module.exports = {
     rarefilmm: rarefilmm,
     lmscript: lmscript,
     zenkaii: zenkaii,
+    documentaryarea: documentaryarea,
     g: G_TEST
   }
 };
