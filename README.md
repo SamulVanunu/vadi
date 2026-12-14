@@ -59,12 +59,13 @@ satırları ayrı bir katalog eklentisi olarak gelir.
 3. Ana sayfada şu satırlar çıkar:
    - **Canlı TV**: kanala dokununca canlı yayın açılır. Türe göre süzme: Ulusal, Haber,
      Spor, Çocuk, Belgesel, Müzik, Dini, Eğitim.
-   - **ATV, Show TV, Kanal D, Star TV, NOW, TRT 1, TV8, Kanal 7, TV2, TRT 2, TRT Çocuk
-     Dizileri**: yeniden eskiye sıralı. Diziyi açıp bölüm seçince akışlar yukarıdaki
-     Vadi eklentisinden gelir.
+   - **ATV, Show TV, Kanal D, Star TV, NOW, TRT 1, TV8, Kanal 7, TV2 Dizileri**: yeniden
+     eskiye sıralı. Dizi sayfası ve bölüm listesi bu katalog eklentisinden gelir; bölüm
+     seçince akışlar yukarıdaki Vadi eklentisinden gelir.
 
 Kanallar ve yayın adresleri `katalog/kanallar.json`, kanalların dizileri
-`katalog/diziler/<kanal>.txt` (her satır `IMDb kimliği|dizi adı|yıllar`) içinde durur.
+`katalog/diziler/<kanal>.txt` (her satır `IMDb kimliği|dizi adı|yıllar`), dizilerin bölüm
+listeleri `katalog/bolumler.json` içinde durur; bölüm listesi olmayan dizi katalogda çıkmaz.
 Düzenledikten sonra `node tools/katalog.mjs` (kapak resimleri için `python3 tools/resimler.py`)
 dosyaları yeniden üretir. Kanal yayınlarının çoğu yalnız Türkiye'den açılır.
 

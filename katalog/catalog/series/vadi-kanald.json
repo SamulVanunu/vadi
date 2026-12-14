@@ -1,14 +1,6 @@
 {
  "metas": [
   {
-   "id": "tt39282308",
-   "type": "series",
-   "name": "Arka Sokaklar Çocuklar",
-   "poster": "https://images.metahub.space/poster/medium/tt39282308/img",
-   "posterShape": "poster",
-   "releaseInfo": "2027–"
-  },
-  {
    "id": "tt45737169",
    "type": "series",
    "name": "Susuz Yaz",
@@ -319,14 +311,6 @@
    "poster": "https://images.metahub.space/poster/medium/tt7550774/img",
    "posterShape": "poster",
    "releaseInfo": "2017–2018"
-  },
-  {
-   "id": "tt2143456",
-   "type": "series",
-   "name": "İsimsizler",
-   "poster": "https://images.metahub.space/poster/medium/tt2143456/img",
-   "posterShape": "poster",
-   "releaseInfo": "2017–2017"
   },
   {
    "id": "tt7224504",
@@ -726,13 +710,6 @@
    "posterShape": "poster"
   },
   {
-   "id": "tt0862616",
-   "type": "series",
-   "name": "Sağır Oda",
-   "poster": "https://images.metahub.space/poster/medium/tt0862616/img",
-   "posterShape": "poster"
-  },
-  {
    "id": "tt0287285",
    "type": "series",
    "name": "Yılan Hikayesi",
@@ -814,13 +791,6 @@
    "type": "series",
    "name": "Ruhsar",
    "poster": "https://images.metahub.space/poster/medium/tt0846614/img",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt23650144",
-   "type": "series",
-   "name": "Evim Şahane",
-   "poster": "https://images.metahub.space/poster/medium/tt23650144/img",
    "posterShape": "poster"
   },
   {

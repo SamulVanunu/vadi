@@ -1,6 +1,6 @@
 {
  "id": "com.samulvanunu.vadi.katalog",
- "version": "1.0.1",
+ "version": "1.0.2",
  "name": "Vadi Katalog",
  "description": "Türk TV kanallarının dizileri ve canlı yayınları. Dizilerin bölümleri Vadi eklentisinden oynar.",
  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/vadi.png",
@@ -14,7 +14,8 @@
   "series"
  ],
  "idPrefixes": [
-  "vaditv-"
+  "vaditv-",
+  "tt"
  ],
  "catalogs": [
   {
@@ -92,16 +93,6 @@
    "type": "series",
    "id": "vadi-teve2",
    "name": "TV2 Dizileri"
-  },
-  {
-   "type": "series",
-   "id": "vadi-trt2",
-   "name": "TRT 2 Dizileri"
-  },
-  {
-   "type": "series",
-   "id": "vadi-trtcocuk",
-   "name": "TRT Çocuk Dizileri"
   }
  ],
  "behaviorHints": {

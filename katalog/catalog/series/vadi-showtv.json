@@ -97,14 +97,6 @@
    "releaseInfo": "2023–2024"
   },
   {
-   "id": "tt30225782",
-   "type": "series",
-   "name": "Ne Gemiler Yaktım",
-   "poster": "https://images.metahub.space/poster/medium/tt30225782/img",
-   "posterShape": "poster",
-   "releaseInfo": "2023–2024"
-  },
-  {
    "id": "tt21764074",
    "type": "series",
    "name": "Kızılcık Şerbeti",
@@ -337,14 +329,6 @@
    "releaseInfo": "2009–2011"
   },
   {
-   "id": "tt9089698",
-   "type": "series",
-   "name": "Yetenek Sizsiniz Türkiye",
-   "poster": "https://images.metahub.space/poster/medium/tt9089698/img",
-   "posterShape": "poster",
-   "releaseInfo": "2009–"
-  },
-  {
    "id": "tt1171658",
    "type": "series",
    "name": "Dudaktan Kalbe",
@@ -459,13 +443,6 @@
    "posterShape": "poster"
   },
   {
-   "id": "tt11537922",
-   "type": "series",
-   "name": "Kuaförüm Sensin",
-   "poster": "https://images.metahub.space/poster/medium/tt11537922/img",
-   "posterShape": "poster"
-  },
-  {
    "id": "tt3808680",
    "type": "series",
    "name": "Bebek İşi",
@@ -484,13 +461,6 @@
    "type": "series",
    "name": "Baba",
    "poster": "https://images.metahub.space/poster/medium/tt16428772/img",
-   "posterShape": "poster"
-  },
-  {
-   "id": "tt0976193",
-   "type": "series",
-   "name": "Buzda Dans",
-   "poster": "https://images.metahub.space/poster/medium/tt0976193/img",
    "posterShape": "poster"
   },
   {

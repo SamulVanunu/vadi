@@ -1,10 +1,10 @@
 // Vadi Katalog üreticisi (Stremio katalog protokolü, durağan JSON dosyaları).
 //
-//   node tools/katalog.mjs            → canlı TV dosyaları + kanal dizi katalogları + manifest
+//   node tools/katalog.mjs            → canlı TV dosyaları + kanal dizi katalogları ve dizi sayfaları + manifest
 //   node tools/katalog.mjs --canli    → yalnız canlı TV dosyaları ve manifest
 //
-// Kaynaklar: katalog/kanallar.json (kanallar, yayın adresleri) ve katalog/diziler/<kanal>.txt
-// (kanalın dizileri). Çıktı: katalog/ altındaki manifest.json, catalog/, meta/, stream/. Ağ gerekmez.
+// Kaynaklar: katalog/kanallar.json (kanallar, yayın adresleri), katalog/diziler/<kanal>.txt
+// (kanalın dizileri) ve katalog/bolumler.json (dizilerin bölüm listeleri; listede olmayan dizi atlanır). Çıktı: katalog/ altındaki manifest.json, catalog/, meta/, stream/. Ağ gerekmez.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,10 +15,10 @@ const HAM = 'https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog';
 const kaynak = JSON.parse(readFileSync(join(KOK, 'kanallar.json'), 'utf8'));
 const yalnizCanli = process.argv.includes('--canli');
 
-function yaz(yol, veri) {
+function yaz(yol, veri, sikistir) {
   const tam = join(KOK, yol);
   mkdirSync(dirname(tam), { recursive: true });
-  writeFileSync(tam, JSON.stringify(veri, null, 1) + '\n');
+  writeFileSync(tam, (sikistir ? JSON.stringify(veri) : JSON.stringify(veri, null, 1)) + '\n');
 }
 
 function oku(yol) {
@@ -75,8 +75,46 @@ function canliUret() {
 
 const norm = s => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, ' ').trim();
 
+// Dizi sayfası (meta) için kaynak veri: katalog/bolumler.json (IMDb kimliği → bölüm listesi, açıklama…).
+const TUR = {
+  Action: 'Aksiyon', Adventure: 'Macera', Animation: 'Animasyon', Biography: 'Biyografi', Comedy: 'Komedi',
+  Crime: 'Suç', Documentary: 'Belgesel', Drama: 'Dram', Family: 'Aile', Fantasy: 'Fantastik', History: 'Tarih',
+  Horror: 'Korku', Music: 'Müzik', Musical: 'Müzikal', Mystery: 'Gizem', 'Reality-TV': 'Gerçeklik', Romance: 'Romantik',
+  'Sci-Fi': 'Bilim Kurgu', Sport: 'Spor', Thriller: 'Gerilim', War: 'Savaş', Western: 'Western', 'Talk-Show': 'Talk Show',
+  'Game-Show': 'Yarışma', News: 'Haber', Short: 'Kısa'
+};
+
+function diziMeta(tt, ad, v) {
+  const tarih = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s + 'T00:00:00.000Z' : undefined);
+  return {
+    id: tt,
+    type: 'series',
+    name: ad,
+    poster: 'https://images.metahub.space/poster/medium/' + tt + '/img',
+    posterShape: 'poster',
+    background: v.arkaplan || 'https://images.metahub.space/background/medium/' + tt + '/img',
+    logo: v.logo || undefined,
+    description: v.aciklama || undefined,
+    releaseInfo: v.yillar || undefined,
+    genres: (v.turler || []).map(g => TUR[g] || g),
+    imdbRating: v.imdb || undefined,
+    moviedb_id: v.tmdb || undefined,
+    videos: v.bolumler.map(([se, ep, gun]) => ({
+      id: tt + ':' + se + ':' + ep,
+      title: se === 0 ? 'Özel ' + ep : ep + '. Bölüm',
+      season: se,
+      episode: ep,
+      released: tarih(gun)
+    }))
+  };
+}
+
 function dizilerUret() {
-  if (existsSync(join(KOK, 'catalog/series'))) rmSync(join(KOK, 'catalog/series'), { recursive: true, force: true });
+  for (const alt of ['catalog/series', 'meta/series']) {
+    if (existsSync(join(KOK, alt))) rmSync(join(KOK, alt), { recursive: true, force: true });
+  }
+  const bolum = existsSync(join(KOK, 'bolumler.json')) ? JSON.parse(readFileSync(join(KOK, 'bolumler.json'), 'utf8')) : {};
+  const yazilan = new Set();
   for (const k of kaynak.diziler) {
     const yol = join(KOK, 'diziler', k.id + '.txt');
     if (!existsSync(yol)) continue;
@@ -86,6 +124,7 @@ function dizilerUret() {
       if (!satir.trim() || satir.startsWith('#')) return;
       const [tt, ad, yil] = satir.split('|').map(x => (x || '').trim());
       if (!/^tt\d+$/.test(tt) || !ad || gorulen.has(tt) || gorulen.has(norm(ad))) return;
+      if (!bolum[tt] || !(bolum[tt].bolumler || []).length) return;
       gorulen.add(tt);
       gorulen.add(norm(ad));
       liste.push({ tt, ad, yil, bas: parseInt(yil, 10) || 0, sira });
@@ -100,6 +139,11 @@ function dizilerUret() {
       releaseInfo: d.yil || undefined
     }));
     if (metas.length) yaz('catalog/series/vadi-' + k.id + '.json', { metas });
+    for (const d of liste) {
+      if (yazilan.has(d.tt)) continue;
+      yazilan.add(d.tt);
+      yaz('meta/series/' + d.tt + '.json', { meta: diziMeta(d.tt, d.ad, bolum[d.tt]) }, true);
+    }
     console.log(k.ad + ': ' + metas.length + ' dizi');
   }
 }
@@ -125,7 +169,7 @@ function manifestUret() {
     logo: HAM + '/resimler/vadi.png',
     resources: ['catalog', 'meta', 'stream'],
     types: ['tv', 'series'],
-    idPrefixes: ['vaditv-'],
+    idPrefixes: ['vaditv-', 'tt'],
     catalogs: katalog,
     behaviorHints: { configurable: false, configurationRequired: false }
   };
