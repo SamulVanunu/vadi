@@ -402,6 +402,12 @@ var DEFAULT_CONFIG = {
     goojara: { enabled: true, priority: 38, player: ['https://web.wootly.ch'], domains: ['https://ww1.goojara.to'] },
     hdrezka: { enabled: true, priority: 39, domains: ['https://rezka.ag'] },
     playimdb: { enabled: true, priority: 40, domains: ['https://streamdata.vaplayer.ru'] },
+    kurage: { enabled: true, priority: 41, domains: ['https://kurage.live'] },
+    reanime: { enabled: true, priority: 42, player: ['https://flixcloud.cc'], domains: ['https://reanime.to', 'https://reanime.cz', 'https://reanime.wtf'] },
+    anizone: { enabled: true, priority: 43, player: ['https://seiryuu.vid-cdn.xyz'], domains: ['https://anizone.to'] },
+    animeworld: { enabled: true, priority: 44, domains: ['https://watchanimeworld.one'] },
+    anikoto: { enabled: true, priority: 45, domains: ['https://anikoto.net'] },
+    anikage: { enabled: true, priority: 46, player: ['https://og.bakayaro.live'], domains: ['https://anikage.cc'] },
     opensubtitles: { enabled: true, priority: 100, domains: ['https://opensubtitles-v3.strem.io'] }
   }
 };
@@ -4747,6 +4753,422 @@ var playimdb = {
 
 ADAPTERS.push(vidcloud, netmirror, vidrock, vidlink, w2mtv, goojara, hdrezka, playimdb);
 
+// ---- Global parti 5: yabancı anime (AniList eşlemeli) ----
+
+// Cinemeta bölüm tarihi + AniList araması → {alId, episode, title}
+async function gAnilist(ctx, req) {
+  if (req._al !== undefined) return req._al;
+  req._al = null;
+  var d = req.details || {};
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var date = '';
+  var epTitle = '';
+  var dayIndex = 1;
+  if (d.imdbId) {
+    var cm = gJson(await ctx.http.get('https://v3-cinemeta.strem.io/meta/' + (tv ? 'series' : 'movie') + '/' + d.imdbId + '.json', { headers: { Accept: 'application/json' } }));
+    var meta = cm && cm.meta;
+    if (meta) {
+      if (!tv) date = String(meta.released || '').slice(0, 10);
+      else {
+        var vids = meta.videos || [];
+        var t = vids.filter(function (v) { return Number(v.season) === se.s && Number(v.episode || v.number) === se.e; })[0];
+        if (t && t.released) {
+          date = String(t.released).slice(0, 10);
+          epTitle = t.name || t.title || '';
+          dayIndex = vids.filter(function (v) { return Number(v.season) === se.s && String(v.released || '').slice(0, 10) === date && Number(v.episode || v.number) < se.e; }).length + 1;
+        }
+      }
+    }
+  }
+  if (!date && d.year && !tv) date = d.year + '-01-01';
+  if (!/^\d{4}-\d{2}-\d{2}/.test(date)) return null;
+  var q = 'query($search:String){Page(perPage:20){media(search:$search,type:ANIME){id format episodes title{romaji english native}startDate{year month day}endDate{year month day}streamingEpisodes{title}}}}';
+  var aj = gJson(await ctx.http.post('https://graphql.anilist.co', JSON.stringify({ query: q, variables: { search: d.title } }), { headers: { 'Content-Type': 'application/json', Accept: 'application/json' } }));
+  var list = (aj && aj.data && aj.data.Page && aj.data.Page.media) || [];
+  var target = Date.parse(date);
+  var day = 86400000;
+  for (var i = 0; i < list.length; i += 1) {
+    var a = list[i];
+    var s = a.startDate || {};
+    if (!s.year || !s.month || !s.day) continue;
+    var start = Date.UTC(s.year, s.month - 1, s.day);
+    var single = a.format === 'MOVIE' || a.format === 'SPECIAL' || a.episodes === 1;
+    var ok = false;
+    if (single) ok = Math.abs(target - start) <= 2 * day;
+    else if (target >= start - 2 * day) {
+      var e = a.endDate || {};
+      ok = e.year ? target <= Date.UTC(e.year, (e.month || 12) - 1, e.day || 31) + 2 * day : true;
+    }
+    if (!ok) continue;
+    var ep = !single && tv ? se.e : dayIndex;
+    var sEps = a.streamingEpisodes || [];
+    if (sEps.length > 1 && epTitle) {
+      var ct = epTitle.toLowerCase().replace(/[^a-z0-9]/g, '');
+      for (var j = 0; j < sEps.length; j += 1) {
+        var ca = String(sEps[j].title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (ca && ct && (ca.indexOf(ct) !== -1 || ct.indexOf(ca) !== -1)) { ep = j + 1; break; }
+      }
+    }
+    req._al = { alId: a.id, episode: ep, title: (a.title && (a.title.english || a.title.romaji)) || d.title };
+    return req._al;
+  }
+  return null;
+}
+
+// ---- Kurage (tRPC, AniList kimliğiyle; altyazılı + dublaj) ----
+
+async function kurageRun(ctx, req) {
+  var bases = candidates(ctx.config, 'kurage');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var al = await gAnilist(ctx, req);
+  if (!al) return [];
+  var hdr = { 'User-Agent': G_UA, Accept: 'application/json', Origin: base, Referer: base + '/', 'trpc-accept': 'application/json', 'x-trpc-source': 'nextjs-react' };
+  var got = await Promise.all(['sub', 'dub'].map(async function (lang) {
+    var input = encodeURIComponent(JSON.stringify({ 0: { json: { animeId: Number(al.alId), episode: Number(al.episode), language: lang } } }));
+    var j = gJson(await ctx.http.get(base + '/api/trpc/episodes.source?batch=1&input=' + input, { headers: hdr, timeoutMs: 8000 }));
+    var out = [];
+    (Array.isArray(j) ? j : []).forEach(function (r) {
+      var servers = (r && r.result && r.result.data && r.result.data.json && r.result.data.json.servers) || [];
+      servers.forEach(function (s) {
+        if (!s || !s.url) return;
+        var u = s.url.charAt(0) === '/' ? base + s.url : s.url;
+        var extra = {};
+        var hm = /[?&]headers=([^&]+)/.exec(u);
+        if (hm) { try { extra = JSON.parse(base64Latin1(decodeURIComponent(hm[1]))); } catch (e) { extra = {}; } }
+        out.push(gStream('Kurage', u, { server: (s.name || 'Server') + ' · ' + (s.language || lang).toUpperCase(), quality: '1080p', kind: 'hls', headers: Object.assign({ 'User-Agent': G_UA, Referer: base + '/' }, extra), language: 'ja' }));
+      });
+    });
+    return out;
+  }));
+  return gFlat(got);
+}
+
+var kurage = {
+  id: 'kurage', name: 'Kurage', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(25000, kurageRun(ctx, req), []); }
+};
+
+// ---- ReAnime (flix sunucuları → FlixCloud indirme) ----
+
+async function reanimeRun(ctx, req) {
+  var bases = candidates(ctx.config, 'reanime');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var al = await gAnilist(ctx, req);
+  if (!al) return [];
+  var flix = (((ctx.config.sources.reanime || {}).player || [])[0] || 'https://flixcloud.cc').replace(/\/$/, '');
+  var base = '';
+  var servers = [];
+  for (var b = 0; b < bases.length && !servers.length; b += 1) {
+    base = bases[b].replace(/\/$/, '');
+    var j = gJson(await gGet(ctx, base + '/api/flix/' + al.alId + '/' + al.episode, { referer: base + '/watch/anime?ep=' + al.episode, headers: { Accept: 'application/json' } }));
+    if (j && j.success && Array.isArray(j.servers)) servers = j.servers;
+  }
+  var dl = { Accept: '*/*', Referer: flix + '/', 'User-Agent': G_UA };
+  var got = await gMapLimit(servers.filter(function (s) { return s && s.dataLink; }).slice(0, 6), 3, async function (s) {
+    var m = /\/e\/([a-z0-9]+)/i.exec(s.dataLink);
+    if (!m) return null;
+    var r = await ctx.http.get(flix + '/d/' + m[1] + '/__data.json', { headers: dl });
+    var t = String(r && r.text || '');
+    var fid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.exec(t);
+    var tok = /eyJ[\w-]+\.[\w-]+\.[\w-]+/.exec(t);
+    var host = /https:\/\/[a-z0-9-]+\.flixcloud\.cc/i.exec(t);
+    if (!fid || !tok) return null;
+    var h = host ? host[0] : flix;
+    var pr = await ctx.http.get(h + '/download/' + fid[0] + '/progress?token=' + tok[0], { headers: dl });
+    if (!pr || !/"ready"/.test(pr.text || '')) return null;
+    var res = /(\d{3,4}p)/.exec(t);
+    var size = /"(\d+(?:\.\d+)?\s*[KMG]B)"/i.exec(t);
+    var lang = String(s.dataType || 'sub').toLowerCase();
+    return gStream('ReAnime', h + '/download/' + fid[0] + '?token=' + tok[0], {
+      server: (s.serverName || 'HD') + ' · ' + (lang === 'dub' ? 'English Dub' : 'Japanese Sub'), quality: res ? res[1] : '1080p',
+      size: size ? size[1] : '', kind: 'mkv', headers: dl, language: 'ja'
+    });
+  });
+  return got.filter(Boolean);
+}
+
+var reanime = {
+  id: 'reanime', name: 'ReAnime', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(30000, reanimeRun(ctx, req), []); }
+};
+
+// ---- AniZone (arama öğeleri JSON → vidstack oynatıcı) ----
+
+async function anizoneRun(ctx, req) {
+  var bases = candidates(ctx.config, 'anizone');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var r = await gGet(ctx, base + '/anime?search=' + encodeURIComponent(d.title || d.originalTitle), { referer: base + '/' });
+  var im = /items:\s*JSON\.parse\('((?:[^'\\]|\\.)*)'\)/.exec(r && r.text || '');
+  if (!im) return [];
+  var items;
+  try { items = JSON.parse(im[1].replace(/\\u0022/g, '"')); } catch (e) { return []; }
+  var norm = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+  var nt = norm(d.title), no = norm(d.originalTitle);
+  var titlesOf = function (it) { return [it.main_title].concat(it.title_list && typeof it.title_list === 'object' ? Object.keys(it.title_list).map(function (k) { return it.title_list[k]; }) : []).filter(Boolean); };
+  var matches = (items || []).filter(function (it) {
+    return titlesOf(it).some(function (t) { var n = norm(t); return n && (n === nt || n === no || (nt && (n.indexOf(nt) !== -1 || nt.indexOf(n) !== -1))); });
+  });
+  if (!matches.length) return [];
+  var pick = matches[0];
+  if (tv && se.s > 1) {
+    var sre = new RegExp('season\\s*' + se.s + '\\b|\\b' + se.s + '(?:nd|rd|th)?\\s*season\\b|\\bs' + se.s + '\\b', 'i');
+    pick = matches.filter(function (it) { return titlesOf(it).some(function (t) { return sre.test(t); }); })[0] || matches[0];
+  } else if (tv) {
+    pick = matches.filter(function (it) { return !titlesOf(it).some(function (t) { return /season\s*[2-9]|\b[2-9](?:nd|rd|th)\s*season/i.test(t); }); })[0] || matches[0];
+  }
+  var page = await gGet(ctx, base + '/anime/' + pick.slug + '/' + (tv ? se.e : 1), { referer: base + '/' });
+  var html = page && page.text || '';
+  var cdn = (((ctx.config.sources.anizone || {}).player || [])[0] || 'https://seiryuu.vid-cdn.xyz').replace(/\/$/, '');
+  var src = '';
+  var subs = [];
+  var pm = /vidstackPlayer\(JSON\.parse\('((?:[^'\\]|\\.)*)'\)\)/.exec(html);
+  if (pm) {
+    try {
+      var data = JSON.parse(pm[1].replace(/\\u0022/g, '"').replace(/\\\//g, '/').replace(/\\\\/g, '\\'));
+      src = data.src || '';
+      (data.subtitles || []).forEach(function (s, i) { if (s && s.url) subs.push(gSub('az-' + i, /^http/.test(s.url) ? s.url : cdn + '/' + s.url, s.language || s.title || 'English')); });
+    } catch (e) { src = ''; }
+  }
+  if (!src) { var mm = /https:[^"'\s]+master\.m3u8/.exec(html); if (mm) src = mm[0].replace(/\\/g, ''); }
+  if (!src) return [];
+  var fmt = /English/.test(html) && /Japanese/.test(html) ? 'Sub & Dub' : (/English/.test(html) ? 'Dub' : 'Sub');
+  return [gStream('AniZone', src, { server: fmt, quality: '1080p', kind: 'hls', headers: { 'User-Agent': G_UA, Referer: base + '/' }, subtitles: subs, language: 'ja' })];
+}
+
+var anizone = {
+  id: 'anizone', name: 'AniZone', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(20000, anizoneRun(ctx, req), []); }
+};
+
+// ---- WordPress anime temaları (AnimeSalt, AnimeWorld): bölüm sayfası → oynatıcı listeleri → Abyss ----
+
+async function wpAnimeRun(ctx, req, id, name) {
+  var bases = candidates(ctx.config, id);
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var r = await gGet(ctx, base + '/?s=' + encodeURIComponent(d.title), { referer: base + '/' });
+  var list = [];
+  var are = /<article\b[\s\S]*?<\/article>/gi;
+  var am;
+  while ((am = are.exec(r && r.text || ''))) {
+    var t = gClassText(am[0], 'entry-title') || gClassText(am[0], 'title');
+    var a = gAnchors(am[0]).filter(function (x) { return /\/(series|movies)\//.test(x.href); })[0];
+    if (a) list.push({ title: t || a.text || gAttr('<a ' + a.tag + '>', 'title'), url: gAbs(a.href, base + '/'), series: /\/series\//.test(a.href) });
+  }
+  list = list.filter(function (x) { return x.series === tv; }).concat(list.filter(function (x) { return x.series !== tv; }));
+  var pick = gPickResult(list, req);
+  if (!pick) return [];
+  var target = pick.url;
+  if (tv && pick.series) {
+    var sp = await gGet(ctx, pick.url, { referer: base + '/' });
+    var eps = gAnchors(sp && sp.text || '').filter(function (x) { return /\/episode\//.test(x.href); });
+    var res = [new RegExp('[/-]' + se.s + 'x0?' + se.e + '[/]', 'i'), new RegExp('s0?' + se.s + '[-_e]0?' + se.e + '\\b', 'i'), new RegExp('season[-_\\s]*' + se.s + '[-_\\s]*episode[-_\\s]*' + se.e + '\\b', 'i')];
+    var ep = null;
+    for (var k = 0; k < res.length && !ep; k += 1) ep = eps.filter(function (x) { return res[k].test(x.href + '/') || res[k].test(x.text); })[0] || null;
+    var slug = /\/series\/([^/]+)/.exec(pick.url);
+    target = ep ? gAbs(ep.href, base + '/') : (slug ? base + '/episode/' + slug[1] + '-' + se.s + 'x' + se.e + '/' : '');
+  }
+  if (!target) return [];
+  var page = await gGet(ctx, target, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var jobs = [];
+  var addList = function (b64) {
+    var arr;
+    try { arr = JSON.parse(utf8Text(base64Bytes(decodeURIComponent(b64)))); } catch (e) { arr = null; }
+    (Array.isArray(arr) ? arr : []).forEach(function (it) { if (it && it.link) jobs.push({ link: it.link, lang: it.language || '' }); });
+  };
+  var pre = /player1?\.php\?data=([^&"'\s]+)/gi;
+  var pm;
+  while ((pm = pre.exec(page.text))) addList(pm[1]);
+  var ifr = /<iframe[^>]+(?:data-src|src)=["']([^"']+)["']/gi;
+  var im;
+  var dubPlayers = [];
+  while ((im = ifr.exec(page.text))) {
+    var u = gAbs(decodeEntities(im[1]), target);
+    if (/short\.icu|abyssplayer/i.test(u)) jobs.push({ link: u, lang: '' });
+    else if (/dub-player/i.test(u)) dubPlayers.push(u);
+  }
+  for (var dp = 0; dp < dubPlayers.length && dp < 2; dp += 1) {
+    var dr = await gGet(ctx, dubPlayers[dp], { referer: target });
+    var cm = /var\s+CONFIG\s*=\s*(\{[\s\S]*?\});/.exec(dr && dr.text || '');
+    if (!cm) continue;
+    try {
+      var cfg = JSON.parse(cm[1]);
+      var prefix = cfg.prefix || 'https://player.abyssplayer.com/';
+      var names = { hin: 'Hindi', tam: 'Tamil', tel: 'Telugu', eng: 'English', jpn: 'Japanese' };
+      Object.keys(cfg.ready || {}).forEach(function (lk) { if (cfg.ready[lk]) jobs.push({ link: prefix + cfg.ready[lk], lang: names[lk] || lk.toUpperCase() }); });
+    } catch (e) { /* atla */ }
+  }
+  var seen = {};
+  jobs = jobs.filter(function (j) { if (seen[j.link]) return false; seen[j.link] = 1; return true; });
+  var got = await gMapLimit(jobs.slice(0, 4), 2, async function (it) {
+    var items = await gAbyss(ctx, it.link);
+    return items.map(function (x) { x.server = 'Abyss ' + (it.lang || ''); return x; });
+  });
+  return gToStreams(name, gFlat(got)).map(function (s) { s.language = 'hi'; return s; });
+}
+
+var animeworld = {
+  id: 'animeworld', name: 'AnimeWorld', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(30000, wpAnimeRun(ctx, req, 'animeworld', 'AnimeWorld'), []); }
+};
+animesalt.run = function (ctx, req) { return gWithin(30000, wpAnimeRun(ctx, req, 'animesalt', 'AnimeSalt'), []); };
+
+// ---- AniKoto (ajax bölüm/sunucu listesi → MegaPlay, AES-256-CBC) ----
+
+function megaplayDecrypt(enc) {
+  var key = strBytes('i?LMTAx0Q6,:}50U');
+  while (key.length < 32) key.push(0);
+  var iv = strBytes("W0;27ToaUpl_P%'c");
+  return utf8Text(aesCbcDecrypt(key, iv, base64Bytes(String(enc).replace(/-/g, '+').replace(/_/g, '/'))));
+}
+
+async function megaplayResolve(ctx, embed, referer) {
+  var r = await gGet(ctx, embed, { referer: referer });
+  var idm = /data-id=["'](\d+)["']/.exec(r && r.text || '');
+  if (!idm) return null;
+  var origin = gOrigin(embed);
+  var j = gJson(await gGet(ctx, origin + '/stream/getSources?id=' + idm[1], { referer: embed, headers: { 'X-Requested-With': 'XMLHttpRequest' } }));
+  if (!j) return null;
+  var url = j.sources && j.sources.file;
+  var tracks = j.tracks || [];
+  if (!url && j.enc) {
+    try {
+      var p = JSON.parse(megaplayDecrypt(j.enc));
+      url = Array.isArray(p) ? p[0] && p[0].file : p && p.file;
+    } catch (e) { url = ''; }
+  }
+  if (!/^https?:/.test(url || '')) return null;
+  return { url: url, origin: origin, subs: (Array.isArray(tracks) ? tracks : []).filter(function (t) { return t && t.file && /captions|subtitles/i.test(t.kind || 'captions'); }).map(function (t, i) { return gSub('mp-' + i, t.file, t.label || ''); }) };
+}
+
+async function anikotoRun(ctx, req) {
+  var bases = candidates(ctx.config, 'anikoto');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var q = tv && se.s > 1 ? d.title + ' Season ' + se.s : d.title;
+  var r = await gGet(ctx, base + '/filter?keyword=' + encodeURIComponent(q), { referer: base + '/' });
+  var norm = function (s) { return String(s || '').toLowerCase().replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim(); };
+  var nt = norm(d.title);
+  var best = null;
+  gAnchors(r && r.text || '').forEach(function (a) {
+    if (!/\/watch\//.test(a.href)) return;
+    var text = gAttr('<a ' + a.tag + '>', 'title') || a.text;
+    if (!text) return;
+    var n = norm(text);
+    var sc = n === nt ? 100 : (n.indexOf(nt) !== -1 ? 60 : 0);
+    if (tv && se.s > 1 && new RegExp('season\\s*' + se.s + '|\\bs' + se.s + '\\b', 'i').test(text)) sc += 30;
+    if (tv && /\bova\b|\bspecial\b|\bmovie\b/i.test(text)) sc -= 40;
+    if (sc > 0 && (!best || sc > best.sc)) best = { url: gAbs(a.href, base + '/'), sc: sc };
+  });
+  if (!best) return [];
+  var xh = { 'X-Requested-With': 'XMLHttpRequest' };
+  var wp = await gGet(ctx, best.url, { referer: base + '/' });
+  var aid = /data-id=["'](\d+)["']/.exec(wp && wp.text || '');
+  if (!aid) return [];
+  var el = gJson(await gGet(ctx, base + '/ajax/episode/list/' + aid[1], { referer: best.url, headers: xh }));
+  var epHtml = el && el.result || '';
+  var epNum = tv ? se.e : 1;
+  var ids = '';
+  var are = /<a\b[^>]*>/gi;
+  var am;
+  var all = [];
+  while ((am = are.exec(epHtml))) {
+    var di = gAttr(am[0], 'data-ids');
+    if (!di) continue;
+    all.push(di);
+    if (gAttr(am[0], 'data-num') === String(epNum)) ids = di;
+  }
+  if (!ids) ids = all[epNum - 1] || '';
+  if (!ids) return [];
+  var sl = gJson(await gGet(ctx, base + '/ajax/server/list?servers=' + encodeURIComponent(ids), { referer: best.url, headers: xh }));
+  var sh = sl && sl.result || '';
+  var entries = [];
+  sh.split(/(?=<div[^>]*class=["'][^"']*\btype\b)/i).forEach(function (blk) {
+    var tm = /data-type=["']([^"']+)["']/.exec(blk);
+    var type = tm ? tm[1].toLowerCase() : 'sub';
+    var lre = /<li\b[^>]*data-link-id=["']([^"']+)["'][^>]*>([\s\S]*?)<\/li>/gi;
+    var lm;
+    while ((lm = lre.exec(blk))) entries.push({ id: lm[1], name: stripTags(lm[2]) || 'Server', type: type });
+  });
+  var sel = entries.filter(function (e) { return e.type === 'sub'; }).slice(0, 3).concat(entries.filter(function (e) { return e.type === 'dub'; }).slice(0, 3));
+  var got = await gMapLimit(sel, 3, async function (s) {
+    var sj = gJson(await gGet(ctx, base + '/ajax/server?get=' + encodeURIComponent(s.id), { referer: best.url, headers: xh }));
+    var embed = sj && sj.result && sj.result.url;
+    if (!embed || !/megaplay/i.test(embed)) return null;
+    var mp = await megaplayResolve(ctx, embed, base + '/');
+    if (!mp) return null;
+    return gStream('AniKoto', mp.url, { server: s.name + ' · ' + s.type.toUpperCase(), quality: '1080p', kind: 'hls', headers: { 'User-Agent': G_UA, Referer: mp.origin + '/', Origin: mp.origin }, subtitles: mp.subs, language: 'ja' });
+  });
+  return got.filter(Boolean);
+}
+
+var anikoto = {
+  id: 'anikoto', name: 'AniKoto', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(30000, anikotoRun(ctx, req), []); }
+};
+
+// ---- AniKage (JSON API, kendi HLS vekili) ----
+
+async function anikageRun(ctx, req) {
+  var bases = candidates(ctx.config, 'anikage');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var proxy = (((ctx.config.sources.anikage || {}).player || [])[0] || 'https://og.bakayaro.live').replace(/\/$/, '');
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var query = String(req.details.title).replace(/[^a-zA-Z0-9\s]/g, ' ').trim();
+  var sj = gJson(await gGet(ctx, base + '/api/media/anime/browse?q=' + encodeURIComponent(query) + '&limit=10', { referer: base + '/browse', headers: { Accept: 'application/json' } }));
+  var results = (sj && (sj.data || sj.results)) || [];
+  if (!results.length) return [];
+  var cq = query.toLowerCase();
+  var anime = results.filter(function (x) {
+    var en = String((x.title && x.title.english) || '').toLowerCase();
+    var ro = String((x.title && x.title.romaji) || '').toLowerCase();
+    return (en && (en.indexOf(cq) !== -1 || cq.indexOf(en) !== -1)) || (ro && (ro.indexOf(cq) !== -1 || cq.indexOf(ro) !== -1));
+  })[0] || results[0];
+  if (!anime || !anime.slug) return [];
+  var ref = base + '/anime/watch/' + anime.slug;
+  var epNum = tv ? se.e : 1;
+  var ej = gJson(await gGet(ctx, base + '/api/media/anime/' + anime.slug + '/episodes', { referer: ref }));
+  var eps = Array.isArray(ej) ? ej : (ej && ej.episodes) || [];
+  var m = eps.filter(function (e) { return Number(e.seasonNumber) === se.s && Number(e.episodeInSeason) === epNum; })[0] ||
+    eps.filter(function (e) { return Number(e.number) === epNum; })[0];
+  if (m && m.number !== undefined) epNum = Number(m.number);
+  var sv = gJson(await gGet(ctx, base + '/api/media/anime/' + anime.slug + '/episodes/' + epNum + '/servers', { referer: ref }));
+  var servers = (sv && sv.servers) || [];
+  var got = await gMapLimit(servers.slice(0, 2), 2, async function (s) {
+    var src = gJson(await gGet(ctx, base + '/api/media/anime/' + anime.slug + '/episodes/' + epNum + '/sources?provider=' + encodeURIComponent(s.id), { referer: ref }));
+    var main = src && src.sources && src.sources[0];
+    if (!main || !main.url) return null;
+    var subs = (src.subtitles || []).filter(function (x) { return x && (x.file || x.url); }).map(function (x, i) {
+      var f = x.file || x.url;
+      return gSub('ak-' + i, /^http/.test(f) ? f : proxy + '/stream/' + f, x.label || x.language || '');
+    });
+    return gStream('AniKage', proxy + '/m3u8/' + main.url, { server: String(s.label || s.id).toUpperCase(), quality: '1080p', kind: 'hls', headers: { 'User-Agent': G_UA, Referer: base + '/' }, subtitles: subs, language: 'ja' });
+  });
+  return got.filter(Boolean);
+}
+
+var anikage = {
+  id: 'anikage', name: 'AniKage', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(25000, anikageRun(ctx, req), []); }
+};
+
+ADAPTERS.push(kurage, reanime, anizone, animeworld, anikoto, anikage);
+
 module.exports = {
   getStreams,
   // test kancaları
@@ -4803,6 +5225,12 @@ module.exports = {
     goojara: goojara,
     hdrezka: hdrezka,
     playimdb: playimdb,
+    kurage: kurage,
+    reanime: reanime,
+    anizone: anizone,
+    animeworld: animeworld,
+    anikoto: anikoto,
+    anikage: anikage,
     g: G_TEST
   }
 };

@@ -59,6 +59,8 @@ Yayın API'leri (İngilizce/çok dilli HLS, 4K'ya kadar): Castle, MovieBox (çok
 
 Ek yayın kaynakları: VidCloud, NetMirror (Netflix / Prime Video / Hotstar yansısı), VidRock, VidLink, Watch2Movies, Goojara, HDRezka (varsa Türkçe dublaj önce gelir), PlayIMDb.
 
+Japonca anime (altyazılı/İngilizce dublaj; bölüm AniList üzerinden eşlenir, yalnız animasyonlarda aranır): Kurage, ReAnime (FlixCloud MKV), AniZone, AnimeWorld (Hintçe dublaj, Abyss), AniKoto (MegaPlay), AniKage.
+
 Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 
 ## Kurulum
