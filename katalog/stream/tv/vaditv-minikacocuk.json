@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "Minika Çocuk · Canlı",
+   "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trtcocuk",
+  "type": "tv",
+  "name": "TRT Çocuk",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtcocuk.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtcocuk.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtcocuk.png",
+  "genres": [
+   "Çocuk"
+  ],
+  "description": "TRT Çocuk canlı yayın"
+ }
+}

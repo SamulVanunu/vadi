@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trtmuzik",
+  "type": "tv",
+  "name": "TRT Müzik",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtmuzik.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtmuzik.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtmuzik.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "TRT Müzik canlı yayın"
+ }
+}

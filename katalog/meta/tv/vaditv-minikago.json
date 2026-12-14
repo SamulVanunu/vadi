@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-minikago",
+  "type": "tv",
+  "name": "Minika Go",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikago.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikago.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikago.png",
+  "genres": [
+   "Çocuk"
+  ],
+  "description": "Minika Go canlı yayın"
+ }
+}

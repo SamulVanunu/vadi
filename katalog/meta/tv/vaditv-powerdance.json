@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-powerdance",
+  "type": "tv",
+  "name": "Power Dance",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerdance.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerdance.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerdance.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Power Dance canlı yayın"
+ }
+}

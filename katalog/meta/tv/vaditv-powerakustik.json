@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-powerakustik",
+  "type": "tv",
+  "name": "Power Türk Akustik",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerakustik.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerakustik.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerakustik.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Power Türk Akustik canlı yayın"
+ }
+}

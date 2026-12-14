@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trtbelgesel",
+  "type": "tv",
+  "name": "TRT Belgesel",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtbelgesel.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtbelgesel.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtbelgesel.png",
+  "genres": [
+   "Belgesel"
+  ],
+  "description": "TRT Belgesel canlı yayın"
+ }
+}

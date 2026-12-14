@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-powerlove",
+  "type": "tv",
+  "name": "Power Love",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerlove.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerlove.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerlove.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Power Love canlı yayın"
+ }
+}

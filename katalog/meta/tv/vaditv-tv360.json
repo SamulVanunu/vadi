@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-tv360",
+  "type": "tv",
+  "name": "360",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv360.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv360.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv360.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "360 canlı yayın"
+ }
+}

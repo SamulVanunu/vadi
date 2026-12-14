@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "Power Türk Taptaze · Canlı",
+   "url": "https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

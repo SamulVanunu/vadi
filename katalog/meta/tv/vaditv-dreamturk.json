@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-dreamturk",
+  "type": "tv",
+  "name": "Dream Türk",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/dreamturk.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/dreamturk.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/dreamturk.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Dream Türk canlı yayın"
+ }
+}

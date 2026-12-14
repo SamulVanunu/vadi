@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-startv",
+  "type": "tv",
+  "name": "Star TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/startv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/startv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/startv.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "Star TV canlı yayın"
+ }
+}

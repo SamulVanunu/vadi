@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trtkurdi",
+  "type": "tv",
+  "name": "TRT Kurdî",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtkurdi.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtkurdi.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtkurdi.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "TRT Kurdî canlı yayın"
+ }
+}

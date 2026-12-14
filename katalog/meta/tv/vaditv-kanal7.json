@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-kanal7",
+  "type": "tv",
+  "name": "Kanal 7",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kanal7.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kanal7.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kanal7.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "Kanal 7 canlı yayın"
+ }
+}

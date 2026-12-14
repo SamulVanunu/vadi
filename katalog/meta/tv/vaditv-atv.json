@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-atv",
+  "type": "tv",
+  "name": "ATV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/atv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/atv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/atv.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "ATV canlı yayın"
+ }
+}

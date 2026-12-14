@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "TV8 · Canlı",
+   "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

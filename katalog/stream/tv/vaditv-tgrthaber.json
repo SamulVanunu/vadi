@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "TGRT Haber · Canlı",
+   "url": "https://canli.tgrthaber.com/tgrt.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

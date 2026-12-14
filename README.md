@@ -44,6 +44,25 @@ bir site adres değiştirirse ikisinde de güncellenir.
 
 3. Listede çıkan iki sağlayıcıyı aç; bir film ya da dizi seçince akışlar gelir.
 
+## Vadi Katalog (Canlı TV)
+
+Nuvio eklentileri (Local Scrapers) katalog gösteremez; canlı yayınlar ayrı bir katalog
+eklentisi olarak gelir.
+
+1. Nuvio → **Ayarlar → Addons** (sürüme göre *Eklentiler*) → **Add Addon**
+2. Adresi gir:
+
+   ```
+   https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/manifest.json
+   ```
+
+3. Ana sayfada **Canlı TV** satırı çıkar; kanala dokununca canlı yayın açılır.
+   Türe göre süzme: Ulusal, Haber, Spor, Çocuk, Belgesel, Müzik, Dini, Eğitim.
+
+Kanallar ve yayın adresleri `katalog/kanallar.json` içinde durur. Düzenledikten sonra
+`node tools/katalog.mjs --canli` (ve kapak resimleri için `python3 tools/resimler.py`)
+dosyaları yeniden üretir. Kanal yayınlarının çoğu yalnız Türkiye'den açılır.
+
 ## Güncelleme
 
 Yeni sürüm yayınlandığında Nuvio eklentiyi kendisi yeniler. Gelmezse depoyu

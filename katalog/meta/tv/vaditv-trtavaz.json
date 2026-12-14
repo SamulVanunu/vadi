@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trtavaz",
+  "type": "tv",
+  "name": "TRT Avaz",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtavaz.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtavaz.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtavaz.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "TRT Avaz canlı yayın"
+ }
+}

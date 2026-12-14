@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-aspor",
+  "type": "tv",
+  "name": "A Spor",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/aspor.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/aspor.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/aspor.png",
+  "genres": [
+   "Spor"
+  ],
+  "description": "A Spor canlı yayın"
+ }
+}

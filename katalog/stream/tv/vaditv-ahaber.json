@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "A Haber · Canlı",
+   "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

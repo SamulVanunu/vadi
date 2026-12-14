@@ -1,0 +1,20 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "Star TV · Canlı (1)",
+   "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  },
+  {
+   "name": "Vadi",
+   "title": "Star TV · Canlı (2)",
+   "url": "https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

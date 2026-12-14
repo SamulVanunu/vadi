@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-tv4",
+  "type": "tv",
+  "name": "TV4",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv4.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv4.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv4.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "TV4 canlı yayın"
+ }
+}

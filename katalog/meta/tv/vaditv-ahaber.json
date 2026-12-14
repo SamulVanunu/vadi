@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-ahaber",
+  "type": "tv",
+  "name": "A Haber",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ahaber.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ahaber.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ahaber.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "A Haber canlı yayın"
+ }
+}

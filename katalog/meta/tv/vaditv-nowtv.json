@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-nowtv",
+  "type": "tv",
+  "name": "NOW",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/nowtv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/nowtv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/nowtv.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "NOW canlı yayın"
+ }
+}

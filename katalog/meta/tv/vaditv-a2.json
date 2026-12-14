@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-a2",
+  "type": "tv",
+  "name": "A2",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/a2.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/a2.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/a2.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "A2 canlı yayın"
+ }
+}

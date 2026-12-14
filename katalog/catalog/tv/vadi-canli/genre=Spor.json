@@ -1,0 +1,44 @@
+{
+ "metas": [
+  {
+   "id": "vaditv-aspor",
+   "type": "tv",
+   "name": "A Spor",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/aspor.png",
+   "posterShape": "square",
+   "genres": [
+    "Spor"
+   ]
+  },
+  {
+   "id": "vaditv-htspor",
+   "type": "tv",
+   "name": "HT Spor",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/htspor.png",
+   "posterShape": "square",
+   "genres": [
+    "Spor"
+   ]
+  },
+  {
+   "id": "vaditv-trtsporyildiz",
+   "type": "tv",
+   "name": "TRT Spor Yıldız",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtsporyildiz.png",
+   "posterShape": "square",
+   "genres": [
+    "Spor"
+   ]
+  },
+  {
+   "id": "vaditv-tjktv",
+   "type": "tv",
+   "name": "TJK TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tjktv.png",
+   "posterShape": "square",
+   "genres": [
+    "Spor"
+   ]
+  }
+ ]
+}

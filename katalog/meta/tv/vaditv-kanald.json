@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-kanald",
+  "type": "tv",
+  "name": "Kanal D",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kanald.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kanald.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kanald.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "Kanal D canlı yayın"
+ }
+}

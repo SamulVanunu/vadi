@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-powertv",
+  "type": "tv",
+  "name": "Power TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powertv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powertv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powertv.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Power TV canlı yayın"
+ }
+}

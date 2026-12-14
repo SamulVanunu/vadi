@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "TRT Avaz · Canlı",
+   "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

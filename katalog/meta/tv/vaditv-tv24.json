@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-tv24",
+  "type": "tv",
+  "name": "24",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv24.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv24.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv24.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "24 canlı yayın"
+ }
+}

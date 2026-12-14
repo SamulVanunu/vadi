@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-diyanettv",
+  "type": "tv",
+  "name": "Diyanet TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/diyanettv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/diyanettv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/diyanettv.png",
+  "genres": [
+   "Dini"
+  ],
+  "description": "Diyanet TV canlı yayın"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trtturk",
+  "type": "tv",
+  "name": "TRT Türk",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtturk.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtturk.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtturk.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "TRT Türk canlı yayın"
+ }
+}

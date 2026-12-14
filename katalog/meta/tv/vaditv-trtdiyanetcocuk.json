@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trtdiyanetcocuk",
+  "type": "tv",
+  "name": "TRT Diyanet Çocuk",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtdiyanetcocuk.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtdiyanetcocuk.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtdiyanetcocuk.png",
+  "genres": [
+   "Çocuk"
+  ],
+  "description": "TRT Diyanet Çocuk canlı yayın"
+ }
+}

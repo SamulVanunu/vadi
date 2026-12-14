@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-powerturk",
+  "type": "tv",
+  "name": "Power Türk",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerturk.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerturk.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerturk.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Power Türk canlı yayın"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-ebaortaokul",
+  "type": "tv",
+  "name": "TRT EBA Ortaokul",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebaortaokul.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebaortaokul.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebaortaokul.png",
+  "genres": [
+   "Eğitim"
+  ],
+  "description": "TRT EBA Ortaokul canlı yayın"
+ }
+}

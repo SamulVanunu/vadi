@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-kralpop",
+  "type": "tv",
+  "name": "Kral Pop TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kralpop.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kralpop.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kralpop.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Kral Pop TV canlı yayın"
+ }
+}

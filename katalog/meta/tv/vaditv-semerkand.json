@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-semerkand",
+  "type": "tv",
+  "name": "Semerkand TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/semerkand.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/semerkand.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/semerkand.png",
+  "genres": [
+   "Dini"
+  ],
+  "description": "Semerkand TV canlı yayın"
+ }
+}

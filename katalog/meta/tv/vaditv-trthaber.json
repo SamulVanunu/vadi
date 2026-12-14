@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trthaber",
+  "type": "tv",
+  "name": "TRT Haber",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trthaber.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trthaber.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trthaber.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "TRT Haber canlı yayın"
+ }
+}

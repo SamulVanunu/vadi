@@ -1,0 +1,114 @@
+{
+ "metas": [
+  {
+   "id": "vaditv-trtworld",
+   "type": "tv",
+   "name": "TRT World",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtworld.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-trthaber",
+   "type": "tv",
+   "name": "TRT Haber",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trthaber.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-ahaber",
+   "type": "tv",
+   "name": "A Haber",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ahaber.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-ntv",
+   "type": "tv",
+   "name": "NTV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ntv.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-halktv",
+   "type": "tv",
+   "name": "Halk TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/halktv.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-tgrthaber",
+   "type": "tv",
+   "name": "TGRT Haber",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tgrthaber.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-tv24",
+   "type": "tv",
+   "name": "24",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv24.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-cnbce",
+   "type": "tv",
+   "name": "CNBC-e",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/cnbce.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-apara",
+   "type": "tv",
+   "name": "A Para",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/apara.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-ekoturk",
+   "type": "tv",
+   "name": "Ekotürk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ekoturk.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-tbmmtv",
+   "type": "tv",
+   "name": "TBMM TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tbmmtv.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  }
+ ]
+}

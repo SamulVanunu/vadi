@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-htspor",
+  "type": "tv",
+  "name": "HT Spor",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/htspor.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/htspor.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/htspor.png",
+  "genres": [
+   "Spor"
+  ],
+  "description": "HT Spor canlı yayın"
+ }
+}

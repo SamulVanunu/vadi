@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-ebailkokul",
+  "type": "tv",
+  "name": "TRT EBA İlkokul",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebailkokul.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebailkokul.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebailkokul.png",
+  "genres": [
+   "Eğitim"
+  ],
+  "description": "TRT EBA İlkokul canlı yayın"
+ }
+}

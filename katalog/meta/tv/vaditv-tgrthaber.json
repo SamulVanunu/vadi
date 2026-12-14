@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-tgrthaber",
+  "type": "tv",
+  "name": "TGRT Haber",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tgrthaber.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tgrthaber.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tgrthaber.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "TGRT Haber canlı yayın"
+ }
+}

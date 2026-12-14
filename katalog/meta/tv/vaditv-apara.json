@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-apara",
+  "type": "tv",
+  "name": "A Para",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/apara.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/apara.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/apara.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "A Para canlı yayın"
+ }
+}

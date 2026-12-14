@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "360 · Canlı",
+   "url": "https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

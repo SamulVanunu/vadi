@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trt2",
+  "type": "tv",
+  "name": "TRT 2",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt2.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt2.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt2.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "TRT 2 canlı yayın"
+ }
+}

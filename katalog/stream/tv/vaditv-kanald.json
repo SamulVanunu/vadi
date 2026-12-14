@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "Kanal D · Canlı",
+   "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,574 @@
+{
+ "metas": [
+  {
+   "id": "vaditv-trt1",
+   "type": "tv",
+   "name": "TRT 1",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt1.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-atv",
+   "type": "tv",
+   "name": "ATV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/atv.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-showtv",
+   "type": "tv",
+   "name": "Show TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/showtv.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-kanald",
+   "type": "tv",
+   "name": "Kanal D",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kanald.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-startv",
+   "type": "tv",
+   "name": "Star TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/startv.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-nowtv",
+   "type": "tv",
+   "name": "NOW",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/nowtv.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-tv8",
+   "type": "tv",
+   "name": "TV8",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv8.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-kanal7",
+   "type": "tv",
+   "name": "Kanal 7",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kanal7.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-beyaztv",
+   "type": "tv",
+   "name": "Beyaz TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/beyaztv.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-tv360",
+   "type": "tv",
+   "name": "360",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv360.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-tv4",
+   "type": "tv",
+   "name": "TV4",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv4.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-a2",
+   "type": "tv",
+   "name": "A2",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/a2.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-showturk",
+   "type": "tv",
+   "name": "Show Türk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/showturk.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-eurod",
+   "type": "tv",
+   "name": "Euro D",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/eurod.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-trt2",
+   "type": "tv",
+   "name": "TRT 2",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt2.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-trtturk",
+   "type": "tv",
+   "name": "TRT Türk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtturk.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-trtavaz",
+   "type": "tv",
+   "name": "TRT Avaz",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtavaz.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-trtkurdi",
+   "type": "tv",
+   "name": "TRT Kurdî",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtkurdi.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-trtarabi",
+   "type": "tv",
+   "name": "TRT Arabi",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtarabi.png",
+   "posterShape": "square",
+   "genres": [
+    "Ulusal"
+   ]
+  },
+  {
+   "id": "vaditv-trtworld",
+   "type": "tv",
+   "name": "TRT World",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtworld.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-trthaber",
+   "type": "tv",
+   "name": "TRT Haber",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trthaber.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-ahaber",
+   "type": "tv",
+   "name": "A Haber",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ahaber.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-ntv",
+   "type": "tv",
+   "name": "NTV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ntv.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-halktv",
+   "type": "tv",
+   "name": "Halk TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/halktv.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-tgrthaber",
+   "type": "tv",
+   "name": "TGRT Haber",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tgrthaber.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-tv24",
+   "type": "tv",
+   "name": "24",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tv24.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-cnbce",
+   "type": "tv",
+   "name": "CNBC-e",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/cnbce.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-apara",
+   "type": "tv",
+   "name": "A Para",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/apara.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-ekoturk",
+   "type": "tv",
+   "name": "Ekotürk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ekoturk.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-tbmmtv",
+   "type": "tv",
+   "name": "TBMM TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tbmmtv.png",
+   "posterShape": "square",
+   "genres": [
+    "Haber"
+   ]
+  },
+  {
+   "id": "vaditv-aspor",
+   "type": "tv",
+   "name": "A Spor",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/aspor.png",
+   "posterShape": "square",
+   "genres": [
+    "Spor"
+   ]
+  },
+  {
+   "id": "vaditv-htspor",
+   "type": "tv",
+   "name": "HT Spor",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/htspor.png",
+   "posterShape": "square",
+   "genres": [
+    "Spor"
+   ]
+  },
+  {
+   "id": "vaditv-trtsporyildiz",
+   "type": "tv",
+   "name": "TRT Spor Yıldız",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtsporyildiz.png",
+   "posterShape": "square",
+   "genres": [
+    "Spor"
+   ]
+  },
+  {
+   "id": "vaditv-tjktv",
+   "type": "tv",
+   "name": "TJK TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tjktv.png",
+   "posterShape": "square",
+   "genres": [
+    "Spor"
+   ]
+  },
+  {
+   "id": "vaditv-trtcocuk",
+   "type": "tv",
+   "name": "TRT Çocuk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtcocuk.png",
+   "posterShape": "square",
+   "genres": [
+    "Çocuk"
+   ]
+  },
+  {
+   "id": "vaditv-trtdiyanetcocuk",
+   "type": "tv",
+   "name": "TRT Diyanet Çocuk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtdiyanetcocuk.png",
+   "posterShape": "square",
+   "genres": [
+    "Çocuk"
+   ]
+  },
+  {
+   "id": "vaditv-minikacocuk",
+   "type": "tv",
+   "name": "Minika Çocuk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikacocuk.png",
+   "posterShape": "square",
+   "genres": [
+    "Çocuk"
+   ]
+  },
+  {
+   "id": "vaditv-minikago",
+   "type": "tv",
+   "name": "Minika Go",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikago.png",
+   "posterShape": "square",
+   "genres": [
+    "Çocuk"
+   ]
+  },
+  {
+   "id": "vaditv-trtbelgesel",
+   "type": "tv",
+   "name": "TRT Belgesel",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtbelgesel.png",
+   "posterShape": "square",
+   "genres": [
+    "Belgesel"
+   ]
+  },
+  {
+   "id": "vaditv-trt3",
+   "type": "tv",
+   "name": "TRT 3",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt3.png",
+   "posterShape": "square",
+   "genres": [
+    "Belgesel"
+   ]
+  },
+  {
+   "id": "vaditv-trtmuzik",
+   "type": "tv",
+   "name": "TRT Müzik",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtmuzik.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-kralpop",
+   "type": "tv",
+   "name": "Kral Pop TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/kralpop.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-dreamturk",
+   "type": "tv",
+   "name": "Dream Türk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/dreamturk.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-powerturk",
+   "type": "tv",
+   "name": "Power Türk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerturk.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-powertv",
+   "type": "tv",
+   "name": "Power TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powertv.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-powerdance",
+   "type": "tv",
+   "name": "Power Dance",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerdance.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-powerlove",
+   "type": "tv",
+   "name": "Power Love",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerlove.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-powerakustik",
+   "type": "tv",
+   "name": "Power Türk Akustik",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerakustik.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-powerslow",
+   "type": "tv",
+   "name": "Power Türk Slow",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerslow.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-powertaptaze",
+   "type": "tv",
+   "name": "Power Türk Taptaze",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powertaptaze.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-number1",
+   "type": "tv",
+   "name": "Number 1 TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/number1.png",
+   "posterShape": "square",
+   "genres": [
+    "Müzik"
+   ]
+  },
+  {
+   "id": "vaditv-diyanettv",
+   "type": "tv",
+   "name": "Diyanet TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/diyanettv.png",
+   "posterShape": "square",
+   "genres": [
+    "Dini"
+   ]
+  },
+  {
+   "id": "vaditv-semerkand",
+   "type": "tv",
+   "name": "Semerkand TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/semerkand.png",
+   "posterShape": "square",
+   "genres": [
+    "Dini"
+   ]
+  },
+  {
+   "id": "vaditv-lalegul",
+   "type": "tv",
+   "name": "Lalegül TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/lalegul.png",
+   "posterShape": "square",
+   "genres": [
+    "Dini"
+   ]
+  },
+  {
+   "id": "vaditv-ebailkokul",
+   "type": "tv",
+   "name": "TRT EBA İlkokul",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebailkokul.png",
+   "posterShape": "square",
+   "genres": [
+    "Eğitim"
+   ]
+  },
+  {
+   "id": "vaditv-ebaortaokul",
+   "type": "tv",
+   "name": "TRT EBA Ortaokul",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebaortaokul.png",
+   "posterShape": "square",
+   "genres": [
+    "Eğitim"
+   ]
+  },
+  {
+   "id": "vaditv-ebalise",
+   "type": "tv",
+   "name": "TRT EBA Lise",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebalise.png",
+   "posterShape": "square",
+   "genres": [
+    "Eğitim"
+   ]
+  }
+ ]
+}

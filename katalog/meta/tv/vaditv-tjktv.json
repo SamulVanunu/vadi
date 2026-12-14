@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-tjktv",
+  "type": "tv",
+  "name": "TJK TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tjktv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tjktv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tjktv.png",
+  "genres": [
+   "Spor"
+  ],
+  "description": "TJK TV canlı yayın"
+ }
+}

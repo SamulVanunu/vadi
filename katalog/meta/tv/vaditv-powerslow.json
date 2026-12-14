@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-powerslow",
+  "type": "tv",
+  "name": "Power Türk Slow",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerslow.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerslow.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powerslow.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Power Türk Slow canlı yayın"
+ }
+}

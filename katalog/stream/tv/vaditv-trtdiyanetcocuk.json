@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "TRT Diyanet Çocuk · Canlı",
+   "url": "https://tv-trtdiyanetcocuk.medya.trt.com.tr/master.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-ekoturk",
+  "type": "tv",
+  "name": "Ekotürk",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ekoturk.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ekoturk.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ekoturk.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "Ekotürk canlı yayın"
+ }
+}

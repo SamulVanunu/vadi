@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-trt3",
+  "type": "tv",
+  "name": "TRT 3",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt3.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt3.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt3.png",
+  "genres": [
+   "Belgesel"
+  ],
+  "description": "TRT 3 canlı yayın"
+ }
+}

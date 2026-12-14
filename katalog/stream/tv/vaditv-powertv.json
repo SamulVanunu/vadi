@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "Power TV · Canlı",
+   "url": "https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

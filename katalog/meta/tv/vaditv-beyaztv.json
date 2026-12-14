@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-beyaztv",
+  "type": "tv",
+  "name": "Beyaz TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/beyaztv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/beyaztv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/beyaztv.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "Beyaz TV canlı yayın"
+ }
+}

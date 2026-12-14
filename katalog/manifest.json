@@ -1,0 +1,56 @@
+{
+ "id": "com.samulvanunu.vadi.katalog",
+ "version": "1.0.0",
+ "name": "Vadi Katalog",
+ "description": "Türk TV kanallarının dizileri ve canlı yayınları. Dizilerin bölümleri Vadi eklentisinden oynar.",
+ "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/vadi.png",
+ "resources": [
+  "catalog",
+  "meta",
+  "stream"
+ ],
+ "types": [
+  "tv",
+  "series"
+ ],
+ "idPrefixes": [
+  "vaditv-"
+ ],
+ "catalogs": [
+  {
+   "type": "tv",
+   "id": "vadi-canli",
+   "name": "Canlı TV",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Ulusal",
+      "Haber",
+      "Spor",
+      "Çocuk",
+      "Belgesel",
+      "Müzik",
+      "Dini",
+      "Eğitim"
+     ]
+    }
+   ],
+   "genres": [
+    "Ulusal",
+    "Haber",
+    "Spor",
+    "Çocuk",
+    "Belgesel",
+    "Müzik",
+    "Dini",
+    "Eğitim"
+   ]
+  }
+ ],
+ "behaviorHints": {
+  "configurable": false,
+  "configurationRequired": false
+ }
+}

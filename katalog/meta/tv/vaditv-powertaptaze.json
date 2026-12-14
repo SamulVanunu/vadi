@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-powertaptaze",
+  "type": "tv",
+  "name": "Power Türk Taptaze",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powertaptaze.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powertaptaze.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/powertaptaze.png",
+  "genres": [
+   "Müzik"
+  ],
+  "description": "Power Türk Taptaze canlı yayın"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "TBMM TV · Canlı",
+   "url": "https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

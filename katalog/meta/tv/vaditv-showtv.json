@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-showtv",
+  "type": "tv",
+  "name": "Show TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/showtv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/showtv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/showtv.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "Show TV canlı yayın"
+ }
+}

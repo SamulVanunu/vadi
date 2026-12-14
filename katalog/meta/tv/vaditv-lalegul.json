@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-lalegul",
+  "type": "tv",
+  "name": "Lalegül TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/lalegul.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/lalegul.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/lalegul.png",
+  "genres": [
+   "Dini"
+  ],
+  "description": "Lalegül TV canlı yayın"
+ }
+}

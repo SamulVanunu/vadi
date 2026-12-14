@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-tbmmtv",
+  "type": "tv",
+  "name": "TBMM TV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tbmmtv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tbmmtv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/tbmmtv.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "TBMM TV canlı yayın"
+ }
+}

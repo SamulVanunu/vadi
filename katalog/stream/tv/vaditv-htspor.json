@@ -1,0 +1,12 @@
+{
+ "streams": [
+  {
+   "name": "Vadi",
+   "title": "HT Spor · Canlı",
+   "url": "https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web",
+   "behaviorHints": {
+    "notWebReady": true
+   }
+  }
+ ]
+}

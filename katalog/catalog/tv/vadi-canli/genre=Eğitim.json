@@ -1,0 +1,34 @@
+{
+ "metas": [
+  {
+   "id": "vaditv-ebailkokul",
+   "type": "tv",
+   "name": "TRT EBA İlkokul",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebailkokul.png",
+   "posterShape": "square",
+   "genres": [
+    "Eğitim"
+   ]
+  },
+  {
+   "id": "vaditv-ebaortaokul",
+   "type": "tv",
+   "name": "TRT EBA Ortaokul",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebaortaokul.png",
+   "posterShape": "square",
+   "genres": [
+    "Eğitim"
+   ]
+  },
+  {
+   "id": "vaditv-ebalise",
+   "type": "tv",
+   "name": "TRT EBA Lise",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebalise.png",
+   "posterShape": "square",
+   "genres": [
+    "Eğitim"
+   ]
+  }
+ ]
+}

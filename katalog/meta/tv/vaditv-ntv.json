@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-ntv",
+  "type": "tv",
+  "name": "NTV",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ntv.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ntv.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ntv.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "NTV canlı yayın"
+ }
+}

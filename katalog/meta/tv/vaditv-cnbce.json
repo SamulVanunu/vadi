@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-cnbce",
+  "type": "tv",
+  "name": "CNBC-e",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/cnbce.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/cnbce.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/cnbce.png",
+  "genres": [
+   "Haber"
+  ],
+  "description": "CNBC-e canlı yayın"
+ }
+}

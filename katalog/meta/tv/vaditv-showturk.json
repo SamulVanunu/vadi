@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-showturk",
+  "type": "tv",
+  "name": "Show Türk",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/showturk.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/showturk.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/showturk.png",
+  "genres": [
+   "Ulusal"
+  ],
+  "description": "Show Türk canlı yayın"
+ }
+}

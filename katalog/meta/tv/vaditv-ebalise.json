@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-ebalise",
+  "type": "tv",
+  "name": "TRT EBA Lise",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebalise.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebalise.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/ebalise.png",
+  "genres": [
+   "Eğitim"
+  ],
+  "description": "TRT EBA Lise canlı yayın"
+ }
+}

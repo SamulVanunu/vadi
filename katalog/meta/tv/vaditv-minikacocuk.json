@@ -1,0 +1,15 @@
+{
+ "meta": {
+  "id": "vaditv-minikacocuk",
+  "type": "tv",
+  "name": "Minika Çocuk",
+  "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikacocuk.png",
+  "posterShape": "square",
+  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikacocuk.png",
+  "background": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikacocuk.png",
+  "genres": [
+   "Çocuk"
+  ],
+  "description": "Minika Çocuk canlı yayın"
+ }
+}
