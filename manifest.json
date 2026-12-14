@@ -1,13 +1,13 @@
 {
   "name": "Türkçe Kaynaklar",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "description": "Türkçe ve Türkçe dışı (İngilizce/çok dilli) film ve dizi kaynakları",
   "scrapers": [
     {
       "id": "turkce",
       "name": "Türkçe Kaynaklar",
       "description": "Türkçe film/dizi kaynakları (142 site)",
-      "version": "0.26.0",
+      "version": "0.27.0",
       "author": "SamulVanunu",
       "supportedTypes": [
         "movie",
@@ -29,7 +29,7 @@
       "id": "global",
       "name": "Global Kaynaklar",
       "description": "Türkçe dışı film/dizi kaynakları (Hint indirme siteleri, Einthusan, Hintçe dublaj çizgi/anime, İngilizce/çok dilli HLS, kamu malı filmler) + OpenSubtitles altyazı",
-      "version": "0.20.0",
+      "version": "0.21.0",
       "author": "SamulVanunu",
       "supportedTypes": [
         "movie",

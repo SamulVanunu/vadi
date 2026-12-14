@@ -657,7 +657,8 @@ var DEFAULT_CONFIG = {
     dizipalhub: { enabled: true, priority: 164, domains: ['https://ddizipal.biz'] },
     asyalog: { enabled: true, priority: 165, domains: ['https://asyalog.co'] },
     cizgidizinet: { enabled: true, priority: 166, domains: ['https://www.cizgidizi.net'] },
-    wfilmizle: { enabled: true, priority: 167, domains: ['https://wfilmizle.click', 'https://wfilmizle.pro'] }
+    wfilmizle: { enabled: true, priority: 167, domains: ['https://wfilmizle.click', 'https://wfilmizle.pro'] },
+    tranimaci: { enabled: true, priority: 168, domains: ['https://tranimaci.com'], player: ['https://api.animeuzayi.com'] }
   }
 };
 
@@ -13076,6 +13077,102 @@ var wfilmizle = {
 
 ADAPTERS.push(wfilmizle);
 
+// ===== Parti 16: TRanimaci (derlenmiş Cloudstream eklentisinden) =====
+
+// ---- TRanimaci: /arama?q= → anime sayfası → bölüm (/video/) → RSC'deki animeId/numara/sourcesNonce → /api/video/episode-data → kaynaklar + aynalar ----
+
+var tranimaci = {
+  id: 'tranimaci',
+  name: 'TRanimaci',
+  types: ['tv', 'movie'],
+
+  async run(ctx, req) {
+    if (!animeAllowed(req, 'anime')) return [];
+    var isTv = siteTv(req);
+    var info = await animeInfo(ctx, req);
+    var ep = isTv ? (parseInt(req.episode, 10) || 1) : 1;
+    var se = parseInt(req.season, 10) || 1;
+    var api = (sourceList(ctx.config, 'tranimaci', 'player')[0] || 'https://api.animeuzayi.com').replace(/\/+$/, '');
+    var bases = siteBases(ctx, 'tranimaci');
+    for (var b = 0; b < bases.length; b += 1) {
+      var base = bases[b];
+      var hit = null;
+      for (var q = 0; q < info.queries.length && q < 3 && !hit; q += 1) {
+        var sr = await ctx.http.get(base + '/arama?q=' + encodeURIComponent(info.queries[q]), { headers: hfcHeaders(base + '/') });
+        var cards = [];
+        var ar = /<a\b[^>]*href="([^"]*\/anime\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+        var am;
+        while ((am = ar.exec(String(sr && sr.text || '')))) {
+          var t = decodeEntities(((/<h[23][^>]*>([\s\S]*?)<\/h[23]>/i.exec(am[2]) || [])[1] || (/\btitle="([^"]+)"/.exec(am[0]) || [])[1] || (/<img\b[^>]*\balt="([^"]+)"/i.exec(am[2]) || [])[1] || '').replace(/<[^>]+>/g, '')).trim();
+          var u = urlJoin(base + '/', decodeEntities(am[1]));
+          if (t && !cards.some(function (c) { return c.url === u; })) cards.push({ url: u, title: t });
+        }
+        hit = pickNamed(cards, function (c) { return [c.title]; }, info.queries, 0.85);
+      }
+      if (!hit) continue;
+      var ap = await ctx.http.get(hit.url, { headers: hfcHeaders(base + '/') });
+      var epUrl = null;
+      var want = isTv && se > 1 && info.absEp ? [ep, info.absEp] : [ep];
+      var lr = /<a\b[^>]*href="([^"]*\/video\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi;
+      var lm;
+      var cands = [];
+      while ((lm = lr.exec(String(ap && ap.text || '')))) {
+        var link = urlJoin(base + '/', decodeEntities(lm[1]));
+        var label = decodeEntities(((/\btitle="([^"]+)"/.exec(lm[0]) || [])[1] || '') + ' ' + lm[2].replace(/<[^>]+>/g, ' '));
+        var n = parseInt((/(\d+)\s*\.?\s*[Bb]ölüm/.exec(label) || /-(\d+)-bolum/.exec(link) || [])[1] || '0', 10);
+        if (n) cands.push({ n: n, url: link });
+      }
+      for (var w = 0; w < want.length && !epUrl; w += 1) {
+        var c = cands.filter(function (x) { return x.n === want[w]; })[0];
+        if (c) epUrl = c.url;
+      }
+      if (!epUrl) continue;
+      var er = await ctx.http.get(epUrl, { headers: hfcHeaders(hit.url) });
+      var eh = String(er && er.text || '');
+      var nonce = (/sourcesNonce\\?":\\?"([^"\\]+)/.exec(eh) || [])[1];
+      var animeId = (/\\?"animeId\\?":\s*(\d+)/.exec(eh) || [])[1];
+      var number = (/\\?"number\\?":\s*(\d+)/.exec(eh) || [])[1] || (/-(\d+)-bolum/.exec(epUrl) || [])[1];
+      var out = [];
+      var hdr = { 'User-Agent': DEFAULT_UA, Referer: base + '/' };
+      var mirrors = [];
+      if (nonce && animeId && number) {
+        var dj = jsonOr((await ctx.http.get(base + '/api/video/episode-data/' + animeId + '?episode=' + number + '&n=' + encodeURIComponent(nonce), { headers: { 'User-Agent': DEFAULT_UA, Referer: epUrl, Accept: 'application/json' } }) || {}).text, null);
+        var act = dj && dj.activeEpisode;
+        (act && act.videoSources || []).forEach(function (v) {
+          var u = typeof v === 'string' ? v : (v && (v.url || v.src || v.file));
+          if (u) mirrors.push({ url: urlJoin(base + '/', u), name: (v && v.name) || 'Kaynak' });
+        });
+        (act && act.mirrors || []).forEach(function (m) { if (m && m.embedUrl) mirrors.push({ url: urlJoin(base + '/', m.embedUrl), name: m.name || m.label || 'Ayna' }); });
+      }
+      pageEmbeds(eh, epUrl).forEach(function (u) { mirrors.push({ url: u, name: '' }); });
+      var seen = {};
+      mirrors = mirrors.filter(function (m) { if (seen[m.url]) return false; seen[m.url] = 1; return true; });
+      for (var i = 0; i < mirrors.length && i < 6; i += 1) {
+        var mu = mirrors[i].url;
+        if (/\.m3u8(\?|$)/i.test(mu)) { out = out.concat(await hlsStream(ctx, mu, hdr, { site: 'TRanimaci', audio: 'Türkçe Altyazılı' })); continue; }
+        if (/\.mp4(\?|$)/i.test(mu)) { out.push(fileStream(mu, hdr, { site: 'TRanimaci', audio: 'Türkçe Altyazılı' })); continue; }
+        if (mu.indexOf(api) === 0) {
+          var pr = await ctx.http.get(mu, { headers: hfcHeaders(base + '/') });
+          var ph = String(pr && pr.text || '');
+          var arr = jsonOr((/video_source\s*=\s*`(\[[\s\S]*?\])`/.exec(ph) || [])[1], null) || jsonOr(String((/const\s+sources\s*=\s*(\[[\s\S]*?\])\s*;/.exec(ph) || [])[1] || '').replace(/([{,]\s*)(\w+)\s*:/g, '$1"$2":').replace(/'/g, '"'), null) || [];
+          (Array.isArray(arr) ? arr : []).forEach(function (s) {
+            if (!s || !s.src) return;
+            var su = /^https?:/.test(s.src) ? s.src : api + s.src;
+            out.push(buildStream({ site: 'TRanimaci', url: su, quality: (parseInt(s.size, 10) || 720) + 'p', audio: 'Türkçe Altyazılı', headers: { 'User-Agent': DEFAULT_UA, Referer: api + '/' }, kind: /\.m3u8/.test(su) ? 'hls' : 'mp4' }));
+          });
+          continue;
+        }
+        out = out.concat(await resolveEmbed(ctx, mu, { site: 'TRanimaci', referer: base + '/', audio: 'Türkçe Altyazılı' }));
+      }
+      out = dedupeStreams(out);
+      if (out.length) return out;
+    }
+    return [];
+  }
+};
+
+ADAPTERS.push(tranimaci);
+
 module.exports = {
   getStreams,
   adapters: ADAPTERS,
@@ -13205,6 +13302,7 @@ module.exports = {
     asyalog: asyalog,
     cizgidizinet: cizgidizinet,
     wfilmizle: wfilmizle,
+    tranimaci: tranimaci,
     parseEmbedPage: parseEmbedPage,
     resolveEmbed: resolveEmbed,
     vidrameFind: vidrameFind,

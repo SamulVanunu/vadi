@@ -1230,6 +1230,16 @@
         "https://wfilmizle.click",
         "https://wfilmizle.pro"
       ]
+    },
+    "tranimaci": {
+      "enabled": true,
+      "priority": 168,
+      "domains": [
+        "https://tranimaci.com"
+      ],
+      "player": [
+        "https://api.animeuzayi.com"
+      ]
     }
   }
 }

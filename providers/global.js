@@ -425,6 +425,7 @@ var DEFAULT_CONFIG = {
     lmscript: { enabled: true, priority: 61, domains: ['https://lmscript.xyz'] },
     zenkaii: { enabled: true, priority: 62, player: ['https://flixcloud.cc'], domains: ['https://zenkaii.pages.dev'] },
     documentaryarea: { enabled: true, priority: 63, domains: ['https://www.documentaryarea.com'] },
+    animeav1: { enabled: true, priority: 64, domains: ['https://animeav1.com'] },
     opensubtitles: { enabled: true, priority: 100, domains: ['https://opensubtitles-v3.strem.io'] }
   }
 };
@@ -4834,7 +4835,7 @@ async function gAnilist(ctx, req) {
         if (ca && ct && (ca.indexOf(ct) !== -1 || ct.indexOf(ca) !== -1)) { ep = j + 1; break; }
       }
     }
-    req._al = { alId: a.id, episode: ep, title: (a.title && (a.title.english || a.title.romaji)) || d.title };
+    req._al = { alId: a.id, episode: ep, title: (a.title && (a.title.english || a.title.romaji)) || d.title, names: [a.title && a.title.english, a.title && a.title.romaji].filter(Boolean) };
     return req._al;
   }
   return null;
@@ -6388,6 +6389,72 @@ var documentaryarea = {
 
 ADAPTERS.push(documentaryarea);
 
+// ---- AnimeAV1 (İspanyolca anime): AniList başlığıyla /catalogo?search= → /media/<slug>/<bölüm> → embeds{SUB,DUB} → Zilla HLS / UPNS (vidstack) / Mp4Upload ----
+
+async function animeav1Run(ctx, req) {
+  var base = gFirstBase(ctx, 'animeav1');
+  if (!base || !req.details || !gAnim(req)) return [];
+  var al = await gAnilist(ctx, req);
+  if (!al) return [];
+  var d = req.details;
+  var wanted = (al.names || []).concat([al.title, d.originalTitle, d.title]).filter(Boolean).map(gNorm).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+  var slug = null;
+  var qs = (al.names || []).concat([al.title, d.originalTitle]).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 3);
+  for (var q = 0; q < qs.length && !slug; q += 1) {
+    var sr = await gGet(ctx, base + '/catalogo?search=' + encodeURIComponent(qs[q]), { referer: base + '/' });
+    var re = /<article\b[\s\S]*?<\/article>/gi;
+    var m;
+    while (!slug && (m = re.exec(String(sr && sr.text || '')))) {
+      var t = gNorm(decodeEntities(stripTags((/<h3[^>]*>([\s\S]*?)<\/h3>/i.exec(m[0]) || [])[1] || '')));
+      var h = (/href="(?:https?:\/\/[^/"]+)?\/media\/([a-z0-9-]+)"/i.exec(m[0]) || [])[1];
+      if (h && wanted.indexOf(t) !== -1) slug = h;
+    }
+  }
+  if (!slug) return [];
+  var pr = await gGet(ctx, base + '/media/' + slug + '/' + al.episode, { referer: base + '/media/' + slug });
+  var html = String(pr && pr.text || '');
+  if (html.indexOf('embeds:') === -1) return [];
+  var block = html.slice(html.indexOf('embeds:{') + 8);
+  block = block.slice(0, block.indexOf('},downloads') === -1 ? 4000 : block.indexOf('},downloads'));
+  var jobs = [];
+  ['SUB', 'DUB'].forEach(function (lang) {
+    var at = block.indexOf(lang + ':[');
+    if (at === -1) return;
+    var seg = block.slice(at + lang.length + 2);
+    seg = seg.slice(0, seg.indexOf(']'));
+    var sre = /server:"([^"]+)",url:"([^"]+)"/g;
+    var sm;
+    while ((sm = sre.exec(seg))) jobs.push({ server: sm[1], url: sm[2].replace(/\\u002F/gi, '/'), lang: lang });
+  });
+  var got = await gMapLimit(jobs.slice(0, 8), 3, async function (j) {
+    var label = j.server + ' · ' + (j.lang === 'DUB' ? 'Español (Doblaje)' : 'Japonés · Sub Español');
+    if (/zilla-networks/i.test(j.url)) {
+      var zp = await gGet(ctx, j.url, { referer: base + '/' });
+      var fm = /file:\s*["']([^"']+\.m3u8[^"']*)["']/.exec(zp && zp.text || '');
+      var u = fm ? fm[1] : j.url.replace('/play/', '/m3u8/');
+      return gStream('AnimeAV1', u, { server: label, quality: '1080p', kind: 'hls', headers: { Referer: gOrigin(j.url) + '/', 'User-Agent': G_UA }, language: 'es' });
+    }
+    if (/uns\.bio|\/#/i.test(j.url)) {
+      var vs = await gVidstack(ctx, j.url);
+      return vs ? gStream('AnimeAV1', vs.url, { server: label, quality: '1080p', kind: 'hls', headers: vs.headers, subtitles: vs.subtitles, language: 'es' }) : null;
+    }
+    if (/mp4upload\.com/i.test(j.url)) {
+      var mp = await gGet(ctx, j.url, { referer: base + '/' });
+      var sm2 = /src:\s*["'](https?:\/\/[^"']+\.mp4[^"']*)["']/.exec(mp && mp.text || '');
+      return sm2 ? gStream('AnimeAV1', sm2[1], { server: label, quality: '720p', kind: 'mp4', headers: { Referer: 'https://www.mp4upload.com/', 'User-Agent': G_UA }, language: 'es' }) : null;
+    }
+    return null;
+  });
+  return got.filter(Boolean);
+}
+
+var animeav1 = {
+  id: 'animeav1', name: 'AnimeAV1', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(25000, animeav1Run(ctx, req), []); }
+};
+
+ADAPTERS.push(animeav1);
+
 module.exports = {
   getStreams,
   // test kancaları
@@ -6467,6 +6534,7 @@ module.exports = {
     lmscript: lmscript,
     zenkaii: zenkaii,
     documentaryarea: documentaryarea,
+    animeav1: animeav1,
     g: G_TEST
   }
 };
