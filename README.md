@@ -22,10 +22,10 @@ DiziDad, DiziCan, DiziFon, DiziKutusu, Dizirella, Dizilab, TrDiziIzle, ZDizi, Di
 WebDramaTurkey, KoreanTurk, DiziKorea, AsyaFanatikleri, AsyaDizi, AsyaDizileriIzle, AsyaMax,
 AsyaFilmizle, BirAsyaDizi, AsyaAnimeleri, AsyaWatch, Sinemakolik, DiziPal, SelcukFlix,
 DiziRoll, Dizist, 720pIzle, SezonlukDizi, FilmEkseni, FullHDFilm, TvDiziler, DiziBoxIzle,
-UltraFilmizle, SiyahFilmizle, Dizi75, Dizi78, FilmizleHub, StreamCore, JPVid, Arc018, HDFilm (hdfilm.us), 666Film, SuperFilmizle, TavsiyeFilmizle, SinemaTV, DiziWatch, SuperFilmGeldi, UğurFilm, DiziPalHub, Wfilmizle.
+UltraFilmizle, SiyahFilmizle, Dizi75, Dizi78, FilmizleHub, StreamCore, JPVid, Arc018, HDFilm (hdfilm.us), 666Film, SuperFilmizle, TavsiyeFilmizle, SinemaTV, DiziWatch, SuperFilmGeldi, UğurFilm, DiziPalHub, DiziPal Orjinal, 4KFilmİzlesene, Wfilmizle.
 
 Kore/Asya ve diğer diziler: Sinemetrik, FilmizleCH, HDKore, DramaDizilerim, DramaDünyam,
-DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi, DiziAsia, AsyaLog, Shortizle, TürkçeDizi,
+DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi, DiziAsia, DiziAsya, AsyaLog, Shortizle, TürkçeDizi,
 FilmizleHell, YeşilçamTV, Film Mirasım (Kültür Bakanlığı arşivi), BelgeselX, YouTube (resmi
 kanallardaki tam bölüm / tek parça filmler), DiziGecesi (Filemoon oynatıcısı), RecTV, İnat TV ve SineWix
 (uygulama arayüzleri).

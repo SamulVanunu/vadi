@@ -126,6 +126,7 @@
       "enabled": true,
       "priority": 15,
       "domains": [
+        "https://ybncidizi.com",
         "https://yabancidizi.news"
       ],
       "player": [
@@ -1239,6 +1240,30 @@
       ],
       "player": [
         "https://api.animeuzayi.com"
+      ]
+    },
+    "dizipalorjinal": {
+      "enabled": true,
+      "priority": 169,
+      "domains": [
+        "https://dizipalorjinal20.com"
+      ]
+    },
+    "diziasya": {
+      "enabled": true,
+      "priority": 170,
+      "domains": [
+        "https://diziasya.com"
+      ],
+      "api": [
+        "https://api.diziasya.com/v2"
+      ]
+    },
+    "filmizlesene4k": {
+      "enabled": true,
+      "priority": 171,
+      "domains": [
+        "https://www.4kfilmizlesene.us"
       ]
     }
   }
