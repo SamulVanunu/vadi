@@ -394,7 +394,7 @@ var DEFAULT_CONFIG = {
     cinecat: { enabled: true, priority: 30, domains: ['https://cinecat.eu'] },
     movies2watch: { enabled: true, priority: 31, domains: ['https://movies2watch.watch'] },
     flixnetwork: { enabled: true, priority: 32, domains: ['https://flixnetwork.is'] },
-    vidcloud: { enabled: true, priority: 33, regions: ['miami', 'boise', 'seattle', 'atlanta', 'phoenix', 'portland'], domains: ['https://api.wecollege.net'] },
+    vidcloud: { enabled: true, priority: 33, regions: ['miami', 'boise', 'seattle', 'atlanta', 'phoenix', 'portland', 'dallas'], domains: ['https://api.wecollege.net', 'https://api.speedracelight.com'] },
     netmirror: { enabled: true, priority: 34, domains: ['https://tv.imgcdn.kim/newtv/'] },
     vidrock: { enabled: true, priority: 35, domains: ['https://vidrock.net'] },
     vidlink: { enabled: true, priority: 36, decrypt: ['https://enc-dec.app/api'], domains: ['https://vidlink.pro'] },
@@ -422,6 +422,7 @@ var DEFAULT_CONFIG = {
     waploaded: { enabled: true, priority: 58, tvDomains: ['https://shows.waploaded.com'], domains: ['https://films.waploaded.com'] },
     purstream: { enabled: true, priority: 59, player: ['https://purstream.club'], domains: ['https://api.purstream.club/api/v1'] },
     rarefilmm: { enabled: true, priority: 60, player: ['https://ok.ru'], domains: ['https://rarefilmm.com'] },
+    lmscript: { enabled: true, priority: 61, domains: ['https://lmscript.xyz'] },
     opensubtitles: { enabled: true, priority: 100, domains: ['https://opensubtitles-v3.strem.io'] }
   }
 };
@@ -4337,7 +4338,14 @@ function vcDecrypt(ct, seed, mediaId) {
 async function vcRun(ctx, req) {
   var bases = candidates(ctx.config, 'vidcloud');
   if (!bases.length || !req.details) return [];
-  var api = bases[0].replace(/\/$/, '');
+  for (var bi = 0; bi < bases.length; bi += 1) {
+    var got = await vcFrom(ctx, req, bases[bi].replace(/\/$/, ''));
+    if (got.length) return got;
+  }
+  return [];
+}
+
+async function vcFrom(ctx, req, api) {
   var d = req.details;
   var tv = gIsTv(req);
   var se = gSE(req);
@@ -4345,7 +4353,7 @@ async function vcRun(ctx, req) {
   var hdr = { 'User-Agent': G_UA, Accept: '*/*', Referer: 'https://www.vidy.st/' };
   var sj = gJson(await ctx.http.get(api + '/seed?mediaId=' + mid, { headers: hdr }));
   if (!sj || !sj.seed) return [];
-  var regions = (ctx.config.sources.vidcloud || {}).regions || ['miami', 'boise', 'seattle', 'atlanta', 'phoenix', 'portland'];
+  var regions = (ctx.config.sources.vidcloud || {}).regions || ['miami', 'boise', 'seattle', 'atlanta', 'phoenix', 'portland', 'dallas'];
   var q = 'title=' + encodeURIComponent(d.title) + '&mediaType=' + (tv ? 'tv' : 'movie') + '&year=' + encodeURIComponent(d.year || '') +
     '&totalSeasons=' + (tv ? Math.max(se.s, d.seasons || 1) : 1) + '&episodeId=' + (tv ? se.e : 1) + '&seasonId=' + (tv ? se.s : 1) +
     '&tmdbId=' + mid + '&imdbId=' + encodeURIComponent(d.imdbId || '') + '&enc=2&seed=' + encodeURIComponent(sj.seed);
@@ -6222,6 +6230,76 @@ var rarefilmm = {
 
 ADAPTERS.push(fzmovies, fztvseries, waploaded, purstream, rarefilmm);
 
+// ---- Global parti 8: LMScript (film/dizi API; IMDb/TMDB kimliği doğrulanır) ----
+
+async function lmscriptRun(ctx, req) {
+  var base = gFirstBase(ctx, 'lmscript');
+  if (!base || !req.details) return [];
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var imdbNum = String(d.imdbId || '').replace(/^(?:tt)?0*/i, '');
+  var tmdb = /^\d+$/.test(String(req.tmdbId)) ? Number(req.tmdbId) : 0;
+  if (!imdbNum && !tmdb) return [];
+  var queries = [];
+  [d.originalTitle, d.title].sort(function (a, b) { return (/[çğıöşüÇĞİÖŞÜ]/.test(a || '') ? 1 : 0) - (/[çğıöşüÇĞİÖŞÜ]/.test(b || '') ? 1 : 0); }).forEach(function (t) {
+    t = String(t || '').trim();
+    if (t && queries.indexOf(t) === -1) queries.push(t);
+  });
+  if (d.imdbId && queries.indexOf(d.imdbId) === -1) queries.push(d.imdbId);
+  var hdr = { 'User-Agent': G_UA, Accept: 'application/json, text/plain, */*' };
+  var same = function (item, tmdbField) {
+    var im = !!imdbNum && !!item.imdb_id && String(item.imdb_id).replace(/^(?:tt)?0*/i, '') === imdbNum;
+    var tm = !!tmdb && !!item[tmdbField] && Number(item[tmdbField]) === tmdb;
+    if ((imdbNum && item.imdb_id && !im) || (tmdb && item[tmdbField] && !tm)) return false;
+    return im || tm;
+  };
+  var streams = null;
+  var rel = '';
+  var size = 0;
+  for (var q = 0; q < queries.length && !streams; q += 1) {
+    var url = tv
+      ? base + '/v1/shows?filters[q]=' + encodeURIComponent(queries[q]) + '&fields=id_show,title,imdb_id,tmdb_id,episodes.season,episodes.episode,episodes.streams&expand=episodes.streams'
+      : base + '/v1/movies?filters[q]=' + encodeURIComponent(queries[q]) + '&fields=id_movie,title,imdb_id,tmdb_prefix,rel_title,rel_size_bytes&expand=streams';
+    var j = gJson(await ctx.http.get(url, { headers: hdr, timeoutMs: 10000 }));
+    var item = ((j && Array.isArray(j.items)) ? j.items : []).filter(function (x) { return x && same(x, tv ? 'tmdb_id' : 'tmdb_prefix'); })[0];
+    if (!item) continue;
+    if (tv) {
+      var e = (item.episodes || []).filter(function (x) { return Number(x.season) === se.s && Number(x.episode) === se.e; })[0];
+      if (!e || !e.streams || typeof e.streams !== 'object') return [];
+      streams = e.streams;
+    } else {
+      if (!item.streams || typeof item.streams !== 'object') return [];
+      streams = item.streams;
+      rel = String(item.rel_title || '');
+      size = Number(item.rel_size_bytes) || 0;
+    }
+  }
+  if (!streams) return [];
+  var order = ['1080p', '720p', '480p'];
+  var keys = Object.keys(streams).sort(function (a, b) {
+    var ia = order.indexOf(a.toLowerCase());
+    var ib = order.indexOf(b.toLowerCase());
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return b.localeCompare(a);
+  });
+  var sizeLabel = size > 0 ? (size >= 1073741824 ? (size / 1073741824).toFixed(2) + ' GB' : Math.round(size / 1048576) + ' MB') : '';
+  return keys.map(function (k) {
+    var u = String(streams[k] || '').trim();
+    if (!/^https?:/.test(u)) return null;
+    return gStream('LMScript', u, { file: rel, size: sizeLabel, quality: gQuality(/p$/i.test(k) ? k : k + 'p', '1080p'), kind: 'hls', headers: { 'User-Agent': G_UA } });
+  }).filter(Boolean);
+}
+
+var lmscript = {
+  id: 'lmscript', name: 'LMScript', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(20000, lmscriptRun(ctx, req), []); }
+};
+
+ADAPTERS.push(lmscript);
+
 module.exports = {
   getStreams,
   // test kancaları
@@ -6298,6 +6376,7 @@ module.exports = {
     waploaded: waploaded,
     purstream: purstream,
     rarefilmm: rarefilmm,
+    lmscript: lmscript,
     g: G_TEST
   }
 };

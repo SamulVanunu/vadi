@@ -1040,6 +1040,55 @@
         "sprbox.top",
         "dizilabmedia.top"
       ]
+    },
+    "siyahfilmizle": {
+      "enabled": true,
+      "priority": 143,
+      "domains": [
+        "https://siyahfilmizle.vip"
+      ]
+    },
+    "dizi75": {
+      "enabled": true,
+      "priority": 144,
+      "domains": [
+        "https://dizi75.life"
+      ]
+    },
+    "filmizlehub": {
+      "enabled": true,
+      "priority": 145,
+      "domains": [
+        "https://filmizlehub.live"
+      ]
+    },
+    "streamcore": {
+      "enabled": true,
+      "priority": 146,
+      "domains": [
+        "https://streamcorecdn.com"
+      ]
+    },
+    "jpvid": {
+      "enabled": true,
+      "priority": 147,
+      "domains": [
+        "https://japierdolevid.com"
+      ]
+    },
+    "arc018": {
+      "enabled": true,
+      "priority": 148,
+      "domains": [
+        "https://arc018.stream"
+      ]
+    },
+    "animom": {
+      "enabled": true,
+      "priority": 149,
+      "domains": [
+        "https://animom.org"
+      ]
     }
   }
 }
