@@ -55,6 +55,8 @@ dillerdeki yapımlarda aranır).
 Hintçe dublajlı çizgi film ve anime: ToonStream, PureToons, AnimeSalt (Abyss oynatıcısı
 eklentinin içinde çözülür), LS2AllAnimes, TopCartoons (yalnız animasyonlarda aranır).
 
+Yayın API'leri (İngilizce/çok dilli HLS, 4K'ya kadar): Castle, MovieBox (çok dilli ses, DASH, Türkçe altyazı), DahmerMovies, VidFast, VidCore, VidUp, Hexa, Xpass, Velarium (iş kanıtı eklentide çözülür), BingeBang, CineCat, Watch2Movies, FlixNetwork. VidFast/VidCore/Velarium akışlarına Türkçe ve İngilizce altyazı eklenir.
+
 Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 
 ## Kurulum
