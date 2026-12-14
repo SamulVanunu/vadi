@@ -1,0 +1,44 @@
+{
+ "metas": [
+  {
+   "id": "tt34807505",
+   "type": "series",
+   "name": "Kuma",
+   "poster": "https://images.metahub.space/poster/medium/tt34807505/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt34623077",
+   "type": "series",
+   "name": "Bir Yemin Ettim",
+   "poster": "https://images.metahub.space/poster/medium/tt34623077/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2025"
+  },
+  {
+   "id": "tt27123253",
+   "type": "series",
+   "name": "Fedakar",
+   "poster": "https://images.metahub.space/poster/medium/tt27123253/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt12562262",
+   "type": "series",
+   "name": "Emanet",
+   "poster": "https://images.metahub.space/poster/medium/tt12562262/img",
+   "posterShape": "poster",
+   "releaseInfo": "2020–2025"
+  },
+  {
+   "id": "tt9826628",
+   "type": "series",
+   "name": "Yemin",
+   "poster": "https://images.metahub.space/poster/medium/tt9826628/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–"
+  }
+ ]
+}

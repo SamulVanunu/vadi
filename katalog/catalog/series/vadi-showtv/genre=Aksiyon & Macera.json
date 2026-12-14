@@ -1,0 +1,50 @@
+{
+ "metas": [
+  {
+   "id": "tt22037042",
+   "type": "series",
+   "name": "Sipahi",
+   "poster": "https://images.metahub.space/poster/medium/tt22037042/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2023"
+  },
+  {
+   "id": "tt14810626",
+   "type": "series",
+   "name": "Üç Kuruş",
+   "poster": "https://images.metahub.space/poster/medium/tt14810626/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–"
+  },
+  {
+   "id": "tt11051886",
+   "type": "series",
+   "name": "Ramo",
+   "poster": "https://images.metahub.space/poster/medium/tt11051886/img",
+   "posterShape": "poster",
+   "releaseInfo": "2020–2021"
+  },
+  {
+   "id": "tt0426672",
+   "type": "series",
+   "name": "Deli Yürek",
+   "poster": "https://images.metahub.space/poster/medium/tt0426672/img",
+   "posterShape": "poster",
+   "releaseInfo": "1998–2002"
+  },
+  {
+   "id": "tt6363268",
+   "type": "series",
+   "name": "Ustura Kemal",
+   "poster": "https://images.metahub.space/poster/medium/tt6363268/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt7372098",
+   "type": "series",
+   "name": "Klavye Delikanlıları",
+   "poster": "https://images.metahub.space/poster/medium/tt7372098/img",
+   "posterShape": "poster"
+  }
+ ]
+}

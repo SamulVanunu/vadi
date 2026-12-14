@@ -1,0 +1,27 @@
+{
+ "metas": [
+  {
+   "id": "tt4343334",
+   "type": "series",
+   "name": "Poyraz Karayel",
+   "poster": "https://images.metahub.space/poster/medium/tt4343334/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2017"
+  },
+  {
+   "id": "tt1784141",
+   "type": "series",
+   "name": "Öyle Bir Geçer Zaman ki",
+   "poster": "https://images.metahub.space/poster/medium/tt1784141/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2013"
+  },
+  {
+   "id": "tt0287285",
+   "type": "series",
+   "name": "Yılan Hikayesi",
+   "poster": "https://images.metahub.space/poster/medium/tt0287285/img",
+   "posterShape": "poster"
+  }
+ ]
+}

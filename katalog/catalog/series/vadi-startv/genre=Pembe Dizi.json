@@ -1,0 +1,36 @@
+{
+ "metas": [
+  {
+   "id": "tt37793706",
+   "type": "series",
+   "name": "Çarpıntı",
+   "poster": "https://images.metahub.space/poster/medium/tt37793706/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt22044970",
+   "type": "series",
+   "name": "Toprak ile Fidan",
+   "poster": "https://images.metahub.space/poster/medium/tt22044970/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2023"
+  },
+  {
+   "id": "tt10850402",
+   "type": "series",
+   "name": "Çocuk",
+   "poster": "https://images.metahub.space/poster/medium/tt10850402/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–2020"
+  },
+  {
+   "id": "tt6091552",
+   "type": "series",
+   "name": "Adını Sen Koy",
+   "poster": "https://images.metahub.space/poster/medium/tt6091552/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2018"
+  }
+ ]
+}

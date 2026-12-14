@@ -1,0 +1,68 @@
+{
+ "metas": [
+  {
+   "id": "tt21764804",
+   "type": "series",
+   "name": "Aile",
+   "poster": "https://images.metahub.space/poster/medium/tt21764804/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2024"
+  },
+  {
+   "id": "tt9114372",
+   "type": "series",
+   "name": "Çarpışma",
+   "poster": "https://images.metahub.space/poster/medium/tt9114372/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2019"
+  },
+  {
+   "id": "tt7431994",
+   "type": "series",
+   "name": "Çukur",
+   "poster": "https://images.metahub.space/poster/medium/tt7431994/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2021"
+  },
+  {
+   "id": "tt6051216",
+   "type": "series",
+   "name": "İçerde",
+   "poster": "https://images.metahub.space/poster/medium/tt6051216/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2017"
+  },
+  {
+   "id": "tt2275071",
+   "type": "series",
+   "name": "Suskunlar",
+   "poster": "https://images.metahub.space/poster/medium/tt2275071/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt1018501",
+   "type": "series",
+   "name": "Kurtlar Vadisi Pusu",
+   "poster": "https://images.metahub.space/poster/medium/tt1018501/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–"
+  },
+  {
+   "id": "tt0499168",
+   "type": "series",
+   "name": "Acı Hayat",
+   "poster": "https://images.metahub.space/poster/medium/tt0499168/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2007"
+  },
+  {
+   "id": "tt0421384",
+   "type": "series",
+   "name": "Kurtlar Vadisi",
+   "poster": "https://images.metahub.space/poster/medium/tt0421384/img",
+   "posterShape": "poster",
+   "releaseInfo": "2003–2005"
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+ "metas": [
+  {
+   "id": "tt43669648",
+   "type": "series",
+   "name": "Güneşin Doğduğu Yer",
+   "poster": "https://images.metahub.space/poster/medium/tt43669648/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt37200664",
+   "type": "series",
+   "name": "Aile Saadeti",
+   "poster": "https://images.metahub.space/poster/medium/tt37200664/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt34663345",
+   "type": "series",
+   "name": "Zembilli",
+   "poster": "https://images.metahub.space/poster/medium/tt34663345/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt35132299",
+   "type": "series",
+   "name": "Kardelenler",
+   "poster": "https://images.metahub.space/poster/medium/tt35132299/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt34787034",
+   "type": "series",
+   "name": "Holding",
+   "poster": "https://images.metahub.space/poster/medium/tt34787034/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2024"
+  },
+  {
+   "id": "tt33265715",
+   "type": "series",
+   "name": "Karadut",
+   "poster": "https://images.metahub.space/poster/medium/tt33265715/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2024"
+  },
+  {
+   "id": "tt21268616",
+   "type": "series",
+   "name": "Ateş Kuşları",
+   "poster": "https://images.metahub.space/poster/medium/tt21268616/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2024"
+  },
+  {
+   "id": "tt28355499",
+   "type": "series",
+   "name": "Safir",
+   "poster": "https://images.metahub.space/poster/medium/tt28355499/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2024"
+  },
+  {
+   "id": "tt22642898",
+   "type": "series",
+   "name": "Kader Oyunları",
+   "poster": "https://images.metahub.space/poster/medium/tt22642898/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt25011148",
+   "type": "series",
+   "name": "Başım Belada",
+   "poster": "https://images.metahub.space/poster/medium/tt25011148/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt28131349",
+   "type": "series",
+   "name": "Üvey Anne",
+   "poster": "https://images.metahub.space/poster/medium/tt28131349/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt21105044",
+   "type": "series",
+   "name": "Bir Küçük Gün Işığı",
+   "poster": "https://images.metahub.space/poster/medium/tt21105044/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2023"
+  },
+  {
+   "id": "tt19496062",
+   "type": "series",
+   "name": "Aldatmak",
+   "poster": "https://images.metahub.space/poster/medium/tt19496062/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2024"
+  },
+  {
+   "id": "tt19410126",
+   "type": "series",
+   "name": "İçimizdeki Ateş",
+   "poster": "https://images.metahub.space/poster/medium/tt19410126/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–"
+  },
+  {
+   "id": "tt14404174",
+   "type": "series",
+   "name": "Kalp Yarası",
+   "poster": "https://images.metahub.space/poster/medium/tt14404174/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2022"
+  },
+  {
+   "id": "tt12496588",
+   "type": "series",
+   "name": "Gençliğim Eyvah",
+   "poster": "https://images.metahub.space/poster/medium/tt12496588/img",
+   "posterShape": "poster",
+   "releaseInfo": "2020–2020"
+  },
+  {
+   "id": "tt8292398",
+   "type": "series",
+   "name": "Kocaman Ailem",
+   "poster": "https://images.metahub.space/poster/medium/tt8292398/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2018"
+  },
+  {
+   "id": "tt9100784",
+   "type": "series",
+   "name": "Seni Kimler Aldı",
+   "poster": "https://images.metahub.space/poster/medium/tt9100784/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2017"
+  },
+  {
+   "id": "tt27301649",
+   "type": "series",
+   "name": "Aile İşi",
+   "poster": "https://images.metahub.space/poster/medium/tt27301649/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2016"
+  },
+  {
+   "id": "tt7586036",
+   "type": "series",
+   "name": "Günebakan",
+   "poster": "https://images.metahub.space/poster/medium/tt7586036/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2015"
+  },
+  {
+   "id": "tt7766148",
+   "type": "series",
+   "name": "Sevdam Alabora",
+   "poster": "https://images.metahub.space/poster/medium/tt7766148/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2015"
+  },
+  {
+   "id": "tt4574508",
+   "type": "series",
+   "name": "Mutlu Ol Yeter",
+   "poster": "https://images.metahub.space/poster/medium/tt4574508/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2015"
+  },
+  {
+   "id": "tt3671754",
+   "type": "series",
+   "name": "Kardeş Payı",
+   "poster": "https://images.metahub.space/poster/medium/tt3671754/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2015"
+  },
+  {
+   "id": "tt9357094",
+   "type": "series",
+   "name": "Ankara'nın Dikmen'i",
+   "poster": "https://images.metahub.space/poster/medium/tt9357094/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2014"
+  },
+  {
+   "id": "tt4095736",
+   "type": "series",
+   "name": "Diğer Yarım",
+   "poster": "https://images.metahub.space/poster/medium/tt4095736/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2014"
+  },
+  {
+   "id": "tt9641346",
+   "type": "series",
+   "name": "Kalp Hırsızı",
+   "poster": "https://images.metahub.space/poster/medium/tt9641346/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2014"
+  },
+  {
+   "id": "tt3707700",
+   "type": "series",
+   "name": "Bugünün Saraylısı",
+   "poster": "https://images.metahub.space/poster/medium/tt3707700/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt3969212",
+   "type": "series",
+   "name": "Doksanlar",
+   "poster": "https://images.metahub.space/poster/medium/tt3969212/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt33682681",
+   "type": "series",
+   "name": "Aldırma Gönül",
+   "poster": "https://images.metahub.space/poster/medium/tt33682681/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2013"
+  },
+  {
+   "id": "tt31995536",
+   "type": "series",
+   "name": "Cesur Hemşire",
+   "poster": "https://images.metahub.space/poster/medium/tt31995536/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt6407102",
+   "type": "series",
+   "name": "Benim İçin Üzülme",
+   "poster": "https://images.metahub.space/poster/medium/tt6407102/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2014"
+  },
+  {
+   "id": "tt2087193",
+   "type": "series",
+   "name": "Hayat Devam Ediyor",
+   "poster": "https://images.metahub.space/poster/medium/tt2087193/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2013"
+  },
+  {
+   "id": "tt31989009",
+   "type": "series",
+   "name": "Babam Sağolsun",
+   "poster": "https://images.metahub.space/poster/medium/tt31989009/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2011"
+  },
+  {
+   "id": "tt14797404",
+   "type": "series",
+   "name": "Reis",
+   "poster": "https://images.metahub.space/poster/medium/tt14797404/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2011"
+  },
+  {
+   "id": "tt1807860",
+   "type": "series",
+   "name": "Yahşi Cazibe",
+   "poster": "https://images.metahub.space/poster/medium/tt1807860/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2012"
+  },
+  {
+   "id": "tt1688212",
+   "type": "series",
+   "name": "Kapalıçarşı",
+   "poster": "https://images.metahub.space/poster/medium/tt1688212/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2010"
+  },
+  {
+   "id": "tt5852602",
+   "type": "series",
+   "name": "Benim Annem Bir Melek",
+   "poster": "https://images.metahub.space/poster/medium/tt5852602/img",
+   "posterShape": "poster",
+   "releaseInfo": "2008–2010"
+  },
+  {
+   "id": "tt1421511",
+   "type": "series",
+   "name": "Canım Ailem",
+   "poster": "https://images.metahub.space/poster/medium/tt1421511/img",
+   "posterShape": "poster",
+   "releaseInfo": "2008–2010"
+  },
+  {
+   "id": "tt1168514",
+   "type": "series",
+   "name": "Sinekli Bakkal",
+   "poster": "https://images.metahub.space/poster/medium/tt1168514/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–2008"
+  },
+  {
+   "id": "tt0878797",
+   "type": "series",
+   "name": "Hatırla Sevgili",
+   "poster": "https://images.metahub.space/poster/medium/tt0878797/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2008"
+  },
+  {
+   "id": "tt0862622",
+   "type": "series",
+   "name": "Selena",
+   "poster": "https://images.metahub.space/poster/medium/tt0862622/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2009"
+  },
+  {
+   "id": "tt0482653",
+   "type": "series",
+   "name": "Beyaz Gelincik",
+   "poster": "https://images.metahub.space/poster/medium/tt0482653/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2007"
+  },
+  {
+   "id": "tt0452712",
+   "type": "series",
+   "name": "Aşka Sürgün",
+   "poster": "https://images.metahub.space/poster/medium/tt0452712/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2006"
+  },
+  {
+   "id": "tt0424596",
+   "type": "series",
+   "name": "Aliye",
+   "poster": "https://images.metahub.space/poster/medium/tt0424596/img",
+   "posterShape": "poster",
+   "releaseInfo": "2004–2006"
+  },
+  {
+   "id": "tt0413623",
+   "type": "series",
+   "name": "Çocuklar Duymasın",
+   "poster": "https://images.metahub.space/poster/medium/tt0413623/img",
+   "posterShape": "poster",
+   "releaseInfo": "2002–2019"
+  },
+  {
+   "id": "tt0448277",
+   "type": "series",
+   "name": "Bizim Evin Halleri",
+   "poster": "https://images.metahub.space/poster/medium/tt0448277/img",
+   "posterShape": "poster",
+   "releaseInfo": "2000–2008"
+  },
+  {
+   "id": "tt0264700",
+   "type": "series",
+   "name": "İkinci Bahar",
+   "poster": "https://images.metahub.space/poster/medium/tt0264700/img",
+   "posterShape": "poster",
+   "releaseInfo": "1998–2001"
+  },
+  {
+   "id": "tt0296306",
+   "type": "series",
+   "name": "Baba Evi",
+   "poster": "https://images.metahub.space/poster/medium/tt0296306/img",
+   "posterShape": "poster",
+   "releaseInfo": "1997–2001"
+  },
+  {
+   "id": "tt0287883",
+   "type": "series",
+   "name": "Süper Baba",
+   "poster": "https://images.metahub.space/poster/medium/tt0287883/img",
+   "posterShape": "poster",
+   "releaseInfo": "1993–1997"
+  }
+ ]
+}

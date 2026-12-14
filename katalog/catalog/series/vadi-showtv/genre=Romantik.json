@@ -1,0 +1,43 @@
+{
+ "metas": [
+  {
+   "id": "tt7561642",
+   "type": "series",
+   "name": "Yeni Gelin",
+   "poster": "https://images.metahub.space/poster/medium/tt7561642/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2018"
+  },
+  {
+   "id": "tt4875520",
+   "type": "series",
+   "name": "İlişki Durumu: Karışık",
+   "poster": "https://images.metahub.space/poster/medium/tt4875520/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2016"
+  },
+  {
+   "id": "tt1826071",
+   "type": "series",
+   "name": "Adını Feriha Koydum",
+   "poster": "https://images.metahub.space/poster/medium/tt1826071/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2012"
+  },
+  {
+   "id": "tt0499168",
+   "type": "series",
+   "name": "Acı Hayat",
+   "poster": "https://images.metahub.space/poster/medium/tt0499168/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2007"
+  },
+  {
+   "id": "tt5768632",
+   "type": "series",
+   "name": "Aşk Laftan Anlamaz",
+   "poster": "https://images.metahub.space/poster/medium/tt5768632/img",
+   "posterShape": "poster"
+  }
+ ]
+}

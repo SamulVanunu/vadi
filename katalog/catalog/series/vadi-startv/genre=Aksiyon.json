@@ -1,0 +1,52 @@
+{
+ "metas": [
+  {
+   "id": "tt7988616",
+   "type": "series",
+   "name": "Nefes Nefese",
+   "poster": "https://images.metahub.space/poster/medium/tt7988616/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018"
+  },
+  {
+   "id": "tt7146600",
+   "type": "series",
+   "name": "Börü",
+   "poster": "https://images.metahub.space/poster/medium/tt7146600/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018"
+  },
+  {
+   "id": "tt6942048",
+   "type": "series",
+   "name": "Söz",
+   "poster": "https://images.metahub.space/poster/medium/tt6942048/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2019"
+  },
+  {
+   "id": "tt7535994",
+   "type": "series",
+   "name": "Ufak Tefek Cinayetler",
+   "poster": "https://images.metahub.space/poster/medium/tt7535994/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2018"
+  },
+  {
+   "id": "tt5606154",
+   "type": "series",
+   "name": "46 Yok Olan",
+   "poster": "https://images.metahub.space/poster/medium/tt5606154/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2016"
+  },
+  {
+   "id": "tt2544148",
+   "type": "series",
+   "name": "20 Dakika",
+   "poster": "https://images.metahub.space/poster/medium/tt2544148/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2013"
+  }
+ ]
+}

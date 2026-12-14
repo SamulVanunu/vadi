@@ -1,0 +1,68 @@
+{
+ "metas": [
+  {
+   "id": "tt9070590",
+   "type": "series",
+   "name": "Şahin Tepesi",
+   "poster": "https://images.metahub.space/poster/medium/tt9070590/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018"
+  },
+  {
+   "id": "tt6384676",
+   "type": "series",
+   "name": "Bu Şehir Arkandan Gelecek",
+   "poster": "https://images.metahub.space/poster/medium/tt6384676/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017"
+  },
+  {
+   "id": "tt5224200",
+   "type": "series",
+   "name": "Kırgın Çiçekler",
+   "poster": "https://images.metahub.space/poster/medium/tt5224200/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2018"
+  },
+  {
+   "id": "tt4763088",
+   "type": "series",
+   "name": "Aşk Zamanı",
+   "poster": "https://images.metahub.space/poster/medium/tt4763088/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015"
+  },
+  {
+   "id": "tt5843858",
+   "type": "series",
+   "name": "Kertenkele",
+   "poster": "https://images.metahub.space/poster/medium/tt5843858/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2016"
+  },
+  {
+   "id": "tt4900114",
+   "type": "series",
+   "name": "Al Yazmalım",
+   "poster": "https://images.metahub.space/poster/medium/tt4900114/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2012"
+  },
+  {
+   "id": "tt1580811",
+   "type": "series",
+   "name": "Aşk ve Ceza",
+   "poster": "https://images.metahub.space/poster/medium/tt1580811/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2011"
+  },
+  {
+   "id": "tt0875103",
+   "type": "series",
+   "name": "Sıla",
+   "poster": "https://images.metahub.space/poster/medium/tt0875103/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2008"
+  }
+ ]
+}

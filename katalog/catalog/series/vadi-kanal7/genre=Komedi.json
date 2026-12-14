@@ -1,0 +1,28 @@
+{
+ "metas": [
+  {
+   "id": "tt34692003",
+   "type": "series",
+   "name": "Rafıklar",
+   "poster": "https://images.metahub.space/poster/medium/tt34692003/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt5373564",
+   "type": "series",
+   "name": "Kezban Yenge",
+   "poster": "https://images.metahub.space/poster/medium/tt5373564/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2006"
+  },
+  {
+   "id": "tt0446841",
+   "type": "series",
+   "name": "İyi Aile Robotu",
+   "poster": "https://images.metahub.space/poster/medium/tt0446841/img",
+   "posterShape": "poster",
+   "releaseInfo": "2002–2003"
+  }
+ ]
+}

@@ -1,0 +1,498 @@
+{
+ "metas": [
+  {
+   "id": "tt39222526",
+   "type": "series",
+   "name": "Yeraltı",
+   "poster": "https://images.metahub.space/poster/medium/tt39222526/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt39333720",
+   "type": "series",
+   "name": "Ömür Usta",
+   "poster": "https://images.metahub.space/poster/medium/tt39333720/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt44632465",
+   "type": "series",
+   "name": "Anne Yarısı",
+   "poster": "https://images.metahub.space/poster/medium/tt44632465/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt43697602",
+   "type": "series",
+   "name": "Sevdam Karadeniz",
+   "poster": "https://images.metahub.space/poster/medium/tt43697602/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–2026"
+  },
+  {
+   "id": "tt40568799",
+   "type": "series",
+   "name": "Doktor: Başka Hayatta",
+   "poster": "https://images.metahub.space/poster/medium/tt40568799/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–2026"
+  },
+  {
+   "id": "tt38411336",
+   "type": "series",
+   "name": "Halef: Köklerin Çağrısı",
+   "poster": "https://images.metahub.space/poster/medium/tt38411336/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2026"
+  },
+  {
+   "id": "tt38235386",
+   "type": "series",
+   "name": "Kıskanmak",
+   "poster": "https://images.metahub.space/poster/medium/tt38235386/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2026"
+  },
+  {
+   "id": "tt38689878",
+   "type": "series",
+   "name": "Sahtekarlar",
+   "poster": "https://images.metahub.space/poster/medium/tt38689878/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2026"
+  },
+  {
+   "id": "tt37854790",
+   "type": "series",
+   "name": "Ben Leman",
+   "poster": "https://images.metahub.space/poster/medium/tt37854790/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt38801678",
+   "type": "series",
+   "name": "Ben Onun Annesiyim",
+   "poster": "https://images.metahub.space/poster/medium/tt38801678/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt36824311",
+   "type": "series",
+   "name": "Çift Kişilik Oda",
+   "poster": "https://images.metahub.space/poster/medium/tt36824311/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt33264855",
+   "type": "series",
+   "name": "Leyla: Hayat… Aşk… Adalet...",
+   "poster": "https://images.metahub.space/poster/medium/tt33264855/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2025"
+  },
+  {
+   "id": "tt30461250",
+   "type": "series",
+   "name": "Gaddar",
+   "poster": "https://images.metahub.space/poster/medium/tt30461250/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2024"
+  },
+  {
+   "id": "tt31639770",
+   "type": "series",
+   "name": "Korkma Ben Yanındayım",
+   "poster": "https://images.metahub.space/poster/medium/tt31639770/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–"
+  },
+  {
+   "id": "tt22718792",
+   "type": "series",
+   "name": "Dokuz Oğuz",
+   "poster": "https://images.metahub.space/poster/medium/tt22718792/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt21874046",
+   "type": "series",
+   "name": "Adım Farah",
+   "poster": "https://images.metahub.space/poster/medium/tt21874046/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt22726060",
+   "type": "series",
+   "name": "EGO",
+   "poster": "https://images.metahub.space/poster/medium/tt22726060/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt22728026",
+   "type": "series",
+   "name": "Gülcemal",
+   "poster": "https://images.metahub.space/poster/medium/tt22728026/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt22727856",
+   "type": "series",
+   "name": "Taçsız Prenses",
+   "poster": "https://images.metahub.space/poster/medium/tt22727856/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt22727518",
+   "type": "series",
+   "name": "Bambaşka Biri",
+   "poster": "https://images.metahub.space/poster/medium/tt22727518/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt28075973",
+   "type": "series",
+   "name": "Kısmet",
+   "poster": "https://images.metahub.space/poster/medium/tt28075973/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt28297345",
+   "type": "series",
+   "name": "Yaz Şarkısı",
+   "poster": "https://images.metahub.space/poster/medium/tt28297345/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt29258720",
+   "type": "series",
+   "name": "Hudutsuz Sevda",
+   "poster": "https://images.metahub.space/poster/medium/tt29258720/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt28380138",
+   "type": "series",
+   "name": "Kirli Sepeti",
+   "poster": "https://images.metahub.space/poster/medium/tt28380138/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2024"
+  },
+  {
+   "id": "tt28334633",
+   "type": "series",
+   "name": "Yabani",
+   "poster": "https://images.metahub.space/poster/medium/tt28334633/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt28334630",
+   "type": "series",
+   "name": "Kader Bağları",
+   "poster": "https://images.metahub.space/poster/medium/tt28334630/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt28379984",
+   "type": "series",
+   "name": "Şahane Hayatım",
+   "poster": "https://images.metahub.space/poster/medium/tt28379984/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2024"
+  },
+  {
+   "id": "tt28334662",
+   "type": "series",
+   "name": "Kızıl Goncalar",
+   "poster": "https://images.metahub.space/poster/medium/tt28334662/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt19394340",
+   "type": "series",
+   "name": "İyilik",
+   "poster": "https://images.metahub.space/poster/medium/tt19394340/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2023"
+  },
+  {
+   "id": "tt19394272",
+   "type": "series",
+   "name": "Senden Daha Güzel",
+   "poster": "https://images.metahub.space/poster/medium/tt19394272/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2022"
+  },
+  {
+   "id": "tt19759234",
+   "type": "series",
+   "name": "Tozluyaka",
+   "poster": "https://images.metahub.space/poster/medium/tt19759234/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2022"
+  },
+  {
+   "id": "tt19383446",
+   "type": "series",
+   "name": "Kusursuz Kiracı",
+   "poster": "https://images.metahub.space/poster/medium/tt19383446/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2022"
+  },
+  {
+   "id": "tt21435250",
+   "type": "series",
+   "name": "Bir Peri Masalı",
+   "poster": "https://images.metahub.space/poster/medium/tt21435250/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2022"
+  },
+  {
+   "id": "tt13322702",
+   "type": "series",
+   "name": "Son Yaz",
+   "poster": "https://images.metahub.space/poster/medium/tt13322702/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2021"
+  },
+  {
+   "id": "tt13726244",
+   "type": "series",
+   "name": "Masumiyet",
+   "poster": "https://images.metahub.space/poster/medium/tt13726244/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2021"
+  },
+  {
+   "id": "tt15281706",
+   "type": "series",
+   "name": "Elkızı",
+   "poster": "https://images.metahub.space/poster/medium/tt15281706/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2022"
+  },
+  {
+   "id": "tt14898744",
+   "type": "series",
+   "name": "Mahkum",
+   "poster": "https://images.metahub.space/poster/medium/tt14898744/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2022"
+  },
+  {
+   "id": "tt13021414",
+   "type": "series",
+   "name": "Kefaret",
+   "poster": "https://images.metahub.space/poster/medium/tt13021414/img",
+   "posterShape": "poster",
+   "releaseInfo": "2020–2021"
+  },
+  {
+   "id": "tt9808672",
+   "type": "series",
+   "name": "Bir Aile Hikayesi",
+   "poster": "https://images.metahub.space/poster/medium/tt9808672/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–2019"
+  },
+  {
+   "id": "tt10723804",
+   "type": "series",
+   "name": "Mucize Doktor",
+   "poster": "https://images.metahub.space/poster/medium/tt10723804/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–2021"
+  },
+  {
+   "id": "tt8045936",
+   "type": "series",
+   "name": "Yasak Elma",
+   "poster": "https://images.metahub.space/poster/medium/tt8045936/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2023"
+  },
+  {
+   "id": "tt8295372",
+   "type": "series",
+   "name": "Bir Deli Rüzgar",
+   "poster": "https://images.metahub.space/poster/medium/tt8295372/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2018"
+  },
+  {
+   "id": "tt7226940",
+   "type": "series",
+   "name": "Bizim Hikaye",
+   "poster": "https://images.metahub.space/poster/medium/tt7226940/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2019"
+  },
+  {
+   "id": "tt7661932",
+   "type": "series",
+   "name": "Kadın",
+   "poster": "https://images.metahub.space/poster/medium/tt7661932/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2020"
+  },
+  {
+   "id": "tt7107142",
+   "type": "series",
+   "name": "Deli Gönül",
+   "poster": "https://images.metahub.space/poster/medium/tt7107142/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2017"
+  },
+  {
+   "id": "tt5988466",
+   "type": "series",
+   "name": "Bana Sevmeyi Anlat",
+   "poster": "https://images.metahub.space/poster/medium/tt5988466/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2017"
+  },
+  {
+   "id": "tt5303668",
+   "type": "series",
+   "name": "Kördüğüm",
+   "poster": "https://images.metahub.space/poster/medium/tt5303668/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2016"
+  },
+  {
+   "id": "tt6345486",
+   "type": "series",
+   "name": "Kalbimdeki Deniz",
+   "poster": "https://images.metahub.space/poster/medium/tt6345486/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2018"
+  },
+  {
+   "id": "tt6710056",
+   "type": "series",
+   "name": "Umuda Kelepçe Vurulmaz",
+   "poster": "https://images.metahub.space/poster/medium/tt6710056/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2017"
+  },
+  {
+   "id": "tt4871482",
+   "type": "series",
+   "name": "Adı Mutluluk",
+   "poster": "https://images.metahub.space/poster/medium/tt4871482/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2015"
+  },
+  {
+   "id": "tt4787028",
+   "type": "series",
+   "name": "Muhteşem Yüzyıl Kösem",
+   "poster": "https://images.metahub.space/poster/medium/tt4787028/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2017"
+  },
+  {
+   "id": "tt3958892",
+   "type": "series",
+   "name": "Kocamın Ailesi",
+   "poster": "https://images.metahub.space/poster/medium/tt3958892/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2015"
+  },
+  {
+   "id": "tt2972020",
+   "type": "series",
+   "name": "Bir Aşk Hikayesi",
+   "poster": "https://images.metahub.space/poster/medium/tt2972020/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt2735484",
+   "type": "series",
+   "name": "Karagül",
+   "poster": "https://images.metahub.space/poster/medium/tt2735484/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2016"
+  },
+  {
+   "id": "tt3371332",
+   "type": "series",
+   "name": "Sana Bir Sır Vereceğim",
+   "poster": "https://images.metahub.space/poster/medium/tt3371332/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt3213296",
+   "type": "series",
+   "name": "Fatih Harbiye",
+   "poster": "https://images.metahub.space/poster/medium/tt3213296/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt2051741",
+   "type": "series",
+   "name": "Umutsuz Ev Kadınları",
+   "poster": "https://images.metahub.space/poster/medium/tt2051741/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2014"
+  },
+  {
+   "id": "tt1847054",
+   "type": "series",
+   "name": "Derin Sular",
+   "poster": "https://images.metahub.space/poster/medium/tt1847054/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2011"
+  },
+  {
+   "id": "tt2024922",
+   "type": "series",
+   "name": "Lale Devri",
+   "poster": "https://images.metahub.space/poster/medium/tt2024922/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2014"
+  },
+  {
+   "id": "tt1289683",
+   "type": "series",
+   "name": "Arka Sıradakiler",
+   "poster": "https://images.metahub.space/poster/medium/tt1289683/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–2012"
+  },
+  {
+   "id": "tt6941980",
+   "type": "series",
+   "name": "Savaşçı",
+   "poster": "https://images.metahub.space/poster/medium/tt6941980/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt21385714",
+   "type": "series",
+   "name": "Darmaduman",
+   "poster": "https://images.metahub.space/poster/medium/tt21385714/img",
+   "posterShape": "poster"
+  }
+ ]
+}

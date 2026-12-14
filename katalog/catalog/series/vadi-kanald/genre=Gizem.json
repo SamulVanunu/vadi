@@ -1,0 +1,60 @@
+{
+ "metas": [
+  {
+   "id": "tt29291631",
+   "type": "series",
+   "name": "Bir Derdim Var",
+   "poster": "https://images.metahub.space/poster/medium/tt29291631/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt3431628",
+   "type": "series",
+   "name": "Cinayet",
+   "poster": "https://images.metahub.space/poster/medium/tt3431628/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2014"
+  },
+  {
+   "id": "tt2575740",
+   "type": "series",
+   "name": "İntikam",
+   "poster": "https://images.metahub.space/poster/medium/tt2575740/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt3142878",
+   "type": "series",
+   "name": "Kayıp",
+   "poster": "https://images.metahub.space/poster/medium/tt3142878/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt2051741",
+   "type": "series",
+   "name": "Umutsuz Ev Kadınları",
+   "poster": "https://images.metahub.space/poster/medium/tt2051741/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2014"
+  },
+  {
+   "id": "tt2151208",
+   "type": "series",
+   "name": "Kanıt",
+   "poster": "https://images.metahub.space/poster/medium/tt2151208/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2013"
+  },
+  {
+   "id": "tt0845088",
+   "type": "series",
+   "name": "Arka Sokaklar",
+   "poster": "https://images.metahub.space/poster/medium/tt0845088/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2026"
+  }
+ ]
+}

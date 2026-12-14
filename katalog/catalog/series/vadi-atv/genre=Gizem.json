@@ -1,0 +1,28 @@
+{
+ "metas": [
+  {
+   "id": "tt35230907",
+   "type": "series",
+   "name": "Başka Bir Gün",
+   "poster": "https://images.metahub.space/poster/medium/tt35230907/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt7944204",
+   "type": "series",
+   "name": "8. Gün",
+   "poster": "https://images.metahub.space/poster/medium/tt7944204/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2018"
+  },
+  {
+   "id": "tt2189801",
+   "type": "series",
+   "name": "Son",
+   "poster": "https://images.metahub.space/poster/medium/tt2189801/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  }
+ ]
+}

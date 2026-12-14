@@ -68,10 +68,10 @@ Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 
 3. Listede çıkan iki sağlayıcıyı aç; bir film ya da dizi seçince akışlar gelir.
 
-## Vadi Katalog (Canlı TV ve kanal dizileri)
+## Vadi Katalog (Canlı TV, kanal dizileri, yabancı film ve diziler)
 
-Nuvio eklentileri (Local Scrapers) katalog gösteremez; canlı yayınlar ve kanal dizi
-satırları ayrı bir katalog eklentisi olarak gelir.
+Nuvio eklentileri (Local Scrapers) katalog gösteremez; canlı yayınlar, kanal dizileri ve
+yabancı film/dizi satırları ayrı bir katalog eklentisi olarak gelir.
 
 1. Nuvio → **Ayarlar → Addons** (sürüme göre *Eklentiler*) → **Add Addon**
 2. Adresi gir:
@@ -80,16 +80,25 @@ satırları ayrı bir katalog eklentisi olarak gelir.
    https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/manifest.json
    ```
 
-3. Ana sayfada şu satırlar çıkar:
-   - **Canlı TV**: kanala dokununca canlı yayın açılır. Türe göre süzme: Ulusal, Haber,
-     Spor, Çocuk, Belgesel, Müzik, Dini, Eğitim.
+3. Ana sayfada kategori kategori satırlar çıkar:
+   - **Canlı TV · Tümü** ve tür satırları: Ulusal, Haber, Spor, Çocuk, Belgesel, Müzik,
+     Dini, Eğitim. Kanala dokununca canlı yayın açılır.
    - **ATV, Show TV, Kanal D, Star TV, NOW, TRT 1, TV8, Kanal 7, TV2 Dizileri**: yeniden
-     eskiye sıralı. Dizi sayfası ve bölüm listesi bu katalog eklentisinden gelir; bölüm
-     seçince akışlar yukarıdaki Vadi eklentisinden gelir.
+     eskiye sıralı; her kanal satırında türe göre süzme (Dram, Komedi, Aile…) vardır.
+   - **Yabancı Film** ve **Yabancı Dizi**: Popüler, Yeni Çıkanlar, En Yüksek Puanlı ve tür
+     satırları (Aksiyon, Macera, Animasyon, Biyografi, Komedi, Suç, Belgesel, Dram, Aile,
+     Fantastik, Tarih, Korku, Gizem, Romantik, Bilim Kurgu, Spor, Gerilim, Savaş, Western;
+     dizilerde ayrıca Gerçeklik, Talk Show, Yarışma). Her satır 300 yapıma kadar sayfa sayfa
+     yüklenir.
+
+   Film/dizi sayfası ve bölüm listesi bu katalog eklentisinden gelir; bölüm ya da film
+   seçince akışlar Vadi eklentisinden (Türkçe ve Global Kaynaklar) gelir. İstemediğin
+   satırları Nuvio'nun katalog ayarlarından gizleyebilirsin.
 
 Kanallar ve yayın adresleri `katalog/kanallar.json`, kanalların dizileri
 `katalog/diziler/<kanal>.txt` (her satır `IMDb kimliği|dizi adı|yıllar`), dizilerin bölüm
-listeleri `katalog/bolumler.json` içinde durur; bölüm listesi olmayan dizi katalogda çıkmaz.
+listeleri `katalog/bolumler.json`, yabancı film/dizi listeleri ve bölümleri
+`katalog/yabanci.json` içinde durur; bölüm listesi olmayan dizi katalogda çıkmaz.
 Düzenledikten sonra `node tools/katalog.mjs` (kapak resimleri için `python3 tools/resimler.py`)
 dosyaları yeniden üretir. Kanal yayınlarının çoğu yalnız Türkiye'den açılır.
 

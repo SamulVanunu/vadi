@@ -1,0 +1,27 @@
+{
+ "metas": [
+  {
+   "id": "tt2239964",
+   "type": "series",
+   "name": "Acayip Hikayeler",
+   "poster": "https://images.metahub.space/poster/medium/tt2239964/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt1795096",
+   "type": "series",
+   "name": "Behzat Ç.",
+   "poster": "https://images.metahub.space/poster/medium/tt1795096/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2019"
+  },
+  {
+   "id": "tt4901120",
+   "type": "series",
+   "name": "Tatlı Küçük Yalancılar",
+   "poster": "https://images.metahub.space/poster/medium/tt4901120/img",
+   "posterShape": "poster"
+  }
+ ]
+}

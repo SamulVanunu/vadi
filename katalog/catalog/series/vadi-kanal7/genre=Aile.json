@@ -1,0 +1,52 @@
+{
+ "metas": [
+  {
+   "id": "tt12562262",
+   "type": "series",
+   "name": "Emanet",
+   "poster": "https://images.metahub.space/poster/medium/tt12562262/img",
+   "posterShape": "poster",
+   "releaseInfo": "2020–2025"
+  },
+  {
+   "id": "tt9826628",
+   "type": "series",
+   "name": "Yemin",
+   "poster": "https://images.metahub.space/poster/medium/tt9826628/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–"
+  },
+  {
+   "id": "tt0876981",
+   "type": "series",
+   "name": "Candan Öte",
+   "poster": "https://images.metahub.space/poster/medium/tt0876981/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2007"
+  },
+  {
+   "id": "tt0808871",
+   "type": "series",
+   "name": "Esir Kalpler",
+   "poster": "https://images.metahub.space/poster/medium/tt0808871/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2006"
+  },
+  {
+   "id": "tt5373564",
+   "type": "series",
+   "name": "Kezban Yenge",
+   "poster": "https://images.metahub.space/poster/medium/tt5373564/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2006"
+  },
+  {
+   "id": "tt0446841",
+   "type": "series",
+   "name": "İyi Aile Robotu",
+   "poster": "https://images.metahub.space/poster/medium/tt0446841/img",
+   "posterShape": "poster",
+   "releaseInfo": "2002–2003"
+  }
+ ]
+}

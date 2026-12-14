@@ -1,0 +1,28 @@
+{
+ "metas": [
+  {
+   "id": "tt9520396",
+   "type": "series",
+   "name": "Vuslat",
+   "poster": "https://images.metahub.space/poster/medium/tt9520396/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–2020"
+  },
+  {
+   "id": "tt8578422",
+   "type": "series",
+   "name": "Ege'nin Hamsisi",
+   "poster": "https://images.metahub.space/poster/medium/tt8578422/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018"
+  },
+  {
+   "id": "tt2735500",
+   "type": "series",
+   "name": "Beni Böyle Sev",
+   "poster": "https://images.metahub.space/poster/medium/tt2735500/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2015"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "metas": [
+  {
+   "id": "tt22642898",
+   "type": "series",
+   "name": "Kader Oyunları",
+   "poster": "https://images.metahub.space/poster/medium/tt22642898/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt8495684",
+   "type": "series",
+   "name": "Beni Bırakma",
+   "poster": "https://images.metahub.space/poster/medium/tt8495684/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2021"
+  },
+  {
+   "id": "tt7349562",
+   "type": "series",
+   "name": "Seven Ne Yapmaz",
+   "poster": "https://images.metahub.space/poster/medium/tt7349562/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2017"
+  },
+  {
+   "id": "tt0448277",
+   "type": "series",
+   "name": "Bizim Evin Halleri",
+   "poster": "https://images.metahub.space/poster/medium/tt0448277/img",
+   "posterShape": "poster",
+   "releaseInfo": "2000–2008"
+  }
+ ]
+}

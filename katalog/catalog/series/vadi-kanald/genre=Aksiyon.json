@@ -1,0 +1,66 @@
+{
+ "metas": [
+  {
+   "id": "tt12979628",
+   "type": "series",
+   "name": "Yargı",
+   "poster": "https://images.metahub.space/poster/medium/tt12979628/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2024"
+  },
+  {
+   "id": "tt7428834",
+   "type": "series",
+   "name": "Mehmed: Bir Cihan Fatihi",
+   "poster": "https://images.metahub.space/poster/medium/tt7428834/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2018"
+  },
+  {
+   "id": "tt7550774",
+   "type": "series",
+   "name": "Siyah Beyaz Aşk",
+   "poster": "https://images.metahub.space/poster/medium/tt7550774/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2018"
+  },
+  {
+   "id": "tt4343334",
+   "type": "series",
+   "name": "Poyraz Karayel",
+   "poster": "https://images.metahub.space/poster/medium/tt4343334/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2017"
+  },
+  {
+   "id": "tt3142878",
+   "type": "series",
+   "name": "Kayıp",
+   "poster": "https://images.metahub.space/poster/medium/tt3142878/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt1018501",
+   "type": "series",
+   "name": "Kurtlar Vadisi Pusu",
+   "poster": "https://images.metahub.space/poster/medium/tt1018501/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–"
+  },
+  {
+   "id": "tt0287285",
+   "type": "series",
+   "name": "Yılan Hikayesi",
+   "poster": "https://images.metahub.space/poster/medium/tt0287285/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt9083954",
+   "type": "series",
+   "name": "Muhteşem İkili",
+   "poster": "https://images.metahub.space/poster/medium/tt9083954/img",
+   "posterShape": "poster"
+  }
+ ]
+}

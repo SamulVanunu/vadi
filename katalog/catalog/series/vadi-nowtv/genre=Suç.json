@@ -1,0 +1,76 @@
+{
+ "metas": [
+  {
+   "id": "tt38689878",
+   "type": "series",
+   "name": "Sahtekarlar",
+   "poster": "https://images.metahub.space/poster/medium/tt38689878/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2026"
+  },
+  {
+   "id": "tt21874046",
+   "type": "series",
+   "name": "Adım Farah",
+   "poster": "https://images.metahub.space/poster/medium/tt21874046/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt22727518",
+   "type": "series",
+   "name": "Bambaşka Biri",
+   "poster": "https://images.metahub.space/poster/medium/tt22727518/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt29258720",
+   "type": "series",
+   "name": "Hudutsuz Sevda",
+   "poster": "https://images.metahub.space/poster/medium/tt29258720/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt13322702",
+   "type": "series",
+   "name": "Son Yaz",
+   "poster": "https://images.metahub.space/poster/medium/tt13322702/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2021"
+  },
+  {
+   "id": "tt13726244",
+   "type": "series",
+   "name": "Masumiyet",
+   "poster": "https://images.metahub.space/poster/medium/tt13726244/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2021"
+  },
+  {
+   "id": "tt14898744",
+   "type": "series",
+   "name": "Mahkum",
+   "poster": "https://images.metahub.space/poster/medium/tt14898744/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2022"
+  },
+  {
+   "id": "tt6345486",
+   "type": "series",
+   "name": "Kalbimdeki Deniz",
+   "poster": "https://images.metahub.space/poster/medium/tt6345486/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2018"
+  },
+  {
+   "id": "tt1289683",
+   "type": "series",
+   "name": "Arka Sıradakiler",
+   "poster": "https://images.metahub.space/poster/medium/tt1289683/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–2012"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "metas": [
+  {
+   "id": "tt44632465",
+   "type": "series",
+   "name": "Anne Yarısı",
+   "poster": "https://images.metahub.space/poster/medium/tt44632465/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt38235386",
+   "type": "series",
+   "name": "Kıskanmak",
+   "poster": "https://images.metahub.space/poster/medium/tt38235386/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2026"
+  },
+  {
+   "id": "tt29258720",
+   "type": "series",
+   "name": "Hudutsuz Sevda",
+   "poster": "https://images.metahub.space/poster/medium/tt29258720/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–"
+  },
+  {
+   "id": "tt1847054",
+   "type": "series",
+   "name": "Derin Sular",
+   "poster": "https://images.metahub.space/poster/medium/tt1847054/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2011"
+  }
+ ]
+}

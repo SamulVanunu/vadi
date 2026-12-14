@@ -1,0 +1,60 @@
+{
+ "metas": [
+  {
+   "id": "tt31064918",
+   "type": "series",
+   "name": "Taş Kağıt Makas",
+   "poster": "https://images.metahub.space/poster/medium/tt31064918/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2024"
+  },
+  {
+   "id": "tt12979628",
+   "type": "series",
+   "name": "Yargı",
+   "poster": "https://images.metahub.space/poster/medium/tt12979628/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2024"
+  },
+  {
+   "id": "tt3124098",
+   "type": "series",
+   "name": "Güzel Çirkin",
+   "poster": "https://images.metahub.space/poster/medium/tt3124098/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2013"
+  },
+  {
+   "id": "tt2151208",
+   "type": "series",
+   "name": "Kanıt",
+   "poster": "https://images.metahub.space/poster/medium/tt2151208/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2013"
+  },
+  {
+   "id": "tt1103639",
+   "type": "series",
+   "name": "Menekşe ile Halil",
+   "poster": "https://images.metahub.space/poster/medium/tt1103639/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–2008"
+  },
+  {
+   "id": "tt0845088",
+   "type": "series",
+   "name": "Arka Sokaklar",
+   "poster": "https://images.metahub.space/poster/medium/tt0845088/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2026"
+  },
+  {
+   "id": "tt0489901",
+   "type": "series",
+   "name": "Hırsız Polis",
+   "poster": "https://images.metahub.space/poster/medium/tt0489901/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2007"
+  }
+ ]
+}

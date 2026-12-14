@@ -1,0 +1,44 @@
+{
+ "metas": [
+  {
+   "id": "vaditv-trtcocuk",
+   "type": "tv",
+   "name": "TRT Çocuk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtcocuk.png",
+   "posterShape": "square",
+   "genres": [
+    "Çocuk"
+   ]
+  },
+  {
+   "id": "vaditv-trtdiyanetcocuk",
+   "type": "tv",
+   "name": "TRT Diyanet Çocuk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtdiyanetcocuk.png",
+   "posterShape": "square",
+   "genres": [
+    "Çocuk"
+   ]
+  },
+  {
+   "id": "vaditv-minikacocuk",
+   "type": "tv",
+   "name": "Minika Çocuk",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikacocuk.png",
+   "posterShape": "square",
+   "genres": [
+    "Çocuk"
+   ]
+  },
+  {
+   "id": "vaditv-minikago",
+   "type": "tv",
+   "name": "Minika Go",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/minikago.png",
+   "posterShape": "square",
+   "genres": [
+    "Çocuk"
+   ]
+  }
+ ]
+}

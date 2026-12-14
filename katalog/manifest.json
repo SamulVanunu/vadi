@@ -1,8 +1,8 @@
 {
  "id": "com.samulvanunu.vadi.katalog",
- "version": "1.0.2",
+ "version": "1.0.3",
  "name": "Vadi Katalog",
- "description": "Türk TV kanallarının dizileri ve canlı yayınları. Dizilerin bölümleri Vadi eklentisinden oynar.",
+ "description": "Türk TV kanallarının dizileri, canlı yayınlar ve yabancı film/diziler; hepsi kategori kategori. Bölüm ve filmler Vadi eklentisinden oynar.",
  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/vadi.png",
  "resources": [
   "catalog",
@@ -11,7 +11,8 @@
  ],
  "types": [
   "tv",
-  "series"
+  "series",
+  "movie"
  ],
  "idPrefixes": [
   "vaditv-",
@@ -21,7 +22,7 @@
   {
    "type": "tv",
    "id": "vadi-canli",
-   "name": "Canlı TV",
+   "name": "Canlı TV · Tümü",
    "extra": [
     {
      "name": "genre",
@@ -50,49 +51,868 @@
    ]
   },
   {
+   "type": "tv",
+   "id": "vadi-canli-ulusal",
+   "name": "Canlı TV · Ulusal"
+  },
+  {
+   "type": "tv",
+   "id": "vadi-canli-haber",
+   "name": "Canlı TV · Haber"
+  },
+  {
+   "type": "tv",
+   "id": "vadi-canli-spor",
+   "name": "Canlı TV · Spor"
+  },
+  {
+   "type": "tv",
+   "id": "vadi-canli-cocuk",
+   "name": "Canlı TV · Çocuk"
+  },
+  {
+   "type": "tv",
+   "id": "vadi-canli-belgesel",
+   "name": "Canlı TV · Belgesel"
+  },
+  {
+   "type": "tv",
+   "id": "vadi-canli-muzik",
+   "name": "Canlı TV · Müzik"
+  },
+  {
+   "type": "tv",
+   "id": "vadi-canli-dini",
+   "name": "Canlı TV · Dini"
+  },
+  {
+   "type": "tv",
+   "id": "vadi-canli-egitim",
+   "name": "Canlı TV · Eğitim"
+  },
+  {
    "type": "series",
    "id": "vadi-atv",
-   "name": "ATV Dizileri"
+   "name": "ATV Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Aile",
+      "Komedi",
+      "Suç",
+      "Aksiyon & Macera",
+      "Aksiyon",
+      "Romantik",
+      "Savaş & Politika",
+      "Pembe Dizi",
+      "Gizem",
+      "Macera",
+      "Gerçeklik"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Aile",
+    "Komedi",
+    "Suç",
+    "Aksiyon & Macera",
+    "Aksiyon",
+    "Romantik",
+    "Savaş & Politika",
+    "Pembe Dizi",
+    "Gizem",
+    "Macera",
+    "Gerçeklik"
+   ]
   },
   {
    "type": "series",
    "id": "vadi-showtv",
-   "name": "Show TV Dizileri"
+   "name": "Show TV Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Komedi",
+      "Suç",
+      "Aile",
+      "Aksiyon",
+      "Aksiyon & Macera",
+      "Romantik",
+      "Pembe Dizi",
+      "Gerilim",
+      "Gerçeklik"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Komedi",
+    "Suç",
+    "Aile",
+    "Aksiyon",
+    "Aksiyon & Macera",
+    "Romantik",
+    "Pembe Dizi",
+    "Gerilim",
+    "Gerçeklik"
+   ]
   },
   {
    "type": "series",
    "id": "vadi-kanald",
-   "name": "Kanal D Dizileri"
+   "name": "Kanal D Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Komedi",
+      "Romantik",
+      "Aile",
+      "Suç",
+      "Aksiyon",
+      "Gizem",
+      "Aksiyon & Macera",
+      "Tarih",
+      "Macera",
+      "Talk Show",
+      "Pembe Dizi",
+      "Gerçeklik",
+      "Gerilim"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Komedi",
+    "Romantik",
+    "Aile",
+    "Suç",
+    "Aksiyon",
+    "Gizem",
+    "Aksiyon & Macera",
+    "Tarih",
+    "Macera",
+    "Talk Show",
+    "Pembe Dizi",
+    "Gerçeklik",
+    "Gerilim"
+   ]
   },
   {
    "type": "series",
    "id": "vadi-startv",
-   "name": "Star TV Dizileri"
+   "name": "Star TV Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Komedi",
+      "Aile",
+      "Romantik",
+      "Aksiyon",
+      "Suç",
+      "Pembe Dizi",
+      "Bilim Kurgu & Fantastik",
+      "Tarih",
+      "Gerilim",
+      "Gizem",
+      "Aksiyon & Macera"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Komedi",
+    "Aile",
+    "Romantik",
+    "Aksiyon",
+    "Suç",
+    "Pembe Dizi",
+    "Bilim Kurgu & Fantastik",
+    "Tarih",
+    "Gerilim",
+    "Gizem",
+    "Aksiyon & Macera"
+   ]
   },
   {
    "type": "series",
    "id": "vadi-nowtv",
-   "name": "NOW Dizileri"
+   "name": "NOW Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Komedi",
+      "Romantik",
+      "Suç",
+      "Aile",
+      "Pembe Dizi",
+      "Gizem",
+      "Aksiyon",
+      "Aksiyon & Macera"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Komedi",
+    "Romantik",
+    "Suç",
+    "Aile",
+    "Pembe Dizi",
+    "Gizem",
+    "Aksiyon",
+    "Aksiyon & Macera"
+   ]
   },
   {
    "type": "series",
    "id": "vadi-trt1",
-   "name": "TRT 1 Dizileri"
+   "name": "TRT 1 Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Aile",
+      "Komedi",
+      "Savaş & Politika",
+      "Aksiyon & Macera",
+      "Suç",
+      "Aksiyon",
+      "Tarih",
+      "Belgesel",
+      "Pembe Dizi",
+      "Romantik",
+      "Macera",
+      "Biyografi"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Aile",
+    "Komedi",
+    "Savaş & Politika",
+    "Aksiyon & Macera",
+    "Suç",
+    "Aksiyon",
+    "Tarih",
+    "Belgesel",
+    "Pembe Dizi",
+    "Romantik",
+    "Macera",
+    "Biyografi"
+   ]
   },
   {
    "type": "series",
    "id": "vadi-tv8",
-   "name": "TV8 Dizileri"
+   "name": "TV8 Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Pembe Dizi",
+      "Gerçeklik",
+      "Aile"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Pembe Dizi",
+    "Gerçeklik",
+    "Aile"
+   ]
   },
   {
    "type": "series",
    "id": "vadi-kanal7",
-   "name": "Kanal 7 Dizileri"
+   "name": "Kanal 7 Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Aile",
+      "Pembe Dizi",
+      "Komedi"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Aile",
+    "Pembe Dizi",
+    "Komedi"
+   ]
   },
   {
    "type": "series",
    "id": "vadi-teve2",
-   "name": "TV2 Dizileri"
+   "name": "TV2 Dizileri",
+   "extra": [
+    {
+     "name": "genre",
+     "isRequired": false,
+     "options": [
+      "Dram",
+      "Aile",
+      "Komedi",
+      "Suç",
+      "Romantik",
+      "Aksiyon",
+      "Aksiyon & Macera",
+      "Gizem"
+     ]
+    }
+   ],
+   "genres": [
+    "Dram",
+    "Aile",
+    "Komedi",
+    "Suç",
+    "Romantik",
+    "Aksiyon",
+    "Aksiyon & Macera",
+    "Gizem"
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-populer",
+   "name": "Yabancı Film · Popüler",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-yeni",
+   "name": "Yabancı Film · Yeni Çıkanlar",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-enyuksek",
+   "name": "Yabancı Film · En Yüksek Puanlı",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-family",
+   "name": "Yabancı Film · Aile",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-action",
+   "name": "Yabancı Film · Aksiyon",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-animation",
+   "name": "Yabancı Film · Animasyon",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-documentary",
+   "name": "Yabancı Film · Belgesel",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-sci-fi",
+   "name": "Yabancı Film · Bilim Kurgu",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-biography",
+   "name": "Yabancı Film · Biyografi",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-drama",
+   "name": "Yabancı Film · Dram",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-fantasy",
+   "name": "Yabancı Film · Fantastik",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-thriller",
+   "name": "Yabancı Film · Gerilim",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-mystery",
+   "name": "Yabancı Film · Gizem",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-comedy",
+   "name": "Yabancı Film · Komedi",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-horror",
+   "name": "Yabancı Film · Korku",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-adventure",
+   "name": "Yabancı Film · Macera",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-romance",
+   "name": "Yabancı Film · Romantik",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-war",
+   "name": "Yabancı Film · Savaş",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-sport",
+   "name": "Yabancı Film · Spor",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-crime",
+   "name": "Yabancı Film · Suç",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-history",
+   "name": "Yabancı Film · Tarih",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "movie",
+   "id": "vadi-film-western",
+   "name": "Yabancı Film · Western",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-populer",
+   "name": "Yabancı Dizi · Popüler",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-yeni",
+   "name": "Yabancı Dizi · Yeni Çıkanlar",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-enyuksek",
+   "name": "Yabancı Dizi · En Yüksek Puanlı",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-family",
+   "name": "Yabancı Dizi · Aile",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-action",
+   "name": "Yabancı Dizi · Aksiyon",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-animation",
+   "name": "Yabancı Dizi · Animasyon",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-documentary",
+   "name": "Yabancı Dizi · Belgesel",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-sci-fi",
+   "name": "Yabancı Dizi · Bilim Kurgu",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-biography",
+   "name": "Yabancı Dizi · Biyografi",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-drama",
+   "name": "Yabancı Dizi · Dram",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-fantasy",
+   "name": "Yabancı Dizi · Fantastik",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-reality-tv",
+   "name": "Yabancı Dizi · Gerçeklik",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-thriller",
+   "name": "Yabancı Dizi · Gerilim",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-mystery",
+   "name": "Yabancı Dizi · Gizem",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-comedy",
+   "name": "Yabancı Dizi · Komedi",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-horror",
+   "name": "Yabancı Dizi · Korku",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-adventure",
+   "name": "Yabancı Dizi · Macera",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-romance",
+   "name": "Yabancı Dizi · Romantik",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-war",
+   "name": "Yabancı Dizi · Savaş",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-sport",
+   "name": "Yabancı Dizi · Spor",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-crime",
+   "name": "Yabancı Dizi · Suç",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-talk-show",
+   "name": "Yabancı Dizi · Talk Show",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-history",
+   "name": "Yabancı Dizi · Tarih",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-western",
+   "name": "Yabancı Dizi · Western",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-dizi-game-show",
+   "name": "Yabancı Dizi · Yarışma",
+   "extra": [
+    {
+     "name": "skip",
+     "isRequired": false
+    }
+   ]
   }
  ],
  "behaviorHints": {

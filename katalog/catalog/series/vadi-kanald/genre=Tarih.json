@@ -1,0 +1,35 @@
+{
+ "metas": [
+  {
+   "id": "tt7428834",
+   "type": "series",
+   "name": "Mehmed: Bir Cihan Fatihi",
+   "poster": "https://images.metahub.space/poster/medium/tt7428834/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2018"
+  },
+  {
+   "id": "tt6132720",
+   "type": "series",
+   "name": "Vatanım Sensin",
+   "poster": "https://images.metahub.space/poster/medium/tt6132720/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2018"
+  },
+  {
+   "id": "tt3142876",
+   "type": "series",
+   "name": "Çalıkuşu",
+   "poster": "https://images.metahub.space/poster/medium/tt3142876/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt0424754",
+   "type": "series",
+   "name": "Çemberimde Gül Oya",
+   "poster": "https://images.metahub.space/poster/medium/tt0424754/img",
+   "posterShape": "poster"
+  }
+ ]
+}

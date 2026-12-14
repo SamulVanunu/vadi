@@ -1,0 +1,44 @@
+{
+ "metas": [
+  {
+   "id": "tt38607251",
+   "type": "series",
+   "name": "Kuruluş Orhan",
+   "poster": "https://images.metahub.space/poster/medium/tt38607251/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2026"
+  },
+  {
+   "id": "tt14779804",
+   "type": "series",
+   "name": "Destan",
+   "poster": "https://images.metahub.space/poster/medium/tt14779804/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2022"
+  },
+  {
+   "id": "tt14045562",
+   "type": "series",
+   "name": "Bozkır Arslanı Celaleddin",
+   "poster": "https://images.metahub.space/poster/medium/tt14045562/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2021"
+  },
+  {
+   "id": "tt5736118",
+   "type": "series",
+   "name": "Ben Onu Çok Sevdim",
+   "poster": "https://images.metahub.space/poster/medium/tt5736118/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt0878797",
+   "type": "series",
+   "name": "Hatırla Sevgili",
+   "poster": "https://images.metahub.space/poster/medium/tt0878797/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2008"
+  }
+ ]
+}

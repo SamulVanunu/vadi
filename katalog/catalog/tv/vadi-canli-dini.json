@@ -1,0 +1,34 @@
+{
+ "metas": [
+  {
+   "id": "vaditv-diyanettv",
+   "type": "tv",
+   "name": "Diyanet TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/diyanettv.png",
+   "posterShape": "square",
+   "genres": [
+    "Dini"
+   ]
+  },
+  {
+   "id": "vaditv-semerkand",
+   "type": "tv",
+   "name": "Semerkand TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/semerkand.png",
+   "posterShape": "square",
+   "genres": [
+    "Dini"
+   ]
+  },
+  {
+   "id": "vaditv-lalegul",
+   "type": "tv",
+   "name": "Lalegül TV",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/lalegul.png",
+   "posterShape": "square",
+   "genres": [
+    "Dini"
+   ]
+  }
+ ]
+}

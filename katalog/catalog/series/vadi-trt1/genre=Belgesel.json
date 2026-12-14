@@ -1,0 +1,35 @@
+{
+ "metas": [
+  {
+   "id": "tt43658562",
+   "type": "series",
+   "name": "Asırlık Gece",
+   "poster": "https://images.metahub.space/poster/medium/tt43658562/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt14533598",
+   "type": "series",
+   "name": "Mevlana Celaleddin-İ Rumi",
+   "poster": "https://images.metahub.space/poster/medium/tt14533598/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2025"
+  },
+  {
+   "id": "tt9180156",
+   "type": "series",
+   "name": "32. Gün",
+   "poster": "https://images.metahub.space/poster/medium/tt9180156/img",
+   "posterShape": "poster",
+   "releaseInfo": "1985–"
+  },
+  {
+   "id": "tt0426649",
+   "type": "series",
+   "name": "Belene",
+   "poster": "https://images.metahub.space/poster/medium/tt0426649/img",
+   "posterShape": "poster"
+  }
+ ]
+}

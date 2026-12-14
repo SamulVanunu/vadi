@@ -1,0 +1,27 @@
+{
+ "metas": [
+  {
+   "id": "tt21874046",
+   "type": "series",
+   "name": "Adım Farah",
+   "poster": "https://images.metahub.space/poster/medium/tt21874046/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt6345486",
+   "type": "series",
+   "name": "Kalbimdeki Deniz",
+   "poster": "https://images.metahub.space/poster/medium/tt6345486/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2018"
+  },
+  {
+   "id": "tt6941980",
+   "type": "series",
+   "name": "Savaşçı",
+   "poster": "https://images.metahub.space/poster/medium/tt6941980/img",
+   "posterShape": "poster"
+  }
+ ]
+}

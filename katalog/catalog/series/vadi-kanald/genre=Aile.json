@@ -1,0 +1,178 @@
+{
+ "metas": [
+  {
+   "id": "tt45737169",
+   "type": "series",
+   "name": "Susuz Yaz",
+   "poster": "https://images.metahub.space/poster/medium/tt45737169/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt35822586",
+   "type": "series",
+   "name": "Piyasa",
+   "poster": "https://images.metahub.space/poster/medium/tt35822586/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt34063491",
+   "type": "series",
+   "name": "Uzak Şehir",
+   "poster": "https://images.metahub.space/poster/medium/tt34063491/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–"
+  },
+  {
+   "id": "tt34573460",
+   "type": "series",
+   "name": "Annem Ankara",
+   "poster": "https://images.metahub.space/poster/medium/tt34573460/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2025"
+  },
+  {
+   "id": "tt32345015",
+   "type": "series",
+   "name": "Yalan",
+   "poster": "https://images.metahub.space/poster/medium/tt32345015/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2024"
+  },
+  {
+   "id": "tt31064918",
+   "type": "series",
+   "name": "Taş Kağıt Makas",
+   "poster": "https://images.metahub.space/poster/medium/tt31064918/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2024"
+  },
+  {
+   "id": "tt22869606",
+   "type": "series",
+   "name": "Dilek Taşı",
+   "poster": "https://images.metahub.space/poster/medium/tt22869606/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2024"
+  },
+  {
+   "id": "tt27478354",
+   "type": "series",
+   "name": "Dönence",
+   "poster": "https://images.metahub.space/poster/medium/tt27478354/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt24224504",
+   "type": "series",
+   "name": "Veda Mektubu",
+   "poster": "https://images.metahub.space/poster/medium/tt24224504/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt16259122",
+   "type": "series",
+   "name": "Üç Kız Kardeş",
+   "poster": "https://images.metahub.space/poster/medium/tt16259122/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2024"
+  },
+  {
+   "id": "tt14014086",
+   "type": "series",
+   "name": "Camdaki Kız",
+   "poster": "https://images.metahub.space/poster/medium/tt14014086/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2023"
+  },
+  {
+   "id": "tt9910728",
+   "type": "series",
+   "name": "Zalim İstanbul",
+   "poster": "https://images.metahub.space/poster/medium/tt9910728/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–2020"
+  },
+  {
+   "id": "tt5302120",
+   "type": "series",
+   "name": "Hayat Şarkısı",
+   "poster": "https://images.metahub.space/poster/medium/tt5302120/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2017"
+  },
+  {
+   "id": "tt3776084",
+   "type": "series",
+   "name": "Küçük Ağa",
+   "poster": "https://images.metahub.space/poster/medium/tt3776084/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2015"
+  },
+  {
+   "id": "tt1784141",
+   "type": "series",
+   "name": "Öyle Bir Geçer Zaman ki",
+   "poster": "https://images.metahub.space/poster/medium/tt1784141/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2013"
+  },
+  {
+   "id": "tt0991290",
+   "type": "series",
+   "name": "Elveda Derken",
+   "poster": "https://images.metahub.space/poster/medium/tt0991290/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–2008"
+  },
+  {
+   "id": "tt1034368",
+   "type": "series",
+   "name": "Kavak Yelleri",
+   "poster": "https://images.metahub.space/poster/medium/tt1034368/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–2011"
+  },
+  {
+   "id": "tt0845088",
+   "type": "series",
+   "name": "Arka Sokaklar",
+   "poster": "https://images.metahub.space/poster/medium/tt0845088/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2026"
+  },
+  {
+   "id": "tt0441924",
+   "type": "series",
+   "name": "Gümüş",
+   "poster": "https://images.metahub.space/poster/medium/tt0441924/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2007"
+  },
+  {
+   "id": "tt0426735",
+   "type": "series",
+   "name": "Kınalı Kar",
+   "poster": "https://images.metahub.space/poster/medium/tt0426735/img",
+   "posterShape": "poster",
+   "releaseInfo": "2002–2004"
+  },
+  {
+   "id": "tt0446868",
+   "type": "series",
+   "name": "Seher Vakti",
+   "poster": "https://images.metahub.space/poster/medium/tt0446868/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt0449684",
+   "type": "series",
+   "name": "Aşkım Aşkım",
+   "poster": "https://images.metahub.space/poster/medium/tt0449684/img",
+   "posterShape": "poster"
+  }
+ ]
+}

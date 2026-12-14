@@ -1,0 +1,52 @@
+{
+ "metas": [
+  {
+   "id": "tt7988616",
+   "type": "series",
+   "name": "Nefes Nefese",
+   "poster": "https://images.metahub.space/poster/medium/tt7988616/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018"
+  },
+  {
+   "id": "tt7535994",
+   "type": "series",
+   "name": "Ufak Tefek Cinayetler",
+   "poster": "https://images.metahub.space/poster/medium/tt7535994/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2018"
+  },
+  {
+   "id": "tt5606154",
+   "type": "series",
+   "name": "46 Yok Olan",
+   "poster": "https://images.metahub.space/poster/medium/tt5606154/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2016"
+  },
+  {
+   "id": "tt6162588",
+   "type": "series",
+   "name": "Cesur ve Güzel",
+   "poster": "https://images.metahub.space/poster/medium/tt6162588/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2017"
+  },
+  {
+   "id": "tt4075038",
+   "type": "series",
+   "name": "Paramparça",
+   "poster": "https://images.metahub.space/poster/medium/tt4075038/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2017"
+  },
+  {
+   "id": "tt1795096",
+   "type": "series",
+   "name": "Behzat Ç.",
+   "poster": "https://images.metahub.space/poster/medium/tt1795096/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2019"
+  }
+ ]
+}

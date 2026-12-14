@@ -1,0 +1,35 @@
+{
+ "metas": [
+  {
+   "id": "tt7146600",
+   "type": "series",
+   "name": "Börü",
+   "poster": "https://images.metahub.space/poster/medium/tt7146600/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018"
+  },
+  {
+   "id": "tt2091214",
+   "type": "series",
+   "name": "Yalancı Bahar",
+   "poster": "https://images.metahub.space/poster/medium/tt2091214/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011"
+  },
+  {
+   "id": "tt1289763",
+   "type": "series",
+   "name": "Son Bahar",
+   "poster": "https://images.metahub.space/poster/medium/tt1289763/img",
+   "posterShape": "poster",
+   "releaseInfo": "2008"
+  },
+  {
+   "id": "tt4901120",
+   "type": "series",
+   "name": "Tatlı Küçük Yalancılar",
+   "poster": "https://images.metahub.space/poster/medium/tt4901120/img",
+   "posterShape": "poster"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "metas": [
+  {
+   "id": "tt31012986",
+   "type": "series",
+   "name": "Bahar",
+   "poster": "https://images.metahub.space/poster/medium/tt31012986/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2025"
+  },
+  {
+   "id": "tt29926954",
+   "type": "series",
+   "name": "Sandık Kokusu",
+   "poster": "https://images.metahub.space/poster/medium/tt29926954/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2025"
+  },
+  {
+   "id": "tt21764074",
+   "type": "series",
+   "name": "Kızılcık Şerbeti",
+   "poster": "https://images.metahub.space/poster/medium/tt21764074/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–"
+  },
+  {
+   "id": "tt14872600",
+   "type": "series",
+   "name": "Aziz",
+   "poster": "https://images.metahub.space/poster/medium/tt14872600/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2022"
+  },
+  {
+   "id": "tt2372907",
+   "type": "series",
+   "name": "Eve Düşen Yıldırım",
+   "poster": "https://images.metahub.space/poster/medium/tt2372907/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt0924189",
+   "type": "series",
+   "name": "Rüya Gibi",
+   "poster": "https://images.metahub.space/poster/medium/tt0924189/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2006"
+  },
+  {
+   "id": "tt0299268",
+   "type": "series",
+   "name": "Bizimkiler",
+   "poster": "https://images.metahub.space/poster/medium/tt0299268/img",
+   "posterShape": "poster",
+   "releaseInfo": "1989–2002"
+  },
+  {
+   "id": "tt8302920",
+   "type": "series",
+   "name": "Roman Havası",
+   "poster": "https://images.metahub.space/poster/medium/tt8302920/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt1496198",
+   "type": "series",
+   "name": "Sıdıka",
+   "poster": "https://images.metahub.space/poster/medium/tt1496198/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt3808680",
+   "type": "series",
+   "name": "Bebek İşi",
+   "poster": "https://images.metahub.space/poster/medium/tt3808680/img",
+   "posterShape": "poster"
+  }
+ ]
+}

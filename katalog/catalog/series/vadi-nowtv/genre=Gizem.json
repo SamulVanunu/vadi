@@ -1,0 +1,36 @@
+{
+ "metas": [
+  {
+   "id": "tt37854790",
+   "type": "series",
+   "name": "Ben Leman",
+   "poster": "https://images.metahub.space/poster/medium/tt37854790/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt19383446",
+   "type": "series",
+   "name": "Kusursuz Kiracı",
+   "poster": "https://images.metahub.space/poster/medium/tt19383446/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2022"
+  },
+  {
+   "id": "tt3371332",
+   "type": "series",
+   "name": "Sana Bir Sır Vereceğim",
+   "poster": "https://images.metahub.space/poster/medium/tt3371332/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2014"
+  },
+  {
+   "id": "tt2051741",
+   "type": "series",
+   "name": "Umutsuz Ev Kadınları",
+   "poster": "https://images.metahub.space/poster/medium/tt2051741/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2014"
+  }
+ ]
+}

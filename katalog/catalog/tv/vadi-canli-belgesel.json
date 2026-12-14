@@ -1,0 +1,24 @@
+{
+ "metas": [
+  {
+   "id": "vaditv-trtbelgesel",
+   "type": "tv",
+   "name": "TRT Belgesel",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trtbelgesel.png",
+   "posterShape": "square",
+   "genres": [
+    "Belgesel"
+   ]
+  },
+  {
+   "id": "vaditv-trt3",
+   "type": "tv",
+   "name": "TRT 3",
+   "poster": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/trt3.png",
+   "posterShape": "square",
+   "genres": [
+    "Belgesel"
+   ]
+  }
+ ]
+}

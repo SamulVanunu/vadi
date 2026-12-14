@@ -1,0 +1,52 @@
+{
+ "metas": [
+  {
+   "id": "tt9520396",
+   "type": "series",
+   "name": "Vuslat",
+   "poster": "https://images.metahub.space/poster/medium/tt9520396/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–2020"
+  },
+  {
+   "id": "tt9471962",
+   "type": "series",
+   "name": "Halka",
+   "poster": "https://images.metahub.space/poster/medium/tt9471962/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019"
+  },
+  {
+   "id": "tt7440366",
+   "type": "series",
+   "name": "Mehmetçik Kutlu Zafer",
+   "poster": "https://images.metahub.space/poster/medium/tt7440366/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2019"
+  },
+  {
+   "id": "tt6536562",
+   "type": "series",
+   "name": "Payitaht \"Abdülhamid\"",
+   "poster": "https://images.metahub.space/poster/medium/tt6536562/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2021"
+  },
+  {
+   "id": "tt4688048",
+   "type": "series",
+   "name": "MİlaT",
+   "poster": "https://images.metahub.space/poster/medium/tt4688048/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015"
+  },
+  {
+   "id": "tt4320258",
+   "type": "series",
+   "name": "Diriliş \"Ertuğrul\"",
+   "poster": "https://images.metahub.space/poster/medium/tt4320258/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2019"
+  }
+ ]
+}

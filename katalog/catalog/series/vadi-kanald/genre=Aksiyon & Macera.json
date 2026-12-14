@@ -1,0 +1,43 @@
+{
+ "metas": [
+  {
+   "id": "tt35069642",
+   "type": "series",
+   "name": "Eşref Rüya",
+   "poster": "https://images.metahub.space/poster/medium/tt35069642/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2026"
+  },
+  {
+   "id": "tt34063491",
+   "type": "series",
+   "name": "Uzak Şehir",
+   "poster": "https://images.metahub.space/poster/medium/tt34063491/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–"
+  },
+  {
+   "id": "tt7944276",
+   "type": "series",
+   "name": "İnsanlık Suçu",
+   "poster": "https://images.metahub.space/poster/medium/tt7944276/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2018"
+  },
+  {
+   "id": "tt0845088",
+   "type": "series",
+   "name": "Arka Sokaklar",
+   "poster": "https://images.metahub.space/poster/medium/tt0845088/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2026"
+  },
+  {
+   "id": "tt0341834",
+   "type": "series",
+   "name": "Karaoğlan",
+   "poster": "https://images.metahub.space/poster/medium/tt0341834/img",
+   "posterShape": "poster"
+  }
+ ]
+}

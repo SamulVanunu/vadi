@@ -1,0 +1,35 @@
+{
+ "metas": [
+  {
+   "id": "tt13364024",
+   "type": "series",
+   "name": "Sihirli Annem",
+   "poster": "https://images.metahub.space/poster/medium/tt13364024/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–"
+  },
+  {
+   "id": "tt2239964",
+   "type": "series",
+   "name": "Acayip Hikayeler",
+   "poster": "https://images.metahub.space/poster/medium/tt2239964/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt0834012",
+   "type": "series",
+   "name": "Acemi Cadı",
+   "poster": "https://images.metahub.space/poster/medium/tt0834012/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2007"
+  },
+  {
+   "id": "tt0281426",
+   "type": "series",
+   "name": "Bücür Cadı",
+   "poster": "https://images.metahub.space/poster/medium/tt0281426/img",
+   "posterShape": "poster"
+  }
+ ]
+}

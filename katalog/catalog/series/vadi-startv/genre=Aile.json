@@ -1,0 +1,273 @@
+{
+ "metas": [
+  {
+   "id": "tt43644041",
+   "type": "series",
+   "name": "Tuzlu Kahve",
+   "poster": "https://images.metahub.space/poster/medium/tt43644041/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt38987259",
+   "type": "series",
+   "name": "Sevdiğim Sensin",
+   "poster": "https://images.metahub.space/poster/medium/tt38987259/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt34814664",
+   "type": "series",
+   "name": "Sen Ağlama İstanbul",
+   "poster": "https://images.metahub.space/poster/medium/tt34814664/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2025"
+  },
+  {
+   "id": "tt31315003",
+   "type": "series",
+   "name": "Yan Oda",
+   "poster": "https://images.metahub.space/poster/medium/tt31315003/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2024"
+  },
+  {
+   "id": "tt22719788",
+   "type": "series",
+   "name": "Ömer",
+   "poster": "https://images.metahub.space/poster/medium/tt22719788/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2024"
+  },
+  {
+   "id": "tt21105088",
+   "type": "series",
+   "name": "Yalı Çapkını",
+   "poster": "https://images.metahub.space/poster/medium/tt21105088/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2025"
+  },
+  {
+   "id": "tt22044970",
+   "type": "series",
+   "name": "Toprak ile Fidan",
+   "poster": "https://images.metahub.space/poster/medium/tt22044970/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2023"
+  },
+  {
+   "id": "tt15793068",
+   "type": "series",
+   "name": "Annemizi Saklarken",
+   "poster": "https://images.metahub.space/poster/medium/tt15793068/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2022"
+  },
+  {
+   "id": "tt15471788",
+   "type": "series",
+   "name": "Sana Söz",
+   "poster": "https://images.metahub.space/poster/medium/tt15471788/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–2021"
+  },
+  {
+   "id": "tt13364024",
+   "type": "series",
+   "name": "Sihirli Annem",
+   "poster": "https://images.metahub.space/poster/medium/tt13364024/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–"
+  },
+  {
+   "id": "tt6091552",
+   "type": "series",
+   "name": "Adını Sen Koy",
+   "poster": "https://images.metahub.space/poster/medium/tt6091552/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2018"
+  },
+  {
+   "id": "tt21819764",
+   "type": "series",
+   "name": "Serçe Sarayı",
+   "poster": "https://images.metahub.space/poster/medium/tt21819764/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2015"
+  },
+  {
+   "id": "tt8483530",
+   "type": "series",
+   "name": "Urfalıyam Ezelden",
+   "poster": "https://images.metahub.space/poster/medium/tt8483530/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2014"
+  },
+  {
+   "id": "tt4075230",
+   "type": "series",
+   "name": "Gönül İşleri",
+   "poster": "https://images.metahub.space/poster/medium/tt4075230/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2015"
+  },
+  {
+   "id": "tt4015542",
+   "type": "series",
+   "name": "Güzel Köylü",
+   "poster": "https://images.metahub.space/poster/medium/tt4015542/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2015"
+  },
+  {
+   "id": "tt3671754",
+   "type": "series",
+   "name": "Kardeş Payı",
+   "poster": "https://images.metahub.space/poster/medium/tt3671754/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2015"
+  },
+  {
+   "id": "tt4075196",
+   "type": "series",
+   "name": "Kaderimin Yazıldığı Gün",
+   "poster": "https://images.metahub.space/poster/medium/tt4075196/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2015"
+  },
+  {
+   "id": "tt3315852",
+   "type": "series",
+   "name": "Aramızda Kalsın",
+   "poster": "https://images.metahub.space/poster/medium/tt3315852/img",
+   "posterShape": "poster",
+   "releaseInfo": "2013–2015"
+  },
+  {
+   "id": "tt2673560",
+   "type": "series",
+   "name": "Hayatımın Rolü",
+   "poster": "https://images.metahub.space/poster/medium/tt2673560/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt2322384",
+   "type": "series",
+   "name": "İbreti Ailem",
+   "poster": "https://images.metahub.space/poster/medium/tt2322384/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt2176573",
+   "type": "series",
+   "name": "Kalbim 4 Mevsim",
+   "poster": "https://images.metahub.space/poster/medium/tt2176573/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt13291348",
+   "type": "series",
+   "name": "Koyu Kırmızı",
+   "poster": "https://images.metahub.space/poster/medium/tt13291348/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt10397982",
+   "type": "series",
+   "name": "Cümbür Cemaat Aile",
+   "poster": "https://images.metahub.space/poster/medium/tt10397982/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2010"
+  },
+  {
+   "id": "tt1580417",
+   "type": "series",
+   "name": "Makber",
+   "poster": "https://images.metahub.space/poster/medium/tt1580417/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2010"
+  },
+  {
+   "id": "tt1591621",
+   "type": "series",
+   "name": "Maskeli Balo",
+   "poster": "https://images.metahub.space/poster/medium/tt1591621/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2010"
+  },
+  {
+   "id": "tt2017069",
+   "type": "series",
+   "name": "Aile Reisi",
+   "poster": "https://images.metahub.space/poster/medium/tt2017069/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2009"
+  },
+  {
+   "id": "tt1353608",
+   "type": "series",
+   "name": "Papatyam",
+   "poster": "https://images.metahub.space/poster/medium/tt1353608/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2011"
+  },
+  {
+   "id": "tt5852602",
+   "type": "series",
+   "name": "Benim Annem Bir Melek",
+   "poster": "https://images.metahub.space/poster/medium/tt5852602/img",
+   "posterShape": "poster",
+   "releaseInfo": "2008–2010"
+  },
+  {
+   "id": "tt1282263",
+   "type": "series",
+   "name": "Baba Ocağı",
+   "poster": "https://images.metahub.space/poster/medium/tt1282263/img",
+   "posterShape": "poster",
+   "releaseInfo": "2008–2009"
+  },
+  {
+   "id": "tt0834012",
+   "type": "series",
+   "name": "Acemi Cadı",
+   "poster": "https://images.metahub.space/poster/medium/tt0834012/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2007"
+  },
+  {
+   "id": "tt0299268",
+   "type": "series",
+   "name": "Bizimkiler",
+   "poster": "https://images.metahub.space/poster/medium/tt0299268/img",
+   "posterShape": "poster",
+   "releaseInfo": "1989–2002"
+  },
+  {
+   "id": "tt0346211",
+   "type": "series",
+   "name": "Bir Demet Tiyatro",
+   "poster": "https://images.metahub.space/poster/medium/tt0346211/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt15077834",
+   "type": "series",
+   "name": "Çarli",
+   "poster": "https://images.metahub.space/poster/medium/tt15077834/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt0281426",
+   "type": "series",
+   "name": "Bücür Cadı",
+   "poster": "https://images.metahub.space/poster/medium/tt0281426/img",
+   "posterShape": "poster"
+  }
+ ]
+}

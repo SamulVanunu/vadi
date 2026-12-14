@@ -1,0 +1,52 @@
+{
+ "metas": [
+  {
+   "id": "tt2650286",
+   "type": "series",
+   "name": "Sultan",
+   "poster": "https://images.metahub.space/poster/medium/tt2650286/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012"
+  },
+  {
+   "id": "tt1783916",
+   "type": "series",
+   "name": "Fatmagül'ün Suçu Ne?",
+   "poster": "https://images.metahub.space/poster/medium/tt1783916/img",
+   "posterShape": "poster",
+   "releaseInfo": "2010–2012"
+  },
+  {
+   "id": "tt1478022",
+   "type": "series",
+   "name": "Geniş Aile",
+   "poster": "https://images.metahub.space/poster/medium/tt1478022/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2011"
+  },
+  {
+   "id": "tt1447832",
+   "type": "series",
+   "name": "Bir Bulut Olsam",
+   "poster": "https://images.metahub.space/poster/medium/tt1447832/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2010"
+  },
+  {
+   "id": "tt1147691",
+   "type": "series",
+   "name": "Asi",
+   "poster": "https://images.metahub.space/poster/medium/tt1147691/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–2009"
+  },
+  {
+   "id": "tt1103639",
+   "type": "series",
+   "name": "Menekşe ile Halil",
+   "poster": "https://images.metahub.space/poster/medium/tt1103639/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–2008"
+  }
+ ]
+}

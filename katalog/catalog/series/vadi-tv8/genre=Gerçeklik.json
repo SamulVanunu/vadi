@@ -1,0 +1,28 @@
+{
+ "metas": [
+  {
+   "id": "tt9035628",
+   "type": "series",
+   "name": "MasterChef Türkiye",
+   "poster": "https://images.metahub.space/poster/medium/tt9035628/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–"
+  },
+  {
+   "id": "tt16354542",
+   "type": "series",
+   "name": "Yemekteyiz",
+   "poster": "https://images.metahub.space/poster/medium/tt16354542/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–"
+  },
+  {
+   "id": "tt9089696",
+   "type": "series",
+   "name": "Survivor Türkiye",
+   "poster": "https://images.metahub.space/poster/medium/tt9089696/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–"
+  }
+ ]
+}

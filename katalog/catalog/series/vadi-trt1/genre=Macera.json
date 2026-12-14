@@ -1,0 +1,28 @@
+{
+ "metas": [
+  {
+   "id": "tt7440366",
+   "type": "series",
+   "name": "Mehmetçik Kutlu Zafer",
+   "poster": "https://images.metahub.space/poster/medium/tt7440366/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018–2019"
+  },
+  {
+   "id": "tt4320258",
+   "type": "series",
+   "name": "Diriliş \"Ertuğrul\"",
+   "poster": "https://images.metahub.space/poster/medium/tt4320258/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2019"
+  },
+  {
+   "id": "tt1831164",
+   "type": "series",
+   "name": "Leyla ile Mecnun",
+   "poster": "https://images.metahub.space/poster/medium/tt1831164/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2023"
+  }
+ ]
+}

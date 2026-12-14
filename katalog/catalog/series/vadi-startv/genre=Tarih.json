@@ -1,0 +1,36 @@
+{
+ "metas": [
+  {
+   "id": "tt8081138",
+   "type": "series",
+   "name": "Kalbimin Sultanı",
+   "poster": "https://images.metahub.space/poster/medium/tt8081138/img",
+   "posterShape": "poster",
+   "releaseInfo": "2018"
+  },
+  {
+   "id": "tt4787028",
+   "type": "series",
+   "name": "Muhteşem Yüzyıl Kösem",
+   "poster": "https://images.metahub.space/poster/medium/tt4787028/img",
+   "posterShape": "poster",
+   "releaseInfo": "2015–2017"
+  },
+  {
+   "id": "tt3467380",
+   "type": "series",
+   "name": "Kurt Seyit ve Şura",
+   "poster": "https://images.metahub.space/poster/medium/tt3467380/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2014"
+  },
+  {
+   "id": "tt1848220",
+   "type": "series",
+   "name": "Muhteşem Yüzyıl",
+   "poster": "https://images.metahub.space/poster/medium/tt1848220/img",
+   "posterShape": "poster",
+   "releaseInfo": "2011–2014"
+  }
+ ]
+}

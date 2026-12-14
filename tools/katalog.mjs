@@ -4,7 +4,12 @@
 //   node tools/katalog.mjs --canli    → yalnız canlı TV dosyaları ve manifest
 //
 // Kaynaklar: katalog/kanallar.json (kanallar, yayın adresleri), katalog/diziler/<kanal>.txt
-// (kanalın dizileri) ve katalog/bolumler.json (dizilerin bölüm listeleri; listede olmayan dizi atlanır). Çıktı: katalog/ altındaki manifest.json, catalog/, meta/, stream/. Ağ gerekmez.
+// (kanalın dizileri), katalog/bolumler.json (dizilerin bölüm listeleri; listede olmayan dizi atlanır)
+// ve katalog/yabanci.json (yabancı film/dizi listeleri tür tür + bölümler).
+// Çıktı: katalog/ altındaki manifest.json, catalog/, meta/, stream/. Ağ gerekmez.
+//
+// Kategoriler: Canlı TV türleri, kanal dizilerinde tür süzgeci, yabancı film ve dizilerde
+// Popüler / Yeni Çıkanlar / En Yüksek Puanlı + tür satırları.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -46,10 +51,14 @@ function canliUret() {
     if (existsSync(join(KOK, alt))) rmSync(join(KOK, alt), { recursive: true, force: true });
   }
   const metas = kaynak.canli.map(canliMeta);
-  yaz('catalog/tv/vadi-canli.json', { metas: metas.map(m => ({ id: m.id, type: m.type, name: m.name, poster: m.poster, posterShape: m.posterShape, genres: m.genres })) });
+  const kisa = m => ({ id: m.id, type: m.type, name: m.name, poster: m.poster, posterShape: m.posterShape, genres: m.genres });
+  yaz('catalog/tv/vadi-canli.json', { metas: metas.map(kisa) });
   for (const tur of kaynak.turler) {
     const liste = metas.filter(m => m.genres[0] === tur);
-    if (liste.length) yaz('catalog/tv/vadi-canli/genre=' + tur + '.json', { metas: liste.map(m => ({ id: m.id, type: m.type, name: m.name, poster: m.poster, posterShape: m.posterShape, genres: m.genres })) });
+    if (!liste.length) continue;
+    // Tümü satırındaki tür süzgeci + her tür için ayrı satır
+    yaz('catalog/tv/vadi-canli/genre=' + tur + '.json', { metas: liste.map(kisa) });
+    yaz('catalog/tv/vadi-canli-' + asciiSlug(tur) + '.json', { metas: liste.map(kisa) });
   }
   kaynak.canli.forEach((k, i) => {
     yaz('meta/tv/vaditv-' + k.id + '.json', { meta: metas[i] });
@@ -81,8 +90,12 @@ const TUR = {
   Crime: 'Suç', Documentary: 'Belgesel', Drama: 'Dram', Family: 'Aile', Fantasy: 'Fantastik', History: 'Tarih',
   Horror: 'Korku', Music: 'Müzik', Musical: 'Müzikal', Mystery: 'Gizem', 'Reality-TV': 'Gerçeklik', Romance: 'Romantik',
   'Sci-Fi': 'Bilim Kurgu', Sport: 'Spor', Thriller: 'Gerilim', War: 'Savaş', Western: 'Western', 'Talk-Show': 'Talk Show',
-  'Game-Show': 'Yarışma', News: 'Haber', Short: 'Kısa'
+  'Game-Show': 'Yarışma', News: 'Haber', Short: 'Kısa', 'Action & Adventure': 'Aksiyon & Macera',
+  'War & Politics': 'Savaş & Politika', Soap: 'Pembe Dizi', 'Sci-Fi & Fantasy': 'Bilim Kurgu & Fantastik',
+  Reality: 'Gerçeklik', Kids: 'Çocuk', Talk: 'Talk Show', 'Film-Noir': 'Kara Film'
 };
+
+const asciiSlug = t => norm(t).replace(/ /g, '-');
 
 function diziMeta(tt, ad, v) {
   const tarih = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s + 'T00:00:00.000Z' : undefined);
@@ -108,6 +121,8 @@ function diziMeta(tt, ad, v) {
     }))
   };
 }
+
+const KANAL_TURLERI = {};
 
 function dizilerUret() {
   for (const alt of ['catalog/series', 'meta/series']) {
@@ -138,7 +153,18 @@ function dizilerUret() {
       posterShape: 'poster',
       releaseInfo: d.yil || undefined
     }));
-    if (metas.length) yaz('catalog/series/vadi-' + k.id + '.json', { metas });
+    if (metas.length) {
+      yaz('catalog/series/vadi-' + k.id + '.json', { metas });
+      const turler = {};
+      liste.forEach((d, i) => {
+        (bolum[d.tt].turler || []).forEach(g => {
+          const tr = TUR[g] || g;
+          (turler[tr] = turler[tr] || []).push(metas[i]);
+        });
+      });
+      KANAL_TURLERI[k.id] = Object.keys(turler).filter(t => turler[t].length >= 2).sort((a, b) => turler[b].length - turler[a].length);
+      KANAL_TURLERI[k.id].forEach(t => yaz('catalog/series/vadi-' + k.id + '/genre=' + t + '.json', { metas: turler[t] }));
+    }
     for (const d of liste) {
       if (yazilan.has(d.tt)) continue;
       yazilan.add(d.tt);
@@ -148,27 +174,109 @@ function dizilerUret() {
   }
 }
 
+// ---- yabancı film ve diziler (katalog/yabanci.json) ----
+
+const YAB_SATIR = [['populer', 'Popüler'], ['yeni', 'Yeni Çıkanlar'], ['enyuksek', 'En Yüksek Puanlı']];
+const YAB_KATALOG = [];
+const SAYFA = 100;
+
+function yabanciUret() {
+  for (const alt of ['catalog/movie', 'meta/movie']) {
+    if (existsSync(join(KOK, alt))) rmSync(join(KOK, alt), { recursive: true, force: true });
+  }
+  const veri = oku('yabanci.json');
+  if (!veri) return;
+  const tarih = s => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s + 'T00:00:00.000Z' : undefined);
+  const turler = g => (g || []).map(x => TUR[x] || x);
+  for (const [tip, onek, baslik] of [['movie', 'film', 'Yabancı Film'], ['series', 'dizi', 'Yabancı Dizi']]) {
+    const ogeler = veri.items[tip] || {};
+    const listeler = veri.lists[tip] || {};
+    const sira = YAB_SATIR.concat(Object.keys(listeler).filter(k => !YAB_SATIR.some(x => x[0] === k))
+      .map(k => [k, TUR[k] || k]).sort((a, b) => a[1].localeCompare(b[1], 'tr')));
+    const yazilan = new Set();
+    for (const [anahtar, ad] of sira) {
+      const ids = (listeler[anahtar] || []).filter(id => ogeler[id] && (tip === 'movie' || (ogeler[id].v || []).length));
+      if (ids.length < 5) continue;
+      const id = 'vadi-' + onek + '-' + asciiSlug(anahtar);
+      const kart = tt => ({
+        id: tt, type: tip, name: ogeler[tt].n,
+        poster: 'https://images.metahub.space/poster/medium/' + tt + '/img', posterShape: 'poster',
+        releaseInfo: ogeler[tt].y || undefined, imdbRating: ogeler[tt].r || undefined, genres: turler(ogeler[tt].g)
+      });
+      // 100'lük sayfalar: ilk sayfa <id>.json, sonrakiler <id>/skip=100.json, skip=200.json…
+      for (let bas = 0; bas < ids.length; bas += SAYFA) {
+        const dosya = 'catalog/' + tip + '/' + id + (bas ? '/skip=' + bas : '') + '.json';
+        yaz(dosya, { metas: ids.slice(bas, bas + SAYFA).map(kart) }, true);
+      }
+      const kat = { type: tip, id, name: baslik + ' · ' + ad };
+      if (ids.length > SAYFA) kat.extra = [{ name: 'skip', isRequired: false }];
+      YAB_KATALOG.push(kat);
+      ids.forEach(tt => yazilan.add(tt));
+    }
+    for (const tt of yazilan) {
+      const v = ogeler[tt];
+      const meta = {
+        id: tt, type: tip, name: v.n,
+        poster: 'https://images.metahub.space/poster/medium/' + tt + '/img', posterShape: 'poster',
+        background: 'https://images.metahub.space/background/medium/' + tt + '/img',
+        description: v.d || undefined, releaseInfo: v.y || undefined, genres: turler(v.g),
+        imdbRating: v.r || undefined, runtime: v.t || undefined, released: tarih(v.rel), moviedb_id: v.tm || undefined
+      };
+      if (tip === 'series') {
+        meta.videos = v.v.map(([se, ep, gun, ad]) => ({
+          id: tt + ':' + se + ':' + ep,
+          title: ad || (se === 0 ? 'Özel ' + ep : ep + '. Bölüm'),
+          season: se, episode: ep, released: tarih(gun)
+        }));
+      }
+      yaz('meta/' + tip + '/' + tt + '.json', { meta }, true);
+    }
+    console.log(baslik + ': ' + yazilan.size + ' yapım, ' + YAB_KATALOG.filter(k => k.type === tip).length + ' satır');
+  }
+}
+
 // ---- manifest ----
 
 function manifestUret() {
   const onceki = oku('manifest.json');
+  const canliTurler = kaynak.turler.filter(t => kaynak.canli.some(k => k.tur === t));
   const katalog = [{
-    type: 'tv', id: 'vadi-canli', name: 'Canlı TV',
-    extra: [{ name: 'genre', isRequired: false, options: kaynak.turler.filter(t => kaynak.canli.some(k => k.tur === t)) }],
-    genres: kaynak.turler.filter(t => kaynak.canli.some(k => k.tur === t))
+    type: 'tv', id: 'vadi-canli', name: 'Canlı TV · Tümü',
+    extra: [{ name: 'genre', isRequired: false, options: canliTurler }],
+    genres: canliTurler
   }];
+  canliTurler.forEach(t => katalog.push({ type: 'tv', id: 'vadi-canli-' + asciiSlug(t), name: 'Canlı TV · ' + t }));
   for (const k of kaynak.diziler) {
     const dosya = oku('catalog/series/vadi-' + k.id + '.json');
-    if (dosya && dosya.metas && dosya.metas.length >= 3) katalog.push({ type: 'series', id: 'vadi-' + k.id, name: k.ad + ' Dizileri' });
+    if (!dosya || !dosya.metas || dosya.metas.length < 3) continue;
+    const kat = { type: 'series', id: 'vadi-' + k.id, name: k.ad + ' Dizileri' };
+    let turler = KANAL_TURLERI[k.id];
+    if (!turler) {
+      // --canli ile çalışınca tür listesi mevcut dosyalardan okunur
+      const onceki = oku('manifest.json');
+      const eski = onceki && (onceki.catalogs || []).find(c => c.id === kat.id);
+      turler = eski && eski.genres ? eski.genres : [];
+    }
+    if (turler.length) {
+      kat.extra = [{ name: 'genre', isRequired: false, options: turler }];
+      kat.genres = turler;
+    }
+    katalog.push(kat);
   }
+  let yab = YAB_KATALOG;
+  if (!yab.length) {
+    const onceki = oku('manifest.json');
+    yab = ((onceki && onceki.catalogs) || []).filter(c => /^vadi-(film|dizi)-/.test(c.id));
+  }
+  yab.forEach(c => katalog.push(c));
   const yeni = {
     id: 'com.samulvanunu.vadi.katalog',
     version: '1.0.0',
     name: 'Vadi Katalog',
-    description: 'Türk TV kanallarının dizileri ve canlı yayınları. Dizilerin bölümleri Vadi eklentisinden oynar.',
+    description: 'Türk TV kanallarının dizileri, canlı yayınlar ve yabancı film/diziler; hepsi kategori kategori. Bölüm ve filmler Vadi eklentisinden oynar.',
     logo: HAM + '/resimler/vadi.png',
     resources: ['catalog', 'meta', 'stream'],
-    types: ['tv', 'series'],
+    types: ['tv', 'series', 'movie'],
     idPrefixes: ['vaditv-', 'tt'],
     catalogs: katalog,
     behaviorHints: { configurable: false, configurationRequired: false }
@@ -184,5 +292,8 @@ function manifestUret() {
 }
 
 canliUret();
-if (!yalnizCanli) dizilerUret();
+if (!yalnizCanli) {
+  dizilerUret();
+  yabanciUret();
+}
 manifestUret();

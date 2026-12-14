@@ -1,0 +1,106 @@
+{
+ "metas": [
+  {
+   "id": "tt49559461",
+   "type": "series",
+   "name": "Cevher",
+   "poster": "https://images.metahub.space/poster/medium/tt49559461/img",
+   "posterShape": "poster",
+   "releaseInfo": "2026–"
+  },
+  {
+   "id": "tt33097843",
+   "type": "series",
+   "name": "Kalpazan",
+   "poster": "https://images.metahub.space/poster/medium/tt33097843/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2024"
+  },
+  {
+   "id": "tt21764804",
+   "type": "series",
+   "name": "Aile",
+   "poster": "https://images.metahub.space/poster/medium/tt21764804/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2024"
+  },
+  {
+   "id": "tt14810626",
+   "type": "series",
+   "name": "Üç Kuruş",
+   "poster": "https://images.metahub.space/poster/medium/tt14810626/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–"
+  },
+  {
+   "id": "tt12735946",
+   "type": "series",
+   "name": "Arıza",
+   "poster": "https://images.metahub.space/poster/medium/tt12735946/img",
+   "posterShape": "poster",
+   "releaseInfo": "2020–2021"
+  },
+  {
+   "id": "tt7431994",
+   "type": "series",
+   "name": "Çukur",
+   "poster": "https://images.metahub.space/poster/medium/tt7431994/img",
+   "posterShape": "poster",
+   "releaseInfo": "2017–2021"
+  },
+  {
+   "id": "tt6051216",
+   "type": "series",
+   "name": "İçerde",
+   "poster": "https://images.metahub.space/poster/medium/tt6051216/img",
+   "posterShape": "poster",
+   "releaseInfo": "2016–2017"
+  },
+  {
+   "id": "tt2275071",
+   "type": "series",
+   "name": "Suskunlar",
+   "poster": "https://images.metahub.space/poster/medium/tt2275071/img",
+   "posterShape": "poster",
+   "releaseInfo": "2012–2012"
+  },
+  {
+   "id": "tt1534360",
+   "type": "series",
+   "name": "Ezel",
+   "poster": "https://images.metahub.space/poster/medium/tt1534360/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2011"
+  },
+  {
+   "id": "tt1018501",
+   "type": "series",
+   "name": "Kurtlar Vadisi Pusu",
+   "poster": "https://images.metahub.space/poster/medium/tt1018501/img",
+   "posterShape": "poster",
+   "releaseInfo": "2007–"
+  },
+  {
+   "id": "tt0421384",
+   "type": "series",
+   "name": "Kurtlar Vadisi",
+   "poster": "https://images.metahub.space/poster/medium/tt0421384/img",
+   "posterShape": "poster",
+   "releaseInfo": "2003–2005"
+  },
+  {
+   "id": "tt1102763",
+   "type": "series",
+   "name": "Kuzey Rüzgarı",
+   "poster": "https://images.metahub.space/poster/medium/tt1102763/img",
+   "posterShape": "poster"
+  },
+  {
+   "id": "tt6363268",
+   "type": "series",
+   "name": "Ustura Kemal",
+   "poster": "https://images.metahub.space/poster/medium/tt6363268/img",
+   "posterShape": "poster"
+  }
+ ]
+}
