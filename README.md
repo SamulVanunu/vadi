@@ -39,6 +39,18 @@ siteleri yalnız animasyonlarda aranır; diğer yapımlarda bu sitelere istek gi
 Alan adları `config.json` ve `providers/turkce.js` içindeki `DEFAULT_CONFIG`'te durur;
 bir site adres değiştirirse ikisinde de güncellenir.
 
+## Global Kaynaklar'daki siteler
+
+VixSrc (İngilizce/İtalyanca HLS), Internet Archive (kamu malı filmler), OpenSubtitles
+(Türkçe/İngilizce altyazı ekleme).
+
+Hint indirme siteleri (Hintçe/çift ses, 480p–4K MKV): HDHub4u, 4KHDHub, MoviesDrive,
+VegaMovies, MoviesMod, UHDMovies (HubCloud, HubCdn, Hubstream, Pixeldrain, StreamTape,
+Driveseed/Video-Seed zincirleri çözülür; ölü dosya bağlantıları elenir), MultiMovies ve
+HDPlay4u (HLS).
+
+Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
+
 ## Kurulum
 
 1. Nuvio → **Ayarlar → Local Scrapers** (sürüme göre *Plugins*) → **Add Repository**

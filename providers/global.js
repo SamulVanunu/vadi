@@ -220,7 +220,17 @@ async function request(url, opts) {
     var res = await fetch(url, init);
     if (timedOut) throw new Error('zaman aşımı');
     var text = await res.text();
-    return { status: res.status, text: text, finalUrl: res.url || url };
+    var basliklar = {};
+    ['set-cookie', 'location', 'content-type', 'hx-redirect', 'refresh'].forEach(function (ad) {
+      try {
+        if (res.headers && typeof res.headers.get === 'function') basliklar[ad] = res.headers.get(ad) || '';
+      } catch (e) { basliklar[ad] = ''; }
+    });
+    return {
+      status: res.status, text: text, finalUrl: res.url || url,
+      setCookie: basliklar['set-cookie'] || '', location: basliklar.location || '',
+      headers: basliklar
+    };
   } catch (e) {
     if (timedOut) throw new Error('zaman aşımı');
     if (e && /abort/i.test(e.name || '')) throw new Error('zaman aşımı');
@@ -246,7 +256,7 @@ function httpPostForm(url, fields, opts) {
     'Content-Type': 'application/x-www-form-urlencoded',
     'X-Requested-With': 'XMLHttpRequest'
   }, opts.headers || {});
-  return request(url, { method: 'POST', body: formEncode(fields), headers: headers, timeoutMs: opts.timeoutMs });
+  return request(url, { method: 'POST', body: formEncode(fields), headers: headers, timeoutMs: opts.timeoutMs, redirect: opts.redirect });
 }
 
 async function getJson(url, opts) {
@@ -330,7 +340,9 @@ async function tmdbDetails(ctx, tmdbId, mediaType) {
       title: isTv ? data.name : data.title,
       originalTitle: isTv ? data.original_name : data.original_title,
       year: yearOf(isTv ? data.first_air_date : data.release_date),
-      imdbId: (data.external_ids && data.external_ids.imdb_id) || data.imdb_id || null
+      imdbId: (data.external_ids && data.external_ids.imdb_id) || data.imdb_id || null,
+      genreIds: Array.isArray(data.genres) ? data.genres.map(function (g) { return g && g.id; }) : undefined,
+      originalLanguage: data.original_language || null
     };
   }
   var wd = await wikidataDetails(ctx, tmdbId, isTv);
@@ -352,6 +364,14 @@ var DEFAULT_CONFIG = {
   sources: {
     vixsrc: { enabled: true, priority: 1, domains: ['https://vixsrc.to'] },
     archive: { enabled: true, priority: 2, domains: ['https://archive.org'] },
+    hdhub4u: { enabled: true, priority: 3, search: ['https://search.pingora.fyi'], domains: ['https://new17.hdhub4u.cl'] },
+    fourkhdhub: { enabled: true, priority: 4, domains: ['https://4khdhub.one'] },
+    moviesdrive: { enabled: true, priority: 5, domains: ['https://new6.moviesdrive.cyou'] },
+    vegamovies: { enabled: true, priority: 6, domains: ['https://vegamoviez.cv'] },
+    moviesmod: { enabled: true, priority: 7, domains: ['https://moviesmod.meme'] },
+    uhdmovies: { enabled: true, priority: 8, domains: ['https://uhdmovies.us.org'] },
+    multimovies: { enabled: true, priority: 9, domains: ['https://m1.multimovies.courses'] },
+    hdplay4u: { enabled: true, priority: 10, domains: ['https://hdplay4u.tv'] },
     opensubtitles: { enabled: true, priority: 100, domains: ['https://opensubtitles-v3.strem.io'] }
   }
 };
@@ -701,7 +721,10 @@ async function getStreams(tmdbId, mediaType, season, episode, deps) {
   var http = {
     get: enjekte.get || function (url, opts) { return httpGet(url, opts); },
     postForm: enjekte.postForm || function (url, fields, opts) { return httpPostForm(url, fields, opts); },
-    getJson: enjekte.getJson || function (url, opts) { return getJson(url, opts); }
+    getJson: enjekte.getJson || function (url, opts) { return getJson(url, opts); },
+    post: enjekte.post || function (url, body, opts) {
+      return request(url, Object.assign({}, opts || {}, { method: 'POST', body: body }));
+    }
   };
   var ctx = {
     http: http,
@@ -743,6 +766,2059 @@ async function getStreams(tmdbId, mediaType, season, episode, deps) {
   return attachSubtitles(streams, subs);
 }
 
+// ---- kripto (saf JS; QuickJS'te crypto.subtle yok) ----
+// Bayt dizileri düz sayı dizisi (0..255) olarak taşınır.
+
+function strBytes(s) {
+  var out = [];
+  var str = String(s == null ? '' : s);
+  for (var i = 0; i < str.length; i += 1) out.push(str.charCodeAt(i) & 255);
+  return out;
+}
+
+function utf8Bytes(s) {
+  var out = [];
+  var str = String(s == null ? '' : s);
+  for (var i = 0; i < str.length; i += 1) {
+    var c = str.charCodeAt(i);
+    if (c >= 0xd800 && c < 0xdc00 && i + 1 < str.length) {
+      var d = str.charCodeAt(i + 1);
+      if (d >= 0xdc00 && d < 0xe000) {
+        c = 0x10000 + ((c - 0xd800) << 10) + (d - 0xdc00);
+        i += 1;
+      }
+    }
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+  }
+  return out;
+}
+
+function utf8Text(bytes) {
+  var out = '';
+  var i = 0;
+  while (i < bytes.length) {
+    var c = bytes[i++];
+    if (c < 0x80) out += String.fromCharCode(c);
+    else if (c >= 0xc0 && c < 0xe0) out += String.fromCharCode(((c & 31) << 6) | (bytes[i++] & 63));
+    else if (c >= 0xe0 && c < 0xf0) {
+      out += String.fromCharCode(((c & 15) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63));
+    } else if (c >= 0xf0) {
+      var cp = ((c & 7) << 18) | ((bytes[i++] & 63) << 12) | ((bytes[i++] & 63) << 6) | (bytes[i++] & 63);
+      cp -= 0x10000;
+      out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 1023));
+    } else {
+      out += String.fromCharCode(c);
+    }
+  }
+  return out;
+}
+
+function hexBytes(hex) {
+  var s = String(hex || '').replace(/[^0-9a-f]/gi, '');
+  var out = [];
+  for (var i = 0; i + 1 < s.length; i += 2) out.push(parseInt(s.substr(i, 2), 16));
+  return out;
+}
+
+var B64_ALFABE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+// atob'a güvenmeden (url-safe ve boşluklu girdiye de dayanıklı) base64 → bayt.
+function base64Bytes(s) {
+  var clean = String(s || '').replace(/\\\//g, '/').replace(/-/g, '+').replace(/_/g, '/')
+    .replace(/[^A-Za-z0-9+/]/g, '');
+  var out = [];
+  for (var i = 0; i < clean.length; i += 4) {
+    var a = B64_ALFABE.indexOf(clean.charAt(i));
+    var b = B64_ALFABE.indexOf(clean.charAt(i + 1));
+    var c = i + 2 < clean.length ? B64_ALFABE.indexOf(clean.charAt(i + 2)) : -1;
+    var d = i + 3 < clean.length ? B64_ALFABE.indexOf(clean.charAt(i + 3)) : -1;
+    if (a < 0 || b < 0) break;
+    out.push(((a << 2) | (b >> 4)) & 255);
+    if (c >= 0) out.push((((b & 15) << 4) | (c >> 2)) & 255);
+    if (d >= 0) out.push((((c & 3) << 6) | d) & 255);
+  }
+  return out;
+}
+
+function base64Latin1(s) {
+  var b = base64Bytes(s);
+  var out = '';
+  for (var i = 0; i < b.length; i += 1) out += String.fromCharCode(b[i]);
+  return out;
+}
+
+// --- MD5 ---
+var MD5_S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
+  5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
+  4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+  6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
+var MD5_K = (function () {
+  var k = [];
+  for (var i = 0; i < 64; i += 1) k.push(Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0);
+  return k;
+})();
+
+function md5(bytes) {
+  var msg = bytes.slice();
+  var bitLen = bytes.length * 8;
+  msg.push(0x80);
+  while (msg.length % 64 !== 56) msg.push(0);
+  for (var i = 0; i < 8; i += 1) msg.push(Math.floor(bitLen / Math.pow(2, 8 * i)) & 255);
+  var a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+  for (var off = 0; off < msg.length; off += 64) {
+    var M = [];
+    for (var j = 0; j < 16; j += 1) {
+      var p = off + j * 4;
+      M.push((msg[p] | (msg[p + 1] << 8) | (msg[p + 2] << 16) | (msg[p + 3] << 24)) >>> 0);
+    }
+    var A = a0, B = b0, C = c0, D = d0;
+    for (var t = 0; t < 64; t += 1) {
+      var F, g;
+      if (t < 16) { F = (B & C) | (~B & D); g = t; }
+      else if (t < 32) { F = (D & B) | (~D & C); g = (5 * t + 1) % 16; }
+      else if (t < 48) { F = B ^ C ^ D; g = (3 * t + 5) % 16; }
+      else { F = C ^ (B | ~D); g = (7 * t) % 16; }
+      F = (F + A + MD5_K[t] + M[g]) >>> 0;
+      A = D; D = C; C = B;
+      B = (B + ((F << MD5_S[t]) | (F >>> (32 - MD5_S[t])))) >>> 0;
+    }
+    a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+  }
+  var out = [];
+  [a0, b0, c0, d0].forEach(function (w) {
+    out.push(w & 255, (w >>> 8) & 255, (w >>> 16) & 255, (w >>> 24) & 255);
+  });
+  return out;
+}
+
+// --- SHA-256 (kelime çıktısı + bayt çıktısı) ---
+var SHA256_K = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+
+function sha256Words(bytes) {
+  var msg = bytes.slice();
+  var bitLen = bytes.length * 8;
+  msg.push(0x80);
+  while (msg.length % 64 !== 56) msg.push(0);
+  for (var i = 7; i >= 0; i -= 1) msg.push(Math.floor(bitLen / Math.pow(2, 8 * i)) & 255);
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  var W = new Array(64);
+  for (var off = 0; off < msg.length; off += 64) {
+    for (var t = 0; t < 16; t += 1) {
+      var p = off + t * 4;
+      W[t] = ((msg[p] << 24) | (msg[p + 1] << 16) | (msg[p + 2] << 8) | msg[p + 3]) >>> 0;
+    }
+    for (t = 16; t < 64; t += 1) {
+      var x = W[t - 15], y = W[t - 2];
+      var s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+      var s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+      W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (t = 0; t < 64; t += 1) {
+      var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      var ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + SHA256_K[t] + W[t]) >>> 0;
+      var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H;
+}
+
+// --- SHA-512 (64 bit kelimeler hi/lo 32 bit çiftleri) ---
+var SHA512_K = (function () {
+  var hex = '428a2f98d728ae22 7137449123ef65cd b5c0fbcfec4d3b2f e9b5dba58189dbbc 3956c25bf348b538 ' +
+    '59f111f1b605d019 923f82a4af194f9b ab1c5ed5da6d8118 d807aa98a3030242 12835b0145706fbe ' +
+    '243185be4ee4b28c 550c7dc3d5ffb4e2 72be5d74f27b896f 80deb1fe3b1696b1 9bdc06a725c71235 ' +
+    'c19bf174cf692694 e49b69c19ef14ad2 efbe4786384f25e3 0fc19dc68b8cd5b5 240ca1cc77ac9c65 ' +
+    '2de92c6f592b0275 4a7484aa6ea6e483 5cb0a9dcbd41fbd4 76f988da831153b5 983e5152ee66dfab ' +
+    'a831c66d2db43210 b00327c898fb213f bf597fc7beef0ee4 c6e00bf33da88fc2 d5a79147930aa725 ' +
+    '06ca6351e003826f 142929670a0e6e70 27b70a8546d22ffc 2e1b21385c26c926 4d2c6dfc5ac42aed ' +
+    '53380d139d95b3df 650a73548baf63de 766a0abb3c77b2a8 81c2c92e47edaee6 92722c851482353b ' +
+    'a2bfe8a14cf10364 a81a664bbc423001 c24b8b70d0f89791 c76c51a30654be30 d192e819d6ef5218 ' +
+    'd69906245565a910 f40e35855771202a 106aa07032bbd1b8 19a4c116b8d2d0c8 1e376c085141ab53 ' +
+    '2748774cdf8eeb99 34b0bcb5e19b48a8 391c0cb3c5c95a63 4ed8aa4ae3418acb 5b9cca4f7763e373 ' +
+    '682e6ff3d6b2b8a3 748f82ee5defb2fc 78a5636f43172f60 84c87814a1f0ab72 8cc702081a6439ec ' +
+    '90befffa23631e28 a4506cebde82bde9 bef9a3f7b2c67915 c67178f2e372532b ca273eceea26619c ' +
+    'd186b8c721c0c207 eada7dd6cde0eb1e f57d4f7fee6ed178 06f067aa72176fba 0a637dc5a2c898a6 ' +
+    '113f9804bef90dae 1b710b35131c471b 28db77f523047d84 32caab7b40c72493 3c9ebe0a15c9bebc ' +
+    '431d67c49c100d4c 4cc5d4becb3e42b6 597f299cfc657e2a 5fcb6fab3ad6faec 6c44198c4a475817';
+  return hex.split(' ').map(function (h) {
+    return [parseInt(h.slice(0, 8), 16) >>> 0, parseInt(h.slice(8), 16) >>> 0];
+  });
+})();
+
+// hi/lo 32 bit çiftleri; ara dizi üretmeden tek blok sıkıştırma.
+var SHA512_IV = [0x6a09e667, 0xf3bcc908, 0xbb67ae85, 0x84caa73b, 0x3c6ef372, 0xfe94f82b, 0xa54ff53a, 0x5f1d36f1,
+  0x510e527f, 0xade682d1, 0x9b05688c, 0x2b3e6c1f, 0x1f83d9ab, 0xfb41bd6b, 0x5be0cd19, 0x137e2179];
+var SHA512_KF = (function () {
+  var out = [];
+  SHA512_K.forEach(function (p) { out.push(p[0] | 0, p[1] | 0); });
+  return out;
+})();
+var SHA512_W = new Array(160);
+var TWO32 = 4294967296;
+
+function sha512Block(H, m, off) {
+  var W = SHA512_W;
+  var t, i;
+  for (t = 0; t < 16; t += 1) {
+    i = off + t * 8;
+    W[2 * t] = (m[i] << 24) | (m[i + 1] << 16) | (m[i + 2] << 8) | m[i + 3];
+    W[2 * t + 1] = (m[i + 4] << 24) | (m[i + 5] << 16) | (m[i + 6] << 8) | m[i + 7];
+  }
+  for (t = 16; t < 80; t += 1) {
+    var xh = W[2 * (t - 15)], xl = W[2 * (t - 15) + 1];
+    var yh = W[2 * (t - 2)], yl = W[2 * (t - 2) + 1];
+    var s0h = ((xh >>> 1) | (xl << 31)) ^ ((xh >>> 8) | (xl << 24)) ^ (xh >>> 7);
+    var s0l = ((xl >>> 1) | (xh << 31)) ^ ((xl >>> 8) | (xh << 24)) ^ ((xl >>> 7) | (xh << 25));
+    var s1h = ((yh >>> 19) | (yl << 13)) ^ ((yl >>> 29) | (yh << 3)) ^ (yh >>> 6);
+    var s1l = ((yl >>> 19) | (yh << 13)) ^ ((yh >>> 29) | (yl << 3)) ^ ((yl >>> 6) | (yh << 26));
+    var lo = (s0l >>> 0) + (s1l >>> 0) + (W[2 * (t - 16) + 1] >>> 0) + (W[2 * (t - 7) + 1] >>> 0);
+    W[2 * t] = (s0h + s1h + W[2 * (t - 16)] + W[2 * (t - 7)] + Math.floor(lo / TWO32)) | 0;
+    W[2 * t + 1] = lo | 0;
+  }
+  var ah = H[0], al = H[1], bh = H[2], bl = H[3], ch = H[4], cl = H[5], dh = H[6], dl = H[7];
+  var eh = H[8], el = H[9], fh = H[10], fl = H[11], gh = H[12], gl = H[13], hh = H[14], hl = H[15];
+  for (t = 0; t < 80; t += 1) {
+    var S1h = ((eh >>> 14) | (el << 18)) ^ ((eh >>> 18) | (el << 14)) ^ ((el >>> 9) | (eh << 23));
+    var S1l = ((el >>> 14) | (eh << 18)) ^ ((el >>> 18) | (eh << 14)) ^ ((eh >>> 9) | (el << 23));
+    var chh = (eh & fh) ^ (~eh & gh);
+    var chl = (el & fl) ^ (~el & gl);
+    var t1l = (hl >>> 0) + (S1l >>> 0) + (chl >>> 0) + (SHA512_KF[2 * t + 1] >>> 0) + (W[2 * t + 1] >>> 0);
+    var t1h = (hh + S1h + chh + SHA512_KF[2 * t] + W[2 * t] + Math.floor(t1l / TWO32)) | 0;
+    t1l = t1l | 0;
+    var S0h = ((ah >>> 28) | (al << 4)) ^ ((al >>> 2) | (ah << 30)) ^ ((al >>> 7) | (ah << 25));
+    var S0l = ((al >>> 28) | (ah << 4)) ^ ((ah >>> 2) | (al << 30)) ^ ((ah >>> 7) | (al << 25));
+    var mjh = (ah & bh) ^ (ah & ch) ^ (bh & ch);
+    var mjl = (al & bl) ^ (al & cl) ^ (bl & cl);
+    var t2l = (S0l >>> 0) + (mjl >>> 0);
+    var t2h = (S0h + mjh + Math.floor(t2l / TWO32)) | 0;
+    hh = gh; hl = gl; gh = fh; gl = fl; fh = eh; fl = el;
+    var nel = (dl >>> 0) + (t1l >>> 0);
+    eh = (dh + t1h + Math.floor(nel / TWO32)) | 0; el = nel | 0;
+    dh = ch; dl = cl; ch = bh; cl = bl; bh = ah; bl = al;
+    var nal = (t1l >>> 0) + (t2l >>> 0);
+    ah = (t1h + t2h + Math.floor(nal / TWO32)) | 0; al = nal | 0;
+  }
+  var cur = [ah, al, bh, bl, ch, cl, dh, dl, eh, el, fh, fl, gh, gl, hh, hl];
+  for (i = 0; i < 16; i += 2) {
+    var sl = (H[i + 1] >>> 0) + (cur[i + 1] >>> 0);
+    H[i] = (H[i] + cur[i] + Math.floor(sl / TWO32)) | 0;
+    H[i + 1] = sl | 0;
+  }
+}
+
+// state: başlangıç durumu (kopyalanır); prefixLen: o duruma kadar işlenmiş bayt sayısı.
+function sha512Run(state, prefixLen, bytes) {
+  var H = state.slice();
+  var msg = bytes.slice();
+  var bitLen = (prefixLen + bytes.length) * 8;
+  msg.push(0x80);
+  while (msg.length % 128 !== 112) msg.push(0);
+  for (var z = 0; z < 8; z += 1) msg.push(0);
+  for (var i = 7; i >= 0; i -= 1) msg.push(Math.floor(bitLen / Math.pow(2, 8 * i)) & 255);
+  for (var off = 0; off < msg.length; off += 128) sha512Block(H, msg, off);
+  return H;
+}
+
+function sha512Out(H) {
+  var out = [];
+  for (var i = 0; i < 16; i += 1) {
+    var w = H[i];
+    out.push((w >>> 24) & 255, (w >>> 16) & 255, (w >>> 8) & 255, w & 255);
+  }
+  return out;
+}
+
+function sha512(bytes) {
+  return sha512Out(sha512Run(SHA512_IV, 0, bytes));
+}
+
+// HMAC anahtar blokları bir kez sıkıştırılır (PBKDF2'de tur başına 2 blok).
+function hmacSha512Keyed(key) {
+  var k = key.length > 128 ? sha512(key) : key.slice();
+  while (k.length < 128) k.push(0);
+  var ip = [];
+  var op = [];
+  for (var i = 0; i < 128; i += 1) { ip.push(k[i] ^ 0x36); op.push(k[i] ^ 0x5c); }
+  var inner = SHA512_IV.slice();
+  var outer = SHA512_IV.slice();
+  sha512Block(inner, ip, 0);
+  sha512Block(outer, op, 0);
+  return function (message) {
+    return sha512Out(sha512Run(outer, 128, sha512Out(sha512Run(inner, 128, message))));
+  };
+}
+
+function hmacSha512(key, message) {
+  return hmacSha512Keyed(key)(message);
+}
+
+// PBKDF2-HMAC-SHA512.
+function pbkdf2Sha512(password, salt, rounds, size) {
+  var mac = hmacSha512Keyed(password);
+  var out = [];
+  for (var block = 1; out.length < size; block += 1) {
+    var u = mac(salt.concat([(block >>> 24) & 255, (block >>> 16) & 255, (block >>> 8) & 255, block & 255]));
+    var acc = u.slice();
+    for (var r = 1; r < rounds; r += 1) {
+      u = mac(u);
+      for (var j = 0; j < acc.length; j += 1) acc[j] ^= u[j];
+    }
+    out = out.concat(acc);
+  }
+  return out.slice(0, size);
+}
+
+// --- AES (yalnız çözme; 128/192/256 bit anahtar) ---
+var AES_SBOX = [];
+var AES_INV = [];
+(function () {
+  var p = 1;
+  var q = 1;
+  AES_SBOX[0] = 0x63;
+  do {
+    p = (p ^ ((p << 1) & 255) ^ (p & 0x80 ? 0x1b : 0)) & 255;
+    q ^= q << 1;
+    q ^= q << 2;
+    q ^= q << 4;
+    q &= 255;
+    if (q & 0x80) q ^= 0x09;
+    var x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4));
+    AES_SBOX[p] = (x ^ 0x63) & 255;
+  } while (p !== 1);
+  for (var i = 0; i < 256; i += 1) AES_INV[AES_SBOX[i]] = i;
+})();
+
+function gfMul(a, b) {
+  var r = 0;
+  for (var i = 0; i < 8; i += 1) {
+    if (b & 1) r ^= a;
+    var hi = a & 0x80;
+    a = (a << 1) & 255;
+    if (hi) a ^= 0x1b;
+    b >>= 1;
+  }
+  return r;
+}
+
+function aesExpandKey(key) {
+  var nk = key.length / 4;
+  var nr = nk + 6;
+  var w = [];
+  for (var i = 0; i < nk; i += 1) w.push([key[4 * i], key[4 * i + 1], key[4 * i + 2], key[4 * i + 3]]);
+  var rcon = 1;
+  for (i = nk; i < 4 * (nr + 1); i += 1) {
+    var t = w[i - 1].slice();
+    if (i % nk === 0) {
+      t = [AES_SBOX[t[1]] ^ rcon, AES_SBOX[t[2]], AES_SBOX[t[3]], AES_SBOX[t[0]]];
+      rcon = gfMul(rcon, 2);
+    } else if (nk > 6 && i % nk === 4) {
+      t = [AES_SBOX[t[0]], AES_SBOX[t[1]], AES_SBOX[t[2]], AES_SBOX[t[3]]];
+    }
+    w.push([w[i - nk][0] ^ t[0], w[i - nk][1] ^ t[1], w[i - nk][2] ^ t[2], w[i - nk][3] ^ t[3]]);
+  }
+  return { w: w, nr: nr };
+}
+
+function aesDecryptBlock(ks, block) {
+  var s = block.slice();
+  var w = ks.w;
+  var nr = ks.nr;
+  function addRound(r) {
+    for (var c = 0; c < 4; c += 1) for (var b = 0; b < 4; b += 1) s[c * 4 + b] ^= w[r * 4 + c][b];
+  }
+  addRound(nr);
+  for (var round = nr - 1; round >= 0; round -= 1) {
+    // ters satır kaydırma
+    var t = s.slice();
+    for (var c = 0; c < 4; c += 1) {
+      for (var r = 0; r < 4; r += 1) s[c * 4 + r] = t[((c - r + 4) % 4) * 4 + r];
+    }
+    for (var i = 0; i < 16; i += 1) s[i] = AES_INV[s[i]];
+    addRound(round);
+    if (round > 0) {
+      for (c = 0; c < 4; c += 1) {
+        var a0 = s[c * 4], a1 = s[c * 4 + 1], a2 = s[c * 4 + 2], a3 = s[c * 4 + 3];
+        s[c * 4] = gfMul(a0, 14) ^ gfMul(a1, 11) ^ gfMul(a2, 13) ^ gfMul(a3, 9);
+        s[c * 4 + 1] = gfMul(a0, 9) ^ gfMul(a1, 14) ^ gfMul(a2, 11) ^ gfMul(a3, 13);
+        s[c * 4 + 2] = gfMul(a0, 13) ^ gfMul(a1, 9) ^ gfMul(a2, 14) ^ gfMul(a3, 11);
+        s[c * 4 + 3] = gfMul(a0, 11) ^ gfMul(a1, 13) ^ gfMul(a2, 9) ^ gfMul(a3, 14);
+      }
+    }
+  }
+  return s;
+}
+
+// AES-CBC çözme + PKCS#7 dolgu temizliği.
+function aesCbcDecrypt(key, iv, data) {
+  var ks = aesExpandKey(key);
+  var out = [];
+  var prev = iv;
+  for (var off = 0; off + 16 <= data.length; off += 16) {
+    var block = data.slice(off, off + 16);
+    var plain = aesDecryptBlock(ks, block);
+    for (var i = 0; i < 16; i += 1) out.push(plain[i] ^ prev[i]);
+    prev = block;
+  }
+  var pad = out[out.length - 1];
+  if (pad > 0 && pad <= 16) out = out.slice(0, out.length - pad);
+  return out;
+}
+
+// CryptoJS uyumlu parola tabanlı AES-256-CBC (EVP_BytesToKey, MD5, tek tur).
+function evpDecrypt(cipherB64, password, saltHex, ivHex) {
+  var pw = utf8Bytes(password);
+  var salt = hexBytes(saltHex);
+  var d1 = md5(pw.concat(salt));
+  var d2 = md5(d1.concat(pw).concat(salt));
+  return utf8Text(aesCbcDecrypt(d1.concat(d2), hexBytes(ivHex), base64Bytes(cipherB64)));
+}
+
+// ---- global ortak yardımcılar (indirme siteleri, yönlendirme zincirleri) ----
+
+var G_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+function gHeaders(referer, extra) {
+  var h = { 'User-Agent': G_UA, 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' };
+  if (referer) h.Referer = referer;
+  Object.keys(extra || {}).forEach(function (k) { h[k] = extra[k]; });
+  return h;
+}
+
+function gRot13(s) {
+  return String(s || '').replace(/[a-zA-Z]/g, function (c) {
+    var b = c <= 'Z' ? 65 : 97;
+    return String.fromCharCode((c.charCodeAt(0) - b + 13) % 26 + b);
+  });
+}
+
+function gB64(s) {
+  return base64Latin1(String(s || '').trim());
+}
+
+function gB64Url(s) {
+  return utf8Text(base64Bytes(s));
+}
+
+function gAttr(tag, name) {
+  var m = new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i').exec(String(tag || ''));
+  return m ? decodeEntities(m[1] !== undefined ? m[1] : (m[2] !== undefined ? m[2] : m[3])) : '';
+}
+
+// <a …>metin</a> listesi: {href, text, tag, index}
+function gAnchors(html) {
+  var out = [];
+  var re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  var m;
+  var text = String(html || '');
+  while ((m = re.exec(text))) {
+    out.push({ href: gAttr(m[0].slice(0, m[0].indexOf('>') + 1), 'href'), text: stripTags(m[2]), tag: m[1], index: m.index });
+  }
+  return out;
+}
+
+// Başlangıç noktasından sonraki ilk eşleşen etiketin bittiği yere kadar dilim.
+function gSliceUntil(html, from, stopRe) {
+  var rest = String(html || '').slice(from);
+  var m = stopRe.exec(rest);
+  return m ? rest.slice(0, m.index) : rest;
+}
+
+// class değerinde verilen sözcüğü taşıyan öğelerin başlangıç indeksleri.
+function gClassStarts(html, cls) {
+  var re = new RegExp('<[a-z0-9]+\\b[^>]*class\\s*=\\s*["\'](?:[^"\']*\\s)?' + cls + '(?:\\s[^"\']*)?["\'][^>]*>', 'gi');
+  var out = [];
+  var m;
+  while ((m = re.exec(String(html || '')))) out.push({ index: m.index, end: re.lastIndex, tag: m[0] });
+  return out;
+}
+
+// Aynı sınıfla açılan ardışık blokları ayırır (her blok bir sonrakine dek).
+function gClassBlocks(html, cls, limit) {
+  var starts = gClassStarts(html, cls);
+  var out = [];
+  for (var i = 0; i < starts.length; i += 1) {
+    var end = i + 1 < starts.length ? starts[i + 1].index : Math.min(String(html).length, starts[i].index + (limit || 20000));
+    out.push({ tag: starts[i].tag, html: String(html).slice(starts[i].index, end) });
+  }
+  return out;
+}
+
+function gClassText(html, cls) {
+  var re = new RegExp('<([a-z0-9]+)\\b[^>]*class\\s*=\\s*["\'](?:[^"\']*\\s)?' + cls + '(?:\\s[^"\']*)?["\'][^>]*>([\\s\\S]*?)<\\/\\1>', 'i');
+  var m = re.exec(String(html || ''));
+  return m ? stripTags(m[2]) : '';
+}
+
+function gIdText(html, id) {
+  var re = new RegExp('<([a-z0-9]+)\\b[^>]*id\\s*=\\s*["\']' + id + '["\'][^>]*>([\\s\\S]*?)<\\/\\1>', 'i');
+  var m = re.exec(String(html || ''));
+  return m ? stripTags(m[2]) : '';
+}
+
+function gTitle(html) {
+  var m = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(String(html || ''));
+  return m ? stripTags(m[1]) : '';
+}
+
+// <form> alanları: {action, fields}
+function gForm(html, attrRe) {
+  var re = /<form\b([^>]*)>([\s\S]*?)<\/form>/gi;
+  var m;
+  while ((m = re.exec(String(html || '')))) {
+    if (attrRe && !attrRe.test(m[1])) continue;
+    var fields = {};
+    var inp = /<input\b[^>]*>/gi;
+    var im;
+    var n = 0;
+    while ((im = inp.exec(m[2]))) {
+      var name = gAttr(im[0], 'name');
+      if (!name) continue;
+      fields[name] = gAttr(im[0], 'value');
+      n += 1;
+    }
+    return { action: gAttr('<form ' + m[1] + '>', 'action'), fields: fields, count: n };
+  }
+  return null;
+}
+
+function gJsRedirect(html) {
+  var t = String(html || '');
+  var m = /location\.replace\(\s*["']([^"']+)["']\s*\)/i.exec(t) ||
+    /window\.location(?:\.href)?\s*=\s*["']([^"']+)["']/i.exec(t) ||
+    /location\.href\s*=\s*["']([^"']+)["']/i.exec(t);
+  return m ? decodeEntities(m[1].replace(/\\\//g, '/')) : '';
+}
+
+function gMetaRefresh(html) {
+  var m = /<meta[^>]+http-equiv=["']?refresh["']?[^>]*content=["'][^"']*?url=([^"']+)["']/i.exec(String(html || ''));
+  return m ? decodeEntities(m[1].replace(/\\\//g, '/')).trim() : '';
+}
+
+function gOrigin(url) {
+  return urlOrigin(url);
+}
+
+function gAbs(ref, base) {
+  if (!ref) return '';
+  return urlJoin(base, decodeEntities(String(ref).replace(/\\\//g, '/')));
+}
+
+// Basit çerez kavanozu: yanıtların Set-Cookie başlıkları birikir.
+function gJar() {
+  var jar = {};
+  return {
+    set: function (k, v) { if (k) jar[k] = String(v); },
+    store: function (res) {
+      var raw = res && (res.setCookie || (res.headers && res.headers['set-cookie'])) || '';
+      String(raw).split(/,(?=\s*[A-Za-z0-9_.-]+=)/).forEach(function (part) {
+        var pair = part.split(';')[0];
+        var eq = pair.indexOf('=');
+        if (eq <= 0) return;
+        var k = pair.slice(0, eq).trim();
+        var v = pair.slice(eq + 1).trim();
+        if (!v || v.toLowerCase() === 'deleted') delete jar[k];
+        else jar[k] = v;
+      });
+    },
+    header: function () {
+      return Object.keys(jar).map(function (k) { return k + '=' + jar[k]; }).join('; ');
+    }
+  };
+}
+
+async function gGet(ctx, url, opts) {
+  opts = opts || {};
+  var headers = gHeaders(opts.referer, opts.headers);
+  if (opts.jar) {
+    var c = opts.jar.header();
+    if (c) headers.Cookie = c;
+  }
+  var res = await ctx.http.get(url, { headers: headers, redirect: opts.redirect, timeoutMs: opts.timeoutMs || 12000 });
+  if (opts.jar && res) opts.jar.store(res);
+  return res;
+}
+
+async function gPost(ctx, url, body, opts) {
+  opts = opts || {};
+  var headers = gHeaders(opts.referer, Object.assign({ 'Content-Type': 'application/x-www-form-urlencoded' }, opts.headers || {}));
+  if (opts.jar) {
+    var c = opts.jar.header();
+    if (c) headers.Cookie = c;
+  }
+  var res = await ctx.http.post(url, typeof body === 'string' ? body : formEncode(body), {
+    headers: headers, redirect: opts.redirect, timeoutMs: opts.timeoutMs || 12000
+  });
+  if (opts.jar && res) opts.jar.store(res);
+  return res;
+}
+
+function gJson(res) {
+  if (!res || res.status >= 400) return null;
+  try { return JSON.parse(res.text); } catch (e) { return null; }
+}
+
+function gQuality(text, fallback) {
+  var t = String(text || '');
+  if (/\b(2160p?|4k|uhd)\b/i.test(t)) return '2160p';
+  var m = /\b(1440|1080|720|576|480|360)p?\b/i.exec(t);
+  if (m) return m[1] + 'p';
+  return fallback || '';
+}
+
+function gSize(text) {
+  var m = /([\d.,]+)\s*(TB|GB|MB)\b/i.exec(String(text || ''));
+  return m ? m[1].replace(',', '.') + ' ' + m[2].toUpperCase() : '';
+}
+
+// Dosya adından kısa etiket (kaynak/kodek/HDR/ses).
+function gTags(text) {
+  var t = String(text || '');
+  var out = [];
+  [[/\bremux\b/i, 'REMUX'], [/\b(blu-?ray|bdrip|brrip)\b/i, 'BluRay'], [/\bweb[-_. ]?dl\b/i, 'WEB-DL'],
+    [/\bwebrip\b/i, 'WEBRip'], [/\b(hevc|x265|h\.?265)\b/i, 'HEVC'], [/\b(dolby[ .]?vision|\bdv\b)/i, 'DV'],
+    [/\bhdr10\+/i, 'HDR10+'], [/\bhdr(10)?\b/i, 'HDR'], [/\batmos\b/i, 'Atmos'],
+    [/\b(hindi|hin)\b/i, 'Hindi'], [/\b(dual[- ]?audio)\b/i, 'Dual'], [/\bmulti[- ]?audio\b/i, 'Multi']]
+    .forEach(function (p) { if (p[0].test(t) && out.indexOf(p[1]) === -1) out.push(p[1]); });
+  if (out.indexOf('HDR10+') !== -1) out = out.filter(function (x) { return x !== 'HDR'; });
+  return out.join(' ');
+}
+
+// Doğrudan dosya / HLS akışı.
+function gStream(site, url, opts) {
+  opts = opts || {};
+  var isHls = /\.m3u8|\/m3u8\b|master\.txt/i.test(url) || opts.kind === 'hls';
+  var isMkv = /\.mkv(\?|$)/i.test(url) || /\.mkv\b/i.test(opts.file || '');
+  var note = [opts.server, opts.tags || gTags(opts.file || ''), opts.size].filter(Boolean).join(' · ');
+  return buildStream({
+    site: site,
+    url: url,
+    quality: opts.quality || gQuality(opts.file || url, isHls ? '1080p' : ''),
+    audio: opts.audio,
+    note: note,
+    headers: opts.headers || {},
+    subtitles: opts.subtitles || [],
+    kind: isHls ? 'hls' : (isMkv ? 'mkv' : 'mp4'),
+    language: opts.language || 'en'
+  });
+}
+
+// Bir dosya bağlantısının HTML/JSON/ZIP değil gerçekten medya döndürdüğünü yoklar.
+async function gProbe(ctx, url, headers) {
+  if (/\.(zip|rar|7z|tar|gz)(\?|$)/i.test(url)) return false;
+  try {
+    var res = await ctx.http.get(url, {
+      headers: Object.assign({ 'User-Agent': G_UA, 'Range': 'bytes=0-100' }, headers || {}),
+      timeoutMs: 6000
+    });
+    if (!res || res.status >= 400) return false;
+    var ct = String((res.headers && res.headers['content-type']) || '').toLowerCase();
+    if (/text\/html|application\/json|application\/zip/.test(ct)) return false;
+    if (!ct && /^\s*(<|\{)/.test(String(res.text || '').slice(0, 40))) return false;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Yoklama gereken (workers.dev / googleusercontent) akışları süzer.
+async function gVerify(ctx, streams) {
+  var checks = await Promise.all((streams || []).map(function (s) {
+    if (!s || !s.url) return Promise.resolve(false);
+    if (/\.(zip|rar|7z|tar|gz)(\?|$)/i.test(s.url)) return Promise.resolve(false);
+    if (/workers\.dev|googleusercontent\.com|video-downloads/i.test(s.url)) return gProbe(ctx, s.url, s.headers);
+    return Promise.resolve(true);
+  }));
+  return streams.filter(function (s, i) { return checks[i]; });
+}
+
+// Zaman sınırı: süre dolarsa yedek değer döner.
+function gWithin(ms, promise, fallback) {
+  return new Promise(function (resolve) {
+    var done = false;
+    var t = setTimeout(function () { if (!done) { done = true; resolve(fallback); } }, ms);
+    Promise.resolve(promise).then(function (v) {
+      if (!done) { done = true; clearTimeout(t); resolve(v); }
+    }, function () {
+      if (!done) { done = true; clearTimeout(t); resolve(fallback); }
+    });
+  });
+}
+
+// Sınırlı eşzamanlılıkla eşleme.
+async function gMapLimit(items, limit, worker) {
+  var results = new Array(items.length);
+  var idx = 0;
+  async function next() {
+    while (idx < items.length) {
+      var i = idx;
+      idx += 1;
+      try { results[i] = await worker(items[i], i); } catch (e) { results[i] = null; }
+    }
+  }
+  var runners = [];
+  for (var k = 0; k < Math.min(limit, items.length); k += 1) runners.push(next());
+  await Promise.all(runners);
+  return results;
+}
+
+function gFlat(list) {
+  var out = [];
+  (list || []).forEach(function (x) { if (Array.isArray(x)) out = out.concat(x); else if (x) out.push(x); });
+  return out;
+}
+
+// Başlık + yıl eşleşmesi (global titleScore ile).
+function gBest(list, title, year, minScore) {
+  var best = null;
+  var bestScore = minScore || 0.6;
+  (list || []).forEach(function (it) {
+    var sc = titleScore(title, year, it.title, it.year === undefined ? null : it.year);
+    if (sc > bestScore) { bestScore = sc; best = it; }
+  });
+  return best;
+}
+
+function gYear(text) {
+  var m = /\b(19\d{2}|20\d{2})\b/.exec(String(text || ''));
+  return m ? parseInt(m[1], 10) : null;
+}
+
+// Arama sonuç başlığından yıl/sezon/kalite kırpılmış ad.
+function gCleanName(text) {
+  return String(text || '')
+    .replace(/^\s*(?:download|watch)\s+/i, '')
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/\([^)]*(?:19\d{2}|20\d{2}|season|\bS\d{1,2}\b|\d{3,4}p|hindi|dual|audio|series|movie)[^)]*\)/gi, ' ')
+    .split(/\b(19\d{2}|20\d{2})\b|\bseason\b|\bS\d{1,2}\b|\b(480|720|1080|2160)p\b|\bhindi\b|\bdual audio\b|\bwatch online\b|\bblu-?ray\b|\bweb-?dl\b|\bweb-?rip\b|\bhd-?rip\b|\bhdtv\b|\bcomplete\b/i)[0]
+    .replace(/\s+/g, ' ')
+    .replace(/[\s\-–|:(]+$/, '')
+    .trim();
+}
+
+function gPad(n) {
+  n = parseInt(n, 10);
+  return n < 10 ? '0' + n : String(n);
+}
+
+// ---- yönlendirme kısaltıcıları ----
+
+// s('o','…') / ck('_wp_http_N','…') parçaları: atob(rot13(atob(atob(birleşik)))) → JSON
+function gHubDecode(html) {
+  var re = /s\s*\(\s*['"]o['"]\s*,\s*['"]([A-Za-z0-9+/=]+)['"]|ck\s*\(\s*['"]_wp_http_\d+['"]\s*,\s*['"]([^'"]+)['"]/g;
+  var combined = '';
+  var m;
+  while ((m = re.exec(String(html || '')))) combined += m[1] || m[2] || '';
+  if (!combined) return null;
+  try {
+    return JSON.parse(gB64(gRot13(gB64(gB64(combined)))));
+  } catch (e) {
+    return null;
+  }
+}
+
+async function gHubRedirect(ctx, url, depth) {
+  depth = depth || 0;
+  if (depth > 3) return '';
+  var res = await gGet(ctx, url, { referer: url, headers: { Cookie: 'xla=s4t' }, timeoutMs: 8000 });
+  if (!res || res.status >= 400) return '';
+  var data = gHubDecode(res.text);
+  if (!data) {
+    var loc = /window\.location\.href\s*=\s*['"]([^'"]+)['"]/.exec(res.text);
+    if (loc && loc[1] !== url && loc[1].indexOf(url) === -1) return gHubRedirect(ctx, gAbs(loc[1], url), depth + 1);
+    return '';
+  }
+  var o = gB64(data.o || '').trim();
+  if (/^https?:\/\//.test(o)) return o;
+  var veri = gB64(data.data || '').trim();
+  var blog = String(data.blog_url || '').trim();
+  if (blog && veri) {
+    var r2 = await gGet(ctx, blog + '?re=' + veri, { referer: url, timeoutMs: 8000 });
+    var body = stripTags(r2 && r2.text || '');
+    return /^https?:\/\//.test(body) ? body : '';
+  }
+  return '';
+}
+
+// ---- dosya barındırıcı çıkarıcıları ----
+
+function gPixeldrain(link) {
+  var id = /(?:\/u\/|\/file\/|\/api\/file\/)([A-Za-z0-9]+)/.exec(String(link || ''));
+  if (!id) return '';
+  return 'https://pixeldrain.com/api/file/' + id[1] + '?download';
+}
+
+async function gStreamtape(ctx, link) {
+  var url = String(link).replace(/^https?:\/\/[^/]+/, 'https://streamtape.com');
+  var res = await gGet(ctx, url, { referer: url });
+  if (!res || res.status >= 400) return '';
+  var t = res.text;
+  var block = /document\.getElementById\('(?:ideoolink|robotlink|videolink)'\)\.innerHTML\s*=\s*(.*?);/.exec(t);
+  var m = block ? /'(\/\/[^']*get_video[^']+)'\s*\+\s*\('([^']+)'\)\.substring\((\d+)\)/.exec(block[1]) : null;
+  if (m) return 'https:' + m[1] + m[2].substring(parseInt(m[3], 10));
+  var d = /'(\/\/streamtape\.com\/get_video[^']+)'/.exec(t);
+  return d ? 'https:' + d[1] : '';
+}
+
+// Vidstack/Hubstream: /api/v1/video?id=… → hex AES-CBC ("kiemtienmua911ca")
+async function gVidstack(ctx, url) {
+  var hash = String(url).split('#').pop().split('/').pop();
+  var base = gOrigin(url);
+  var res = await gGet(ctx, base + '/api/v1/video?id=' + encodeURIComponent(hash), { referer: url });
+  if (!res || res.status >= 400) return null;
+  var enc = String(res.text || '').trim();
+  var key = strBytes('kiemtienmua911ca');
+  var ivs = ['1234567890oiuytr', '0123456789abcdef'];
+  for (var i = 0; i < ivs.length; i += 1) {
+    var plain = '';
+    try { plain = utf8Text(aesCbcDecrypt(key, strBytes(ivs[i]), hexBytes(enc))); } catch (e) { plain = ''; }
+    if (plain.indexOf('source') === -1) continue;
+    var src = /"source"\s*:\s*"(.*?)"/.exec(plain);
+    if (!src) continue;
+    var subs = [];
+    var sec = /"subtitle"\s*:\s*\{(.*?)\}/.exec(plain);
+    if (sec) {
+      var sre = /"([^"]+)"\s*:\s*"([^"]+)"/g;
+      var sm;
+      while ((sm = sre.exec(sec[1]))) {
+        var path = sm[2].split('#')[0].replace(/\\/g, '');
+        if (path) subs.push({ id: 'vs-' + subs.length, url: /^http/.test(path) ? path : base + path, lang: sm[1], name: sm[1] });
+      }
+    }
+    return { url: src[1].replace(/\\/g, ''), headers: { Referer: url, Origin: base }, subtitles: subs };
+  }
+  return null;
+}
+
+// HubCdn: reurl / r= base64 içindeki link= değeri.
+async function gHubCdn(ctx, url, referer) {
+  var res = await gGet(ctx, url, { referer: referer });
+  if (!res || res.status >= 400) return '';
+  var t = res.text;
+  var m = /reurl\s*=\s*["']([^"']+)["']/.exec(t);
+  var pick = function (s) {
+    var i = s.lastIndexOf('link=');
+    var v = i === -1 ? s : s.slice(i + 5);
+    return /^https?:\/\//.test(v) ? v : '';
+  };
+  if (m) {
+    var v = m[1];
+    if (v.indexOf('?r=') !== -1) {
+      var d = pick(gB64(v.split('?r=').pop()));
+      if (d) return d;
+    } else if (v.indexOf('link=') !== -1) {
+      var d2 = pick(v);
+      if (d2) return d2;
+    } else if (/^https?:\/\//.test(v)) {
+      return v;
+    }
+  }
+  var r = /[?&]r=([A-Za-z0-9+/=]+)/.exec(t);
+  return r ? pick(gB64(r[1])) : '';
+}
+
+// HubCloud / V-Cloud: kart sayfası → bağlantı sayfası → sunucu düğmeleri.
+async function gHubCloud(ctx, url, referer, depth) {
+  // Eski HubCloud alan adları kapanınca kaynakların kullandığı güncel adlar denenir.
+  var adaylar = [String(url)];
+  if (/hubcloud\./i.test(url)) {
+    ['hubcloud.mov', 'hubcloud.ist'].forEach(function (d) {
+      var alt = String(url).replace(/hubcloud\.[a-z]+/i, d);
+      if (adaylar.indexOf(alt) === -1) adaylar.push(alt);
+    });
+  }
+  var current = '';
+  var res = null;
+  for (var ai = 0; ai < adaylar.length; ai += 1) {
+    current = adaylar[ai];
+    try { res = await gGet(ctx, current, { referer: referer, timeoutMs: 8000 }); } catch (e) { res = null; }
+    if (res && res.status < 400 && !looksBlocked(res.text)) break;
+    res = null;
+  }
+  if (!res) return [];
+  var page = res.text;
+  var pageUrl = res.finalUrl || current;
+  if (!/hubcloud\.php|\/drive\.php|gamerxyt/i.test(pageUrl)) {
+    var next = '';
+    var btn = /<a\b[^>]*id\s*=\s*["']download["'][^>]*>/i.exec(page);
+    if (btn) next = gAttr(btn[0], 'href');
+    if (!next) {
+      var v = /var\s+url\s*=\s*['"]([^'"]+)['"]/.exec(page);
+      if (v) next = v[1];
+    }
+    if (next) {
+      next = gAbs(next, pageUrl);
+      var r2 = await gGet(ctx, next, { referer: pageUrl });
+      if (!r2 || r2.status >= 400) return [];
+      page = r2.text;
+      pageUrl = r2.finalUrl || next;
+    }
+  }
+  var size = gIdText(page, 'size') || gSize(gClassText(page, 'card-header'));
+  var header = gClassText(page, 'card-header') || gTitle(page);
+  var quality = gQuality(header, '1080p');
+  var out = [];
+  var anchors = gAnchors(page).filter(function (a) { return /\bbtn\b/.test(gAttr('<a ' + a.tag + '>', 'class')); });
+  for (var i = 0; i < anchors.length; i += 1) {
+    var link = anchors[i].href;
+    var text = anchors[i].text.toLowerCase();
+    if (!link || link.charAt(0) === '#' || /telegram|gpdl|pixel\.hubcloud|pixeldrain\.dev|gamerxyt\.com|mega\.nz|magnet:/i.test(link)) continue;
+    var info = { file: header, size: size, quality: quality };
+    if (/r2\.dev|cloudflarestorage/i.test(link)) out.push({ url: link, server: 'Direct R2', info: info });
+    else if (/workers\.dev/i.test(link) || /zipdisk/.test(text)) out.push({ url: link, server: 'ZipDisk', info: info });
+    else if (/pixeldra/i.test(link)) {
+      var px = gPixeldrain(link);
+      if (px) out.push({ url: px, server: 'Pixeldrain', info: info });
+    } else if (/download file|fsl server/.test(text)) out.push({ url: link, server: 'FSL', info: info });
+    else if (/fslv2/.test(text)) out.push({ url: link, server: 'FSLv2', info: info });
+    else if (/s3 server/.test(text)) out.push({ url: link, server: 'S3', info: info });
+    else if (/mega server/.test(text)) out.push({ url: link, server: 'Mega', info: info });
+    else if (/buzzserver/.test(text)) {
+      try {
+        var b = await gGet(ctx, link.replace(/\/$/, '') + '/download', { referer: link, redirect: 'manual', timeoutMs: 8000 });
+        var dl = b && ((b.headers && b.headers['hx-redirect']) || b.location);
+        if (dl) out.push({ url: gAbs(dl, link), server: 'BuzzServer', info: info });
+      } catch (e) { /* atla */ }
+    } else if (/^https?:/.test(link) && (depth || 0) < 2 && /hubcdn|hubdrive|streamtape|vidstack|hubstream/i.test(link)) {
+      var nested = await gHubExtract(ctx, link, pageUrl, (depth || 0) + 1);
+      nested.forEach(function (n) { out.push(n); });
+    }
+  }
+  return out;
+}
+
+// Bilinen barındırıcıya göre çıkarıcı seçimi; {url, server, info, headers?, subtitles?} listesi.
+async function gHubExtract(ctx, url, referer, depth) {
+  depth = depth || 0;
+  if (!url || depth > 3) return [];
+  var host = (urlParts(url) || {}).hostname || '';
+  try {
+    if (/[?&]id=/.test(url) || /techyboy4u|gadgetsweb|cryptoinsights|bloggingvector|ampproject\.org/i.test(host)) {
+      var fin = await gHubRedirect(ctx, url);
+      if (fin && fin !== url) return gHubExtract(ctx, fin, url, depth + 1);
+      return [];
+    }
+    if (/hubcloud|vcloud|v-cloud/i.test(host)) return await gHubCloud(ctx, url, referer, depth);
+    if (/hubcdn/i.test(host)) {
+      var c = await gHubCdn(ctx, url, referer);
+      return c ? [{ url: c, server: 'HubCdn', info: { quality: '1080p' } }] : [];
+    }
+    if (/hblinks|hubstream\.dad/i.test(host)) {
+      var hb = await gGet(ctx, url, { referer: url });
+      if (!hb || hb.status >= 400) return [];
+      var links = [];
+      var hre = /<h[35]\b[^>]*>[\s\S]*?<\/h[35]>/gi;
+      var hm;
+      while ((hm = hre.exec(hb.text))) gAnchors(hm[0]).forEach(function (a) { if (a.href) links.push(a.href); });
+      var ent = /<div[^>]*class=["'][^"']*entry-content[\s\S]*?<\/div>/i.exec(hb.text);
+      if (ent) gAnchors(ent[0]).forEach(function (a) { if (a.href) links.push(a.href); });
+      links = links.filter(function (l, i) { return links.indexOf(l) === i && /^https?:/.test(l); }).slice(0, 6);
+      return gFlat(await Promise.all(links.map(function (l) { return gHubExtract(ctx, l, url, depth + 1); })));
+    }
+    if (/hubstream|vidstack/i.test(host)) {
+      var vs = await gVidstack(ctx, url);
+      return vs ? [{ url: vs.url, server: 'Hubstream', info: { quality: '1080p' }, headers: vs.headers, subtitles: vs.subtitles, kind: 'hls' }] : [];
+    }
+    if (/pixeldrain/i.test(host)) {
+      var p = gPixeldrain(url);
+      return p ? [{ url: p, server: 'Pixeldrain', info: {} }] : [];
+    }
+    if (/streamtape/i.test(host)) {
+      var st = await gStreamtape(ctx, url);
+      return st ? [{ url: st, server: 'StreamTape', info: { quality: '720p' } }] : [];
+    }
+    if (/hdstream4u/i.test(host)) return [];
+    if (/hubdrive/i.test(host)) {
+      var hd = await gGet(ctx, url, { referer: referer });
+      if (!hd || hd.status >= 400) return [];
+      var a = gAnchors(hd.text).filter(function (x) {
+        var cls = gAttr('<a ' + x.tag + '>', 'class');
+        return /btn-success1|btn-primary/.test(cls) || /hubcloud/i.test(x.href);
+      })[0];
+      return a && a.href ? gHubExtract(ctx, gAbs(a.href, url), url, depth + 1) : [];
+    }
+  } catch (e) {
+    console.log('[global] çıkarıcı hatası ' + host + ': ' + (e && e.message ? e.message : e));
+  }
+  return [];
+}
+
+// ---- driveseed / video-seed zinciri (MoviesMod, UHDMovies) ----
+
+// thenaukriadda "linkpilot" form zinciri → hedef sayfa.
+async function gThenaukri(ctx, sidUrl, firstFields) {
+  var jar = gJar();
+  jar.set('lp_ck_test', '1');
+  var referer = sidUrl;
+  var html;
+  var cur = sidUrl;
+  if (firstFields) {
+    var r0 = await gPost(ctx, sidUrl, firstFields, { jar: jar, referer: sidUrl, headers: { Origin: gOrigin(sidUrl) } });
+    html = r0 && r0.text;
+    cur = (r0 && r0.finalUrl) || sidUrl;
+  } else {
+    var r1 = await gGet(ctx, sidUrl, { jar: jar });
+    html = r1 && r1.text;
+    cur = (r1 && r1.finalUrl) || sidUrl;
+  }
+  for (var depth = 0; depth < 5 && html; depth += 1) {
+    var go = /lp_go=([^"'&\\\s]+)/i.exec(html);
+    if (go) {
+      var token = go[1];
+      var esc = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var sc = new RegExp('sc\\(\\s*["\'](' + esc + ')["\']\\s*,\\s*["\']([^"\']+)["\']').exec(html) ||
+        /sc\(\s*["']([^"']+)["']\s*,\s*["']([^"']+)["']/.exec(html);
+      if (sc) jar.set(sc[1], sc[2].replace(/\\\//g, '/'));
+      var goUrl = /['"](https?:\\?\/\\?\/[^'"]+\?lp_go=[^'"]+)['"]/.exec(html);
+      var target = goUrl ? goUrl[1].replace(/\\\//g, '/') : gOrigin(sidUrl) + '/?lp_go=' + encodeURIComponent(token);
+      var r3 = await gGet(ctx, target, { jar: jar, referer: cur });
+      if (!r3) return '';
+      var dest = gJsRedirect(r3.text) || gMetaRefresh(r3.text);
+      return dest ? gAbs(dest, r3.finalUrl || target) : '';
+    }
+    var form = gForm(html, /lp-land|lp-s\d-form/i);
+    if (!form || !form.count) return '';
+    var action = gAbs(form.action || cur, cur);
+    var r = await gPost(ctx, action, form.fields, { jar: jar, referer: referer, headers: { Origin: gOrigin(action) } });
+    referer = action;
+    html = r && r.text;
+    cur = (r && r.finalUrl) || action;
+  }
+  return '';
+}
+
+// href.li / unblockedgames iki aşamalı "landing" formu.
+async function gHrefli(ctx, url) {
+  var host = gOrigin(url);
+  var r1 = await gGet(ctx, url);
+  var f1 = gForm(r1 && r1.text, /id=["']?landing/i);
+  if (!f1 || !f1.action) return '';
+  var r2 = await gPost(ctx, gAbs(f1.action, url), f1.fields);
+  var f2 = gForm(r2 && r2.text, /id=["']?landing/i);
+  if (!f2 || !f2.action) return '';
+  var r3 = await gPost(ctx, gAbs(f2.action, url), f2.fields);
+  var sk = /\?go=([^"'&\s]+)/.exec(r3 && r3.text || '');
+  if (!sk) return '';
+  var r4 = await gGet(ctx, host + '/?go=' + sk[1], { headers: { Cookie: sk[1] + '=' + (f2.fields._wp_http2 || '') } });
+  var drive = gMetaRefresh(r4 && r4.text);
+  if (!drive) return '';
+  var r5 = await gGet(ctx, drive);
+  var path = /replace\("([^"]+)"\)/.exec(r5 && r5.text || '');
+  if (!path || path[1] === '/404') return '';
+  return gAbs(path[1], drive);
+}
+
+// video-seed / video-leech: POST /api keys=<token>
+async function gVideoSeed(ctx, link) {
+  var p = urlParts(link);
+  if (!p) return '';
+  var host = /video-leech/.test(link) ? 'video-leech.xyz' : p.host;
+  var token = link.indexOf('?url=') !== -1 ? link.split('?url=')[1] : '';
+  if (!token) return '';
+  var res = await gPost(ctx, 'https://' + host + '/api', 'keys=' + encodeURIComponent(token), {
+    referer: link, headers: { 'x-token': host }
+  });
+  var d = gJson(res);
+  return d && d.url ? String(d.url).replace(/\\\//g, '/') : '';
+}
+
+function gUnwrap(url) {
+  var m = /[?&]url=([^&]+)/i.exec(String(url || ''));
+  if (m) {
+    var dec = m[1].replace(/\\\//g, '/');
+    try { dec = decodeURIComponent(dec); } catch (e) { /* olduğu gibi */ }
+    if (/^https?:\/\//i.test(dec) && !/video-seed|video-gen\.xyz/i.test(dec)) return dec;
+  }
+  if (/googleusercontent\.com|workers\.dev|\.mkv(\?|$)|\.mp4(\?|$)/i.test(url) && !/video-seed|video-gen\.xyz/i.test(url)) return url;
+  return '';
+}
+
+// video-gen "anında" bağlantısı: yönlendirmeleri elle izler.
+async function gVideoGen(ctx, link, referer, depth) {
+  depth = depth || 0;
+  if (depth > 6 || !link) return '';
+  var direct = gUnwrap(link);
+  if (direct) return direct;
+  if (/video-seed|video-leech/i.test(link) && link.indexOf('?url=') !== -1) {
+    var vs = await gVideoSeed(ctx, link);
+    if (vs) return vs;
+  }
+  var res = await gGet(ctx, link, { referer: referer, redirect: 'manual' });
+  if (!res) return '';
+  if (res.location) return gVideoGen(ctx, gAbs(res.location, link), link, depth + 1);
+  var followed = res.finalUrl || link;
+  if (followed !== link) {
+    var d2 = gUnwrap(followed);
+    if (d2) return d2;
+    if (/video-seed|video-leech/i.test(followed) && followed.indexOf('?url=') !== -1) {
+      var vs2 = await gVideoSeed(ctx, followed);
+      if (vs2) return vs2;
+    }
+  }
+  var href = /href=["']([^"']*(?:workers\.dev|googleusercontent\.com|\.mkv|\.mp4)[^"']*)["']/i.exec(res.text || '');
+  if (href) return gVideoGen(ctx, gAbs(href[1], followed), followed, depth + 1);
+  var nx = gJsRedirect(res.text) || gMetaRefresh(res.text);
+  return nx ? gVideoGen(ctx, gAbs(nx, followed), followed, depth + 1) : '';
+}
+
+// Driveseed dosya sayfası → doğrudan bağlantılar.
+async function gDriveseed(ctx, url) {
+  var out = [];
+  var pageUrl = url;
+  var res = await gGet(ctx, pageUrl);
+  for (var hop = 0; hop < 3 && res && res.status < 400; hop += 1) {
+    var nx = /replace\("([^"]+)"\)/.exec(res.text) ? gAbs(/replace\("([^"]+)"\)/.exec(res.text)[1], res.finalUrl || pageUrl) : gMetaRefresh(res.text);
+    if (!nx || /<li[^>]*list-group-item/i.test(res.text)) break;
+    pageUrl = nx;
+    res = await gGet(ctx, pageUrl, { referer: url });
+  }
+  if (!res || res.status >= 400) return out;
+  pageUrl = res.finalUrl || pageUrl;
+  var html = res.text;
+  var items = [];
+  var lre = /<li[^>]*list-group-item[^>]*>([\s\S]*?)<\/li>/gi;
+  var lm;
+  while ((lm = lre.exec(html))) items.push(stripTags(lm[1]));
+  var nameLine = items.filter(function (x) { return /Name\s*:/i.test(x); })[0] || '';
+  var sizeLine = items.filter(function (x) { return /Size\s*:/i.test(x); })[0] || '';
+  var file = nameLine.replace(/.*Name\s*:\s*/i, '').trim();
+  var size = sizeLine.replace(/.*Size\s*:\s*/i, '').trim();
+  var info = { file: file, size: size, quality: gQuality(file || items[0] || '') };
+  var anchors = gAnchors(html);
+  var byClass = function (re) {
+    return anchors.filter(function (a) { return re.test(gAttr('<a ' + a.tag + '>', 'class')); })[0];
+  };
+  var instant = byClass(/btn-danger/) || anchors.filter(function (a) { return /video-gen|video-seed|video-leech/i.test(a.href); })[0];
+  if (instant && instant.href) {
+    var v = await gVideoGen(ctx, gAbs(instant.href, pageUrl), pageUrl);
+    if (v) out.push({ url: v, server: 'Instant', info: info });
+  }
+  var bot = byClass(/btn-light/);
+  if (bot && bot.href) {
+    try {
+      var bres = await gGet(ctx, gAbs(bot.href, pageUrl));
+      var tok = /formData\.append\('token',\s*'([a-f0-9]+)'\)/.exec(bres && bres.text || '');
+      var pth = /fetch\('\/download\?id=([a-zA-Z0-9/+]+)'/.exec(bres && bres.text || '');
+      var sid = /PHPSESSID=([^;]+)/.exec(bres && bres.setCookie || '');
+      if (tok && pth) {
+        var botBase = gAbs(bot.href, pageUrl).split('/download')[0];
+        var pr = await gPost(ctx, botBase + '/download?id=' + pth[1], 'token=' + encodeURIComponent(tok[1]), {
+          headers: Object.assign({ Origin: botBase, Accept: '*/*' }, sid ? { Cookie: 'PHPSESSID=' + sid[1] } : {})
+        });
+        var pd = gJson(pr);
+        if (pd && /^https?:/.test(pd.url || '')) out.push({ url: pd.url, server: 'ResumeBot', info: info });
+      }
+    } catch (e) { /* atla */ }
+  }
+  try {
+    var wf = await gGet(ctx, pageUrl.replace('/file/', '/wfile/') + (pageUrl.indexOf('?') === -1 ? '?type=1' : '&type=1'));
+    if (wf && wf.status < 400) {
+      gAnchors(wf.text).forEach(function (a) {
+        if (/btn-success/.test(gAttr('<a ' + a.tag + '>', 'class')) && /^https?:/.test(a.href)) out.push({ url: a.href, server: 'CF', info: info });
+      });
+    }
+  } catch (e) { /* atla */ }
+  var cloud = byClass(/btn-warning/);
+  if (cloud && cloud.href) {
+    try {
+      var curl = gAbs(cloud.href, pageUrl);
+      var cres = await gGet(ctx, curl);
+      var key = /formData\.append\(\s*['"]key['"]\s*,\s*['"]([^'"]+)['"]\s*\)/.exec(cres && cres.text || '');
+      if (key) {
+        var host = (urlParts(curl) || {}).host;
+        var cr = await gPost(ctx, curl, 'action=cloud&key=' + encodeURIComponent(key[1]) + '&action_token=', {
+          headers: { 'x-token': host, 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        var cd = gJson(cr);
+        if (cd && cd.url) out.push({ url: String(cd.url).replace(/\\\//g, '/'), server: 'ResumeCloud', info: info });
+      }
+    } catch (e) { /* atla */ }
+  }
+  var seen = {};
+  return out.filter(function (o) {
+    if (!o.url || seen[o.url] || /video-seed|video-gen\.xyz|driveseed|driveleech|thenaukriadda/i.test(o.url)) return false;
+    seen[o.url] = 1;
+    return true;
+  });
+}
+
+// Çıkarıcı sonuçlarını akış nesnelerine çevirir.
+function gToStreams(site, items, base) {
+  base = base || {};
+  return (items || []).filter(function (it) { return it && it.url && /^https?:/.test(it.url); }).map(function (it) {
+    var info = it.info || {};
+    return gStream(site, it.url, {
+      server: it.server,
+      file: info.file || base.file || '',
+      size: info.size || base.size || '',
+      quality: info.quality || base.quality || '',
+      headers: it.headers || { 'User-Agent': G_UA },
+      subtitles: it.subtitles,
+      kind: it.kind
+    });
+  });
+}
+
+var G_TEST = {
+  gAttr: gAttr, gAnchors: gAnchors, gClassBlocks: gClassBlocks, gClassText: gClassText, gForm: gForm,
+  gJsRedirect: gJsRedirect, gMetaRefresh: gMetaRefresh, gJar: gJar, gQuality: gQuality, gSize: gSize, gTags: gTags,
+  gHubDecode: gHubDecode, gRot13: gRot13, gPixeldrain: gPixeldrain, gUnwrap: gUnwrap, gCleanName: gCleanName,
+  gHubExtract: gHubExtract, gHubCloud: gHubCloud, gVidstack: gVidstack, gDriveseed: gDriveseed, gThenaukri: gThenaukri,
+  gVideoGen: gVideoGen, gWithin: gWithin, gVerify: gVerify
+};
+
+// ---- Hint indirme siteleri (HubCloud / Driveseed zincirleri) ----
+
+function gIsTv(req) {
+  return req.mediaType === 'tv' || req.mediaType === 'series';
+}
+
+function gSE(req) {
+  return { s: parseInt(req.season, 10) || 1, e: parseInt(req.episode, 10) || 1 };
+}
+
+// Sezon numarası içeren arama sonucu puanı (TV'de yanlış sezonu eler).
+function gSeasonOk(text, season) {
+  var t = String(text || '');
+  var re = /season\s*0?(\d{1,2})\b|\bS(\d{1,2})\b/gi;
+  var m;
+  var found = [];
+  while ((m = re.exec(t))) found.push(parseInt(m[1] || m[2], 10));
+  if (!found.length) return null;
+  return found.indexOf(season) !== -1;
+}
+
+function gPickResult(list, req) {
+  var d = req.details || {};
+  var tv = gIsTv(req);
+  var season = gSE(req).s;
+  var best = null;
+  var bestScore = 0.55;
+  (list || []).forEach(function (it) {
+    var name = gCleanName(it.title) || it.title;
+    var sc = Math.max(
+      titleScore(d.title, d.year, name, it.year === undefined ? gYear(it.title) : it.year),
+      d.originalTitle ? titleScore(d.originalTitle, d.year, name, it.year === undefined ? gYear(it.title) : it.year) : 0
+    );
+    if (tv) {
+      var ok = gSeasonOk(it.title, season);
+      if (ok === false) sc -= 0.8;
+      else if (ok === true) sc += 0.1;
+      // dizide yıl ilk sezona aittir; sonraki sezon yılları cezalandırılmaz
+      if (ok === true && sc < bestScore) sc = Math.max(sc, titleScore(d.title, null, name, null) - 0.05);
+    }
+    if (it.imdb && d.imdbId && it.imdb === d.imdbId) sc += 0.5;
+    if (sc > bestScore) { bestScore = sc; best = it; }
+  });
+  return best;
+}
+
+// ---- HDHub4u ----
+
+async function hdhubSearch(ctx, base, searchBase, q) {
+  var today = new Date().toISOString().split('T')[0];
+  var url = searchBase + '/collections/post/documents/search?q=' + encodeURIComponent(q) +
+    '&query_by=post_title,category,stars,director,imdb_id&query_by_weights=4,2,2,2,4&sort_by=sort_by_date:desc' +
+    '&limit=15&highlight_fields=none&use_cache=true&page=1&analytics_tag=' + today;
+  var res = await gGet(ctx, url, { referer: base + '/search.html', headers: { Cookie: 'xla=s4t', Accept: 'application/json' } });
+  var d = gJson(res);
+  if (!d || !Array.isArray(d.hits)) return [];
+  return d.hits.map(function (h) {
+    var doc = h.document || {};
+    var p = urlParts(doc.permalink || '');
+    var link = p ? base + p.pathname + p.search : (doc.permalink ? base + '/' + String(doc.permalink).replace(/^\/+/, '') : '');
+    return { title: doc.post_title || '', url: link, imdb: doc.imdb_id || '', year: gYear(doc.post_title) };
+  }).filter(function (x) { return x.url && x.title; });
+}
+
+function hdhubLinks(html, req) {
+  var tv = gIsTv(req);
+  var ep = gSE(req).e;
+  var h1 = /<h1[^>]*class=["'][^"']*page-title[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+  var isMovie = h1 ? /movie/i.test(stripTags(h1[1])) : !tv;
+  var heads = [];
+  var re = /<h([34])\b[^>]*>([\s\S]*?)<\/h\1>/gi;
+  var m;
+  while ((m = re.exec(html))) heads.push({ index: m.index, end: re.lastIndex, inner: m[2] });
+  if (isMovie || !tv) {
+    var links = [];
+    heads.forEach(function (h) {
+      gAnchors(h.inner).forEach(function (a) {
+        if (/480|720|1080|2160|4K/i.test(a.text) && a.href) links.push({ url: a.href, label: a.text });
+      });
+    });
+    gAnchors(html).forEach(function (a) {
+      if (/hdstream4u|hubstream/i.test(a.href)) links.push({ url: a.href, label: a.text });
+    });
+    return { episodes: links, blocks: [] };
+  }
+  var epLinks = [];
+  var blocks = [];
+  var used = {};
+  var epRe = /(?:EPiSODE\s*(\d+)|\bE(\d+)\b)/i;
+  heads.forEach(function (h, hi) {
+    var anchors = gAnchors(h.inner);
+    var text = stripTags(h.inner);
+    var em = epRe.exec(text);
+    if (em) {
+      var n = parseInt(em[1] || em[2], 10);
+      // bölüm bloğu: başlıktan sonraki <hr>'ye ya da bir sonraki bölüm başlığına dek
+      var stop = html.length;
+      var hr = html.slice(h.end).search(/<hr\b/i);
+      if (hr !== -1) stop = h.end + hr;
+      for (var j = hi + 1; j < heads.length; j += 1) {
+        if (epRe.test(stripTags(heads[j].inner))) { stop = Math.min(stop, heads[j].index); break; }
+      }
+      var seg = html.slice(h.index, stop);
+      gAnchors(seg).forEach(function (a) {
+        used[a.href] = 1;
+        if (n === ep && a.href) epLinks.push({ url: a.href, label: a.text });
+      });
+      return;
+    }
+    if (anchors.some(function (a) { return /1080|720|4K|2160/i.test(a.text); })) {
+      anchors.forEach(function (a) { if (a.href && !used[a.href]) blocks.push({ url: a.href, label: a.text }); });
+    }
+  });
+  return { episodes: epLinks, blocks: blocks };
+}
+
+async function hdhubRun(ctx, req) {
+  var bases = candidates(ctx.config, 'hdhub4u');
+  if (!bases.length || !req.details) return [];
+  var src = ctx.config.sources.hdhub4u || {};
+  var searchBase = (src.search && src.search[0]) || 'https://search.pingora.fyi';
+  var base = bases[0];
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var hits = [];
+  if (d.imdbId) {
+    hits = (await hdhubSearch(ctx, base, searchBase, d.imdbId)).filter(function (h) { return h.imdb === d.imdbId; });
+    if (tv) hits = hits.filter(function (h) { return gSeasonOk(h.title, se.s) !== false; });
+  }
+  var pick = hits[0] || null;
+  if (!pick) {
+    var q = tv ? d.title + ' Season ' + se.s : d.title;
+    pick = gPickResult(await hdhubSearch(ctx, base, searchBase, q), req);
+  }
+  if (!pick) return [];
+  var page = await gGet(ctx, pick.url, { referer: base + '/', headers: { Cookie: 'xla=s4t' } });
+  if (!page || page.status >= 400) return [];
+  var found = hdhubLinks(page.text, req);
+  var links = found.episodes.slice();
+  if (tv && !links.length && found.blocks.length) {
+    var pages = await gMapLimit(found.blocks.slice(0, 4), 2, async function (b) {
+      var u = /[?&]id=|techyboy|gadgetsweb|cryptoinsights/i.test(b.url) ? await gHubRedirect(ctx, b.url) : b.url;
+      if (!u) return [];
+      var r = await gGet(ctx, u, { referer: pick.url });
+      if (!r || r.status >= 400) return [];
+      var out = [];
+      var hre = /<h[345]\b[^>]*>([\s\S]*?)<\/h[345]>/gi;
+      var hm;
+      while ((hm = hre.exec(r.text))) {
+        gAnchors(hm[1]).forEach(function (a) {
+          var em = /Episode\s*(\d+)/i.exec(a.text);
+          if (em && parseInt(em[1], 10) === se.e && a.href) out.push({ url: a.href, label: b.label });
+        });
+      }
+      return out;
+    });
+    links = gFlat(pages);
+  }
+  var seen = {};
+  links = links.filter(function (l) { if (seen[l.url]) return false; seen[l.url] = 1; return true; }).slice(0, 8);
+  var items = await gMapLimit(links, 4, async function (l) {
+    var got = await gHubExtract(ctx, l.url, pick.url, 0);
+    return got.map(function (g) {
+      g.info = g.info || {};
+      if (!g.info.quality) g.info.quality = gQuality(l.label);
+      return g;
+    });
+  });
+  return gVerify(ctx, gToStreams('HDHub4u', gFlat(items), { file: pick.title }));
+}
+
+var hdhub4u = {
+  id: 'hdhub4u',
+  name: 'HDHub4u',
+  types: ['movie', 'tv'],
+  needsDetails: true,
+  run: function (ctx, req) { return gWithin(40000, hdhubRun(ctx, req), []); }
+};
+
+// ---- 4KHDHub ----
+
+async function fourkSearch(ctx, base, req) {
+  var d = req.details;
+  var tv = gIsTv(req);
+  var res = await gGet(ctx, base + '/?s=' + encodeURIComponent(d.title + (d.year ? ' ' + d.year : '')), { referer: base + '/' });
+  if (!res || res.status >= 400) return null;
+  var best = null;
+  var bestScore = 0.7;
+  gClassBlocks(res.text, 'movie-card', 4000).forEach(function (b) {
+    var fmt = gClassText(b.html, 'movie-card-format');
+    if (fmt && !new RegExp(tv ? 'series' : 'movies?', 'i').test(fmt)) return;
+    var year = parseInt(gClassText(b.html, 'movie-card-meta'), 10);
+    if (d.year && !isNaN(year) && Math.abs(year - d.year) > 1) return;
+    var title = gClassText(b.html, 'movie-card-title').replace(/\[.*?\]/g, '').trim();
+    var sc = titleScore(d.title, null, title, null);
+    var href = gAttr(b.tag, 'href') || (gAnchors(b.html)[0] || {}).href;
+    if (href && sc > bestScore) { bestScore = sc; best = gAbs(href, base + '/'); }
+  });
+  return best;
+}
+
+async function fourkRun(ctx, req) {
+  var bases = candidates(ctx.config, 'fourkhdhub');
+  if (!bases.length || !req.details) return [];
+  var base = bases[0];
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var pageUrl = await fourkSearch(ctx, base, req);
+  if (!pageUrl) return [];
+  var page = await gGet(ctx, pageUrl, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var items = [];
+  if (tv) {
+    var sTag = 'S' + gPad(se.s);
+    var eTag = 'Episode-' + gPad(se.e);
+    gClassBlocks(page.text, 'episode-item', 60000).forEach(function (b) {
+      if (gClassText(b.html, 'episode-title').indexOf(sTag) === -1) return;
+      gClassBlocks(b.html, 'episode-download-item', 6000).forEach(function (it) {
+        if (stripTags(it.html).indexOf(eTag) !== -1) items.push(it.html);
+      });
+    });
+  } else {
+    gClassBlocks(page.text, 'download-item', 8000).forEach(function (it) { items.push(it.html); });
+  }
+  var results = await gMapLimit(items.slice(0, 8), 3, async function (html) {
+    var title = gClassText(html, 'file-title') || gClassText(html, 'episode-file-title');
+    var h = /\b(\d{3,4})p\b/.exec(stripTags(html));
+    var info = { file: title, size: gSize(stripTags(html)), quality: h ? h[1] + 'p' : gQuality(title, '1080p') };
+    var anchors = gAnchors(html);
+    var cloud = anchors.filter(function (a) { return /HubCloud/i.test(a.text) || /hubcloud[./]/i.test(a.href); })[0];
+    var drive = anchors.filter(function (a) { return /HubDrive/i.test(a.text) || /hubdrive[./]/i.test(a.href); })[0];
+    var link = cloud || drive;
+    if (!link || !link.href) return [];
+    var url = link.href;
+    if (!/hubcloud\.|hubdrive\./i.test(url)) url = (await gHubRedirect(ctx, url)) || url;
+    var got = await gHubExtract(ctx, url, pageUrl, 1);
+    return got.map(function (g) {
+      g.info = Object.assign({}, info, g.info || {});
+      if (!g.info.file) g.info.file = title;
+      return g;
+    });
+  });
+  return gVerify(ctx, gToStreams('4KHDHub', gFlat(results)));
+}
+
+var fourkhdhub = {
+  id: 'fourkhdhub',
+  name: '4KHDHub',
+  types: ['movie', 'tv'],
+  needsDetails: true,
+  run: function (ctx, req) { return gWithin(40000, fourkRun(ctx, req), []); }
+};
+
+// ---- MoviesDrive ----
+
+async function mdriveSearch(ctx, base, q) {
+  var res = await gGet(ctx, base + '/search.php?q=' + encodeURIComponent(q), { referer: base + '/', headers: { Accept: 'application/json' }, timeoutMs: 8000 });
+  var d = gJson(res);
+  if (!d || !Array.isArray(d.hits)) return [];
+  return d.hits.map(function (h) { return h.document || {}; });
+}
+
+// MDrive ara sayfası: search-recover API'si ya da HubCloud/GDFlix bağlantıları.
+async function mdriveExpand(ctx, url) {
+  var res = await gGet(ctx, url, { timeoutMs: 8000 });
+  if (!res || res.status >= 400) return [];
+  if (/search-recover\.php/.test(url)) {
+    var q = /const\s+Q_INITIAL\s*=\s*"([^"]+)"/.exec(res.text);
+    var tok = /const\s+FROM_AC_TOKEN\s*=\s*"([^"]+)"/.exec(res.text);
+    if (q && tok) {
+      var api = url.split('?')[0] + '?api=search&q=' + encodeURIComponent(q[1]) + '&page=1&from_ac=' + encodeURIComponent(tok[1]);
+      var d = gJson(await gGet(ctx, api, { headers: { Accept: 'application/json' } }));
+      if (d && Array.isArray(d.hits)) return d.hits.map(function (h) { return h.url; }).filter(Boolean);
+    }
+  }
+  return gAnchors(res.text).map(function (a) { return a.href; }).filter(function (h) { return /hubcloud|vcloud/i.test(h); });
+}
+
+async function mdriveRun(ctx, req) {
+  var bases = candidates(ctx.config, 'moviesdrive');
+  if (!bases.length || !req.details) return [];
+  var base = bases[0];
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var match = null;
+  if (d.imdbId) match = (await mdriveSearch(ctx, base, d.imdbId)).filter(function (x) { return x.imdb_id === d.imdbId; })[0];
+  if (!match && d.title) {
+    var docs = await mdriveSearch(ctx, base, d.title);
+    match = docs.filter(function (x) { return d.imdbId && x.imdb_id === d.imdbId; })[0] ||
+      gPickResult(docs.map(function (x) { return { title: x.post_title || '', doc: x }; }), req);
+    if (match && match.doc) match = match.doc;
+  }
+  if (!match || !match.permalink) return [];
+  var href = gAbs(match.permalink, base + '/');
+  var page = await gGet(ctx, href, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var items = [];
+  if (!tv) {
+    var cands = [];
+    var hre = /<h5\b[^>]*>([\s\S]*?)<\/h5>/gi;
+    var hm;
+    while ((hm = hre.exec(page.text))) gAnchors(hm[1]).forEach(function (a) { cands.push({ url: a.href, label: stripTags(hm[1]) }); });
+    gAnchors(page.text).forEach(function (a) {
+      if (/search-recover|hubcloud/i.test(a.href) || (/\bbtn\b/.test(gAttr('<a ' + a.tag + '>', 'class')) && /mdrive|moviesdrive/i.test(a.href))) cands.push({ url: a.href, label: a.text });
+    });
+    var seen = {};
+    cands = cands.filter(function (c) { if (!c.url || seen[c.url]) return false; seen[c.url] = 1; return true; }).slice(0, 4);
+    var lists = await gMapLimit(cands, 2, async function (c) {
+      var servers = /hubcloud|vcloud/i.test(c.url) ? [c.url] : await mdriveExpand(ctx, c.url);
+      var got = await gMapLimit(servers.slice(0, 3), 3, function (s) { return gHubCloud(ctx, s, href, 1); });
+      return gFlat(got).map(function (g) { g.info = g.info || {}; if (!g.info.quality) g.info.quality = gQuality(c.label); return g; });
+    });
+    items = gFlat(lists);
+  } else {
+    var stag = new RegExp('Season\\s*0?' + se.s + '\\b', 'i');
+    var epTag = new RegExp('\\bEp(?:isode)?\\s*0?' + se.e + '\\b', 'i');
+    var h5 = /<h5\b[^>]*>([\s\S]*?)<\/h5>/gi;
+    var m;
+    var epPages = [];
+    while ((m = h5.exec(page.text))) {
+      if (!stag.test(stripTags(m[1]))) continue;
+      var after = gSliceUntil(page.text, h5.lastIndex, /<h5\b/i);
+      var first = gAnchors(after)[0];
+      if (first && first.href) epPages.push({ url: first.href, label: stripTags(m[1]) });
+    }
+    var lists2 = await gMapLimit(epPages.slice(0, 4), 2, async function (p) {
+      var r = await gGet(ctx, p.url, { referer: href });
+      if (!r || r.status >= 400) return [];
+      var out = [];
+      var h = /<h5\b[^>]*>([\s\S]*?)<\/h5>/gi;
+      var mm;
+      while ((mm = h.exec(r.text))) {
+        if (!epTag.test(stripTags(mm[1]))) continue;
+        var seg = gSliceUntil(r.text, h.lastIndex, /<h5\b/i);
+        gAnchors(seg).slice(0, 2).forEach(function (a) { if (a.href) out.push(a.href); });
+      }
+      var got = await gMapLimit(out.slice(0, 4), 2, function (s) {
+        return /hubcloud|vcloud/i.test(s) ? gHubCloud(ctx, s, p.url, 1) : gHubExtract(ctx, s, p.url, 1);
+      });
+      return gFlat(got).map(function (g) { g.info = g.info || {}; if (!g.info.quality) g.info.quality = gQuality(p.label); return g; });
+    });
+    items = gFlat(lists2);
+  }
+  return gVerify(ctx, gToStreams('MoviesDrive', items, { file: match.post_title || '' }));
+}
+
+var moviesdrive = {
+  id: 'moviesdrive',
+  name: 'MoviesDrive',
+  types: ['movie', 'tv'],
+  needsDetails: true,
+  run: function (ctx, req) { return gWithin(40000, mdriveRun(ctx, req), []); }
+};
+
+// ---- VegaMovies ----
+
+async function vegaSearch(ctx, base, q) {
+  var res = await gGet(ctx, base + '/ts-search.php?q=' + encodeURIComponent(q) + '&page=1', {
+    referer: base + '/search.html?q=' + encodeURIComponent(q), headers: { Accept: 'application/json' }
+  });
+  var d = gJson(res);
+  if (d && Array.isArray(d.hits) && d.hits.length) {
+    return d.hits.map(function (h) {
+      var doc = h.document || {};
+      return { title: doc.post_title || '', url: gAbs(doc.permalink || '', base + '/'), imdb: doc.imdb_id || '' };
+    }).filter(function (x) { return x.title && x.url; });
+  }
+  var r2 = await gPost(ctx, base + '/index.php?do=search', 'do=search&subaction=search&story=' + encodeURIComponent(q), { referer: base + '/' });
+  if (!r2 || r2.status >= 400) return [];
+  var out = [];
+  var re = /<a\s+[^>]*href=["']([^"']+\.html)["'][^>]*title=["']([^"']+)["']/gi;
+  var m;
+  while ((m = re.exec(r2.text))) out.push({ title: decodeEntities(m[2]), url: gAbs(m[1], base + '/') });
+  return out;
+}
+
+// fast-dl / pixeldrain / v-cloud / hubcloud bağlantısını doğrudan dosyaya çevirir.
+async function vegaResolve(ctx, link, referer) {
+  if (/fast-?dl/i.test(link)) {
+    var fr = await gGet(ctx, link, { referer: referer, timeoutMs: 8000 });
+    if (!fr || fr.status >= 400) return [];
+    var dl = /href=["'](dl\.php\?code=[^"']+)["']/i.exec(fr.text);
+    if (dl) {
+      var fin = await gGet(ctx, gOrigin(link) + '/dl/' + decodeEntities(dl[1]), { referer: link, redirect: 'manual' });
+      if (fin && /^https?:/.test(fin.location || '')) return [{ url: fin.location, server: 'Fast-DL' }];
+    }
+    var v = /var\s+(?:reurl|url)\s*=\s*["']([^"']+)["']/i.exec(fr.text);
+    if (v) {
+      var direct = v[1].indexOf('link=') !== -1 ? v[1].split('link=').pop() : v[1];
+      direct = direct.replace(/^\(/, '').replace(/\)$/, '').trim();
+      try { direct = decodeURIComponent(direct); } catch (e) { /* olduğu gibi */ }
+      if (/^https?:/.test(direct)) return [{ url: direct, server: 'Fast-DL' }];
+    }
+    return [];
+  }
+  if (/pixeldrain/i.test(link)) {
+    var px = gPixeldrain(link);
+    return px ? [{ url: px, server: 'Pixeldrain' }] : [];
+  }
+  if (/hubcloud|vcloud|v-cloud/i.test(link)) return gHubCloud(ctx, link, referer, 1);
+  if (/\.(mkv|mp4)(\?|$)|\.m3u8/i.test(link)) return [{ url: link, server: 'Direct' }];
+  return [];
+}
+
+function vegaBlocks(html, title) {
+  var out = [];
+  var re = /href="([^"]*(?:nexdrive|hubcloud|fast-?dl|v-?cloud|pixeldrain)[^"]*)"/gi;
+  var m;
+  while ((m = re.exec(html))) {
+    var pre = html.slice(Math.max(0, m.index - 800), m.index);
+    var hs = [];
+    var hre = /<(?:h[1-6]|p)[^>]*>([\s\S]*?(?:480p|720p|1080p|2160p|4k)[\s\S]*?)<\/(?:h[1-6]|p)>/gi;
+    var hm;
+    while ((hm = hre.exec(pre))) hs.push(stripTags(hm[1]));
+    out.push({ url: decodeEntities(m[1]), heading: hs.length ? hs[hs.length - 1] : title });
+  }
+  var seen = {};
+  return out.filter(function (b) { if (seen[b.url]) return false; seen[b.url] = 1; return true; });
+}
+
+async function vegaRun(ctx, req) {
+  var bases = candidates(ctx.config, 'vegamovies');
+  if (!bases.length || !req.details) return [];
+  var base = bases[0];
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var list = await vegaSearch(ctx, base, d.title);
+  var pick = (d.imdbId && list.filter(function (x) { return x.imdb === d.imdbId; })[0]) || gPickResult(list, req);
+  if (!pick && d.imdbId) pick = (await vegaSearch(ctx, base, d.imdbId)).filter(function (x) { return !x.imdb || x.imdb === d.imdbId; })[0];
+  if (!pick) return [];
+  var page = await gGet(ctx, pick.url, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var blocks = vegaBlocks(page.text, pick.title);
+  if (tv) {
+    var seasonOnly = blocks.filter(function (b) { return gSeasonOk(b.heading, se.s) === true; });
+    if (seasonOnly.length) blocks = seasonOnly;
+    blocks = blocks.filter(function (b) { return /nexdrive/i.test(b.url); });
+  }
+  var epRe = new RegExp('(?:Episode|Ep)s?\\s*[:\\-]?\\s*0?' + se.e + '\\b', 'i');
+  var lists = await gMapLimit(blocks.slice(0, 3), 2, async function (b) {
+    var info = { file: b.heading, size: gSize(b.heading), quality: gQuality(b.heading, '1080p') };
+    if (!/nexdrive/i.test(b.url)) {
+      return (await vegaResolve(ctx, b.url, pick.url)).map(function (x) { x.info = Object.assign({}, info, x.info || {}); return x; });
+    }
+    var nx = await gGet(ctx, b.url, { referer: pick.url });
+    if (!nx || nx.status >= 400) return [];
+    var area = nx.text;
+    if (tv) {
+      var hre = /<(h[1-6]|p)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+      var hm;
+      var seg = '';
+      while ((hm = hre.exec(nx.text))) {
+        if (epRe.test(stripTags(hm[2])) && !/<a\b/i.test(hm[2])) {
+          seg = gSliceUntil(nx.text, hre.lastIndex, /<h[1-6]\b[^>]*>[^<]*(?:Episode|Ep)/i);
+          break;
+        }
+      }
+      if (!seg) return [];
+      area = seg;
+    }
+    var links = gAnchors(area).filter(function (a) { return /fast-?dl|v-?cloud|filebee|dgdrive|hubcloud|pixeldrain/i.test(a.href); }).slice(0, 2);
+    var got = await gMapLimit(links, 2, async function (a) {
+      return (await vegaResolve(ctx, a.href, b.url)).map(function (x) {
+        x.server = x.server || a.text;
+        x.info = Object.assign({}, info, x.info || {});
+        return x;
+      });
+    });
+    return gFlat(got);
+  });
+  return gVerify(ctx, gToStreams('VegaMovies', gFlat(lists)));
+}
+
+var vegamovies = {
+  id: 'vegamovies',
+  name: 'VegaMovies',
+  types: ['movie', 'tv'],
+  needsDetails: true,
+  run: function (ctx, req) { return gWithin(40000, vegaRun(ctx, req), []); }
+};
+
+// ---- MoviesMod ----
+
+async function modResolveLink(ctx, url, referer, req) {
+  var tv = gIsTv(req);
+  var ep = gSE(req).e;
+  var res = await gGet(ctx, url, { referer: referer });
+  if (!res || res.status >= 400) return [];
+  var html = res.text;
+  var anchors = gAnchors(html);
+  var source = '';
+  if (tv) {
+    var epRe = new RegExp('Episode\\s*0?' + ep + '\\b', 'i');
+    var hit = anchors.filter(function (a) { return epRe.test(a.text); })[0];
+    source = hit ? hit.href : '';
+  } else {
+    var mb = anchors.filter(function (a) { return /maxbutton/.test(gAttr('<a ' + a.tag + '>', 'class')) || /Download/i.test(a.text); })[0];
+    source = mb ? mb.href : '';
+  }
+  if (!source) {
+    var fb = anchors.filter(function (a) { return /driveseed\.org|unblockedgames|video-seed|thenaukriadda/i.test(a.href); })[0];
+    source = fb ? fb.href : '';
+  }
+  var finalLink = source;
+  var lp = gForm(html, /lp-land/i);
+  var sid = '';
+  var action = '';
+  if (lp && lp.fields._lp_http) {
+    sid = lp.fields._lp_http;
+    action = gAbs(lp.action || url, url);
+  } else if (/thenaukriadda/i.test(source)) {
+    var sm = /[?&]sid=([^&]+)/.exec(source);
+    if (sm) {
+      sid = decodeURIComponent(sm[1]);
+      action = source.split('?')[0];
+    } else {
+      var dest0 = await gThenaukri(ctx, source);
+      if (dest0) finalLink = dest0;
+    }
+  }
+  if (sid) {
+    var dest = await gThenaukri(ctx, action, { _lp_http: sid });
+    if (dest) finalLink = dest;
+  }
+  if (!finalLink) return [];
+  if (/unblockedgames|\/\/tech\.|href\.li/i.test(finalLink)) finalLink = await gHrefli(ctx, finalLink);
+  if (!finalLink) return [];
+  if (/driveseed|driveleech/i.test(finalLink)) return gDriveseed(ctx, finalLink);
+  if (/video-seed|video-leech|video-gen/i.test(finalLink)) {
+    var v = await gVideoGen(ctx, finalLink, url);
+    return v ? [{ url: v, server: 'VideoSeed', info: {} }] : [];
+  }
+  var direct = gUnwrap(finalLink);
+  return direct ? [{ url: direct, server: 'Direct', info: {} }] : [];
+}
+
+async function modRun(ctx, req) {
+  var bases = candidates(ctx.config, 'moviesmod');
+  if (!bases.length || !req.details) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var findPost = async function (q) {
+    var r = await gGet(ctx, base + '/search/' + encodeURIComponent(tv ? q + ' ' + se.s : q), { referer: base + '/', timeoutMs: 8000 });
+    if (!r || r.status >= 400) return null;
+    var list = [];
+    var are = /<article\b[\s\S]*?<\/article>/gi;
+    var am;
+    while ((am = are.exec(r.text))) {
+      var a = gAnchors(am[0]).filter(function (x) { return x.href; })[0];
+      if (!a) continue;
+      var t = gAttr('<a ' + a.tag + '>', 'title') || a.text || stripTags(am[0]);
+      list.push({ title: t, url: a.href });
+    }
+    return gPickResult(list, req);
+  };
+  var post = await findPost(d.title);
+  if (!post && d.imdbId) post = await findPost(d.imdbId);
+  if (!post) return [];
+  var page = await gGet(ctx, post.url, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var at = page.text.search(/class=["'][^"']*thecontent/i);
+  var content = at === -1 ? page.text : page.text.slice(at);
+  var hTag = tv ? 'h3' : 'h4';
+  var qRe = new RegExp((tv ? '(?:S0?' + se.s + '|Season\\s*' + se.s + ')' : '') + '.*(480p|720p|1080p|2160p)', 'i');
+  var aWord = tv ? /Episode/i : /Download/i;
+  var hre = new RegExp('<' + hTag + '\\b[^>]*>([\\s\\S]*?)<\\/' + hTag + '>', 'gi');
+  var hm;
+  var entries = [];
+  while ((hm = hre.exec(content))) {
+    var txt = stripTags(hm[1]);
+    if (!qRe.test(txt) || /MoviesMod/i.test(txt)) continue;
+    var after = gSliceUntil(content, hre.lastIndex, new RegExp('<' + hTag + '\\b', 'i'));
+    var a = gAnchors(after).filter(function (x) { return aWord.test(x.text); })[0];
+    if (!a || !a.href) continue;
+    var nh = a.href;
+    if (nh.indexOf('=') !== -1) nh = nh.slice(nh.indexOf('=') + 1);
+    try { if (/^https?%3A/i.test(nh)) nh = decodeURIComponent(nh); } catch (e) { /* olduğu gibi */ }
+    entries.push({ url: nh, quality: gQuality(txt), label: txt });
+  }
+  var lists = await gMapLimit(entries.slice(0, 2), 2, async function (en) {
+    var got = await modResolveLink(ctx, en.url, post.url, req);
+    return got.map(function (g) {
+      g.info = g.info || {};
+      if (!g.info.quality) g.info.quality = en.quality;
+      if (!g.info.file) g.info.file = en.label;
+      return g;
+    });
+  });
+  var items = gFlat(lists).map(function (it) {
+    if (/^https?%3A/i.test(it.url)) { try { it.url = decodeURIComponent(it.url); } catch (e) { /* atla */ } }
+    return it;
+  });
+  return gVerify(ctx, gToStreams('MoviesMod', items));
+}
+
+var moviesmod = {
+  id: 'moviesmod',
+  name: 'MoviesMod',
+  types: ['movie', 'tv'],
+  needsDetails: true,
+  run: function (ctx, req) { return gWithin(40000, modRun(ctx, req), []); }
+};
+
+// ---- UHDMovies ----
+
+function uhdParseLinks(html, base, req) {
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var links = [];
+  var re = /<a\b[^>]*class=["'][^"']*(?:maxbutton-download-g-drive|maxbutton-gdrive-episode)[^"']*["'][^>]*>/gi;
+  var anchors = [];
+  var m;
+  while ((m = re.exec(html))) {
+    var close = html.indexOf('</a>', re.lastIndex);
+    anchors.push({ index: m.index, end: close === -1 ? re.lastIndex : close + 4, tag: m[0], inner: stripTags(html.slice(re.lastIndex, close === -1 ? re.lastIndex + 250 : close)) });
+  }
+  var curSeason = null;
+  var curLabel = '';
+  for (var i = 0; i < anchors.length; i += 1) {
+    var an = anchors[i];
+    var href = gAttr(an.tag, 'href');
+    if (!href || /^javascript:/i.test(href) || href === '#') continue;
+    var start = i === 0 ? Math.max(0, an.index - 1500) : anchors[i - 1].end;
+    var gap = stripTags(html.slice(start, an.index));
+    if (!tv) {
+      var sizeRe = /\[\s*[\d.,]+\s*(?:TB|GB|MB)\s*\]/gi;
+      var last = null;
+      var sm;
+      while ((sm = sizeRe.exec(gap))) last = sm;
+      var label = gap.slice(last ? Math.max(0, last.index - 260) : Math.max(0, gap.length - 320));
+      links.push({ url: gAbs(href, base + '/'), label: label });
+      continue;
+    }
+    var sr = /SEASON\s*0?(\d{1,2})\b|\bS(\d{2})(?:E\d{2})?\b/gi;
+    var sx;
+    var lastS = null;
+    while ((sx = sr.exec(gap))) lastS = parseInt(sx[1] || sx[2], 10);
+    if (lastS !== null) curSeason = lastS;
+    if (gQuality(gap) && /[\d.,]+\s*(?:TB|GB|MB)/i.test(gap)) curLabel = gap.slice(-180);
+    var em = /Episode\s*(\d+)/i.exec(an.inner);
+    if (!em || /zip|pack/i.test(an.inner)) continue;
+    if (parseInt(em[1], 10) !== se.e) continue;
+    if (curSeason !== null && curSeason !== se.s) continue;
+    links.push({ url: gAbs(href, base + '/'), label: curLabel || gap.slice(-180) });
+  }
+  var seen = {};
+  links = links.filter(function (l) { if (seen[l.url]) return false; seen[l.url] = 1; return true; });
+  links.sort(function (a, b) { return qualityRank(gQuality(b.label)) - qualityRank(gQuality(a.label)); });
+  return links.slice(0, 6);
+}
+
+async function uhdRun(ctx, req) {
+  var bases = candidates(ctx.config, 'uhdmovies');
+  if (!bases.length || !req.details) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var search = async function (q) {
+    var r = await gGet(ctx, base + '/?s=' + encodeURIComponent(q), { referer: base + '/' });
+    if (!r || r.status >= 400) return [];
+    var out = [];
+    var are = /<article[^>]*class="[^"]*gridlove-post[^"]*"[\s\S]*?<\/article>/gi;
+    var am;
+    while ((am = are.exec(r.text))) {
+      var lm = /<a[^>]+href="([^"]+)"[^>]*title="([^"]*)"/i.exec(am[0]) ||
+        /<h1[^>]*class="sanket"[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(am[0]);
+      if (lm) out.push({ url: lm[1], title: stripTags(lm[2] || lm[1]) });
+    }
+    return out;
+  };
+  var q = tv ? d.title + ' Season ' + se.s : d.title + (d.year ? ' ' + d.year : '');
+  var post = gPickResult(await search(q), req);
+  if (!post) post = gPickResult(await search(d.title), req);
+  if (!post) return [];
+  var page = await gGet(ctx, post.url, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var links = uhdParseLinks(page.text, base, req);
+  var got = await gMapLimit(links, 3, async function (l) {
+    var dest = l.url;
+    if (/thenaukriadda\./i.test(dest)) dest = await gThenaukri(ctx, dest);
+    if (!dest) return [];
+    var info = { file: l.label, size: gSize(l.label), quality: gQuality(l.label) };
+    if (/driveseed\.|driveleech\./i.test(dest)) {
+      return (await gDriveseed(ctx, dest)).map(function (x) { x.info = Object.assign({}, info, x.info || {}); return x; });
+    }
+    var v = /video-seed|video-gen/i.test(dest) ? await gVideoGen(ctx, dest, l.url) : gUnwrap(dest);
+    return v ? [{ url: v, server: 'Drive', info: info }] : [];
+  });
+  return gVerify(ctx, gToStreams('UHDMovies', gFlat(got)));
+}
+
+var uhdmovies = {
+  id: 'uhdmovies',
+  name: 'UHDMovies',
+  types: ['movie', 'tv'],
+  needsDetails: true,
+  run: function (ctx, req) { return gWithin(40000, uhdRun(ctx, req), []); }
+};
+
+// ---- MultiMovies ----
+
+async function multiRun(ctx, req) {
+  var bases = candidates(ctx.config, 'multimovies');
+  if (!bases.length || !req.details) return [];
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var base = bases[0].replace(/\/$/, '');
+  var probe = await gGet(ctx, base + '/', { timeoutMs: 6000 }).catch(function () { return null; });
+  if (probe && probe.finalUrl) base = gOrigin(probe.finalUrl) || base;
+  var res = await gGet(ctx, base + '/search?q=' + encodeURIComponent(String(d.title).toLowerCase()), { referer: base + '/' });
+  if (!res || res.status >= 400) return [];
+  var want = tv ? 'tv' : 'movie';
+  var list = [];
+  var re = /data-save-title="([^"]+)"/gi;
+  var m;
+  while ((m = re.exec(res.text))) {
+    try {
+      var it = JSON.parse(decodeEntities(m[1]));
+      if (it && it.type === want && it.url) list.push({ title: it.title || it.name || '', year: it.year ? parseInt(it.year, 10) : null, url: it.url });
+    } catch (e) { /* atla */ }
+  }
+  var pick = gPickResult(list, req);
+  if (!pick) return [];
+  var watch = base + pick.url + (tv ? '/season/' + se.s + '/episode/' + se.e : '');
+  var page = await gGet(ctx, watch, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var out = [];
+  var cre = /<button[^>]+class="server-chip[^"]*"[^>]*data-url="([^"]+)"[^>]*>([\s\S]*?)<\/button>/gi;
+  var cm;
+  while ((cm = cre.exec(page.text))) {
+    var u = decodeEntities(decodeEntities(cm[1]));
+    var srcm = /src=["']?([^"'\s>]+)/i.exec(u);
+    if (srcm) u = srcm[1];
+    u = u.trim();
+    if (!/^https?:/.test(u)) continue;
+    if (!/\.(m3u8|mp4|mkv)([?#]|$)/i.test(u)) continue;
+    var name = /class="server-name">([^<]+)</i.exec(cm[2]);
+    var badge = /class="server-badge">([^<]+)</i.exec(cm[2]);
+    out.push(gStream('MultiMovies', u, {
+      server: name ? name[1].trim() : 'Server',
+      quality: gQuality(badge ? badge[1] : '', '1080p'),
+      headers: { 'User-Agent': G_UA, Referer: base + '/' },
+      language: 'hi'
+    }));
+  }
+  return out;
+}
+
+var multimovies = {
+  id: 'multimovies',
+  name: 'MultiMovies',
+  types: ['movie', 'tv'],
+  needsDetails: true,
+  run: function (ctx, req) { return gWithin(30000, multiRun(ctx, req), []); }
+};
+
+// ---- HDPlay4u ----
+
+function hdplayUnseal(raw, key) {
+  if (!raw || String(raw).indexOf('pa!~') !== 0) return raw || '';
+  var b = base64Bytes(String(raw).slice(4));
+  var out = '';
+  for (var i = 0; i < b.length; i += 1) out += String.fromCharCode(b[i] ^ key.charCodeAt(i % key.length));
+  return out;
+}
+
+async function hdplayRun(ctx, req) {
+  var bases = candidates(ctx.config, 'hdplay4u');
+  if (!bases.length || !req.details) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var headers = { Origin: base };
+  var url = '';
+  var html = '';
+  if (d.imdbId) {
+    url = tv ? base + '/series/' + d.imdbId + '/s-' + gPad(se.s) + '/ep-' + gPad(se.e) : base + '/watch/' + d.imdbId;
+    var r = await gGet(ctx, url, { referer: base + '/', headers: headers });
+    if (r && r.status < 400) html = r.text;
+  }
+  if (!html && d.title) {
+    var s = await gGet(ctx, base + '/?q=' + encodeURIComponent(d.title), { referer: base + '/', headers: headers });
+    var mm = s && new RegExp('href="(/' + (tv ? 'series' : 'watch') + '/tt\\d+)"', 'i').exec(s.text || '');
+    if (mm) {
+      url = base + mm[1] + (tv ? '/s-' + gPad(se.s) + '/ep-' + gPad(se.e) : '');
+      var r2 = await gGet(ctx, url, { referer: base + '/', headers: headers });
+      if (r2 && r2.status < 400) html = r2.text;
+    }
+  }
+  if (!html) return [];
+  var km = /window\.__PA_SEAL_KEY__\s*=\s*["']([^"']+)["']/.exec(html);
+  var key = km ? km[1] : 'pa4u-stream-seal-v1';
+  var pm = /window\.__PA_PLAY__\s*=\s*(\{[\s\S]*?\});/.exec(html);
+  if (!pm) return [];
+  var play;
+  try { play = JSON.parse(pm[1]); } catch (e) { return []; }
+  if (!play || !Array.isArray(play.streams)) return [];
+  var out = [];
+  play.streams.forEach(function (s, i) {
+    if (!s) return;
+    var u = hdplayUnseal(s.m3u8_url || s.m3u8_path || '', key);
+    if (!/^https?:/.test(u)) return;
+    var quals = (s.qualities || []).map(function (q) { return q && (q.label || q.slug); }).join(' ');
+    var langs = (s.languages || []).map(function (l) { return l && (l.code || l.name); }).filter(Boolean)
+      .map(function (c) { return langLabel(c); });
+    out.push(gStream('HDPlay4u', u, {
+      server: s.label || s.print_name || ('Server ' + (i + 1)),
+      quality: gQuality(quals, '1080p'),
+      audio: langs.length ? langs.join(' + ') + ' Audio' : '',
+      headers: { 'User-Agent': G_UA, Referer: base + '/', Origin: base },
+      kind: 'hls',
+      language: 'hi'
+    }));
+  });
+  return out;
+}
+
+var hdplay4u = {
+  id: 'hdplay4u',
+  name: 'HDPlay4u',
+  types: ['movie', 'tv'],
+  needsDetails: true,
+  run: function (ctx, req) { return gWithin(25000, hdplayRun(ctx, req), []); }
+};
+
+ADAPTERS.push(hdhub4u, fourkhdhub, moviesdrive, vegamovies, moviesmod, uhdmovies, multimovies, hdplay4u);
+
 module.exports = {
   getStreams,
   // test kancaları
@@ -760,6 +2836,15 @@ module.exports = {
     tmdbDetails: tmdbDetails,
     vixsrc: vixsrc,
     archive: archive,
-    opensubtitles: opensubtitles
+    opensubtitles: opensubtitles,
+    hdhub4u: hdhub4u,
+    fourkhdhub: fourkhdhub,
+    moviesdrive: moviesdrive,
+    vegamovies: vegamovies,
+    moviesmod: moviesmod,
+    uhdmovies: uhdmovies,
+    multimovies: multimovies,
+    hdplay4u: hdplay4u,
+    g: G_TEST
   }
 };
