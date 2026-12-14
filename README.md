@@ -24,6 +24,9 @@ AsyaFilmizle, BirAsyaDizi, AsyaAnimeleri, AsyaWatch, Sinemakolik, DiziPal, Selcu
 DiziRoll, Dizist, 720pIzle, SezonlukDizi, FilmEkseni, FullHDFilm, TvDiziler, DiziBoxIzle,
 UltraFilmizle.
 
+Kore/Asya ve diğer diziler: Sinemetrik, FilmizleCH, HDKore, DramaDizilerim, DramaDünyam,
+DramaVakti, MiniDiziİzle, YerliDiziler, Weboo, OnlineDizi.
+
 Anime: Aniarşiv, AnimeciX, Animeler, AnimeTR, Animexe, TürkAnime, TürkçeAnime, TurkAnime TV,
 SonAnime, OpenAnime, OnePaceTR (yalnız One Piece).
 Çizgi film: ÇizgiMax, Çizgi Site, Türkçe Çizgi Film Arşivi.

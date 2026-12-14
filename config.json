@@ -881,6 +881,76 @@
       "domains": [
         "https://turkanime.live"
       ]
+    },
+    "sinemetrik": {
+      "enabled": true,
+      "priority": 121,
+      "domains": [
+        "https://www.sinemetrik.com"
+      ]
+    },
+    "filmizlech": {
+      "enabled": true,
+      "priority": 122,
+      "domains": [
+        "https://filmizlech.net"
+      ]
+    },
+    "hdkore": {
+      "enabled": true,
+      "priority": 123,
+      "domains": [
+        "https://hdkore1.com"
+      ]
+    },
+    "dramadizilerim": {
+      "enabled": true,
+      "priority": 124,
+      "domains": [
+        "https://dramadizilerim1.com"
+      ]
+    },
+    "dramadunyam": {
+      "enabled": true,
+      "priority": 125,
+      "domains": [
+        "https://dramadunyam.org"
+      ]
+    },
+    "dramavakti": {
+      "enabled": true,
+      "priority": 126,
+      "domains": [
+        "https://dramavakti.com"
+      ]
+    },
+    "minidiziizle": {
+      "enabled": true,
+      "priority": 127,
+      "domains": [
+        "https://minidiziizle.com"
+      ]
+    },
+    "yerlidiziler": {
+      "enabled": true,
+      "priority": 128,
+      "domains": [
+        "https://yerlidiziler.com.tr"
+      ]
+    },
+    "weboo": {
+      "enabled": true,
+      "priority": 129,
+      "domains": [
+        "https://weboo.com.tr"
+      ]
+    },
+    "onlinedizi": {
+      "enabled": true,
+      "priority": 130,
+      "domains": [
+        "https://onlinedizi.eu"
+      ]
     }
   }
 }
