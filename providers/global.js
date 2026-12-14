@@ -426,6 +426,7 @@ var DEFAULT_CONFIG = {
     zenkaii: { enabled: true, priority: 62, player: ['https://flixcloud.cc'], domains: ['https://zenkaii.pages.dev'] },
     documentaryarea: { enabled: true, priority: 63, domains: ['https://www.documentaryarea.com'] },
     animeav1: { enabled: true, priority: 64, domains: ['https://animeav1.com'] },
+    animeytx: { enabled: true, priority: 65, domains: ['https://animeyt.cc'] },
     opensubtitles: { enabled: true, priority: 100, domains: ['https://opensubtitles-v3.strem.io'] }
   }
 };
@@ -6455,6 +6456,211 @@ var animeav1 = {
 
 ADAPTERS.push(animeav1);
 
+// ===== Global parti 9: AnimeYTX (İspanyolca anime) + Byse / BurstCloud / FireLoad / Mytsumi çözücüleri =====
+
+function gParseJ(t) {
+  try { return JSON.parse(String(t || '')); } catch (e) { return null; }
+}
+
+// Byse: /e/<kod> → /api/videos/<kod>/ ya da /api/playback/<kod>/ → playback {key_parts, iv, payload, version} → AES-GCM (etiket doğrulanmadan CTR ile) → sources[].url
+function gByseDecode(pb) {
+  if (!pb || !Array.isArray(pb.key_parts) || !pb.iv || !pb.payload) return null;
+  var parts = pb.key_parts.map(function (p) { return base64Bytes(p); });
+  var iv = base64Bytes(pb.iv);
+  var data = base64Bytes(pb.payload);
+  if (iv.length !== 12 || data.length <= 16) return null;
+  var pairs = [];
+  var v = parseInt(String(pb.version || '').trim(), 10);
+  if (v >= 1 && v < 21 && v <= parts.length && 31 - v >= 1 && 31 - v <= parts.length) pairs.push([v - 1, 30 - v]);
+  pairs.push([0, 1]);
+  var ct = data.slice(0, data.length - 16);
+  for (var i = 0; i < pairs.length; i += 1) {
+    var a = parts[pairs[i][0]];
+    var b = parts[pairs[i][1]];
+    if (!a || !b) continue;
+    var key = a.concat(b);
+    if ([16, 24, 32].indexOf(key.length) === -1) continue;
+    try {
+      var plain = utf8Text(gAesCtr(key, iv.concat([0, 0, 0, 2]), ct));
+      var j = JSON.parse(plain);
+      if (j && Array.isArray(j.sources)) return j;
+    } catch (e) { /* sonraki anahtar */ }
+  }
+  return null;
+}
+
+async function gByse(ctx, url) {
+  var m = /^(https?:\/\/[^/]+)\/(?:e|d|v)\/([A-Za-z0-9_-]+)/.exec(String(url));
+  if (!m) return [];
+  var paths = [m[1] + '/api/videos/' + m[2] + '/', m[1] + '/api/playback/' + m[2] + '/'];
+  for (var i = 0; i < paths.length; i += 1) {
+    var r = await gGet(ctx, paths[i], { referer: url, headers: { Origin: m[1], Accept: 'application/json' } });
+    var j = gParseJ(r && r.text);
+    var dec = gByseDecode(j && (j.playback || j));
+    if (!dec) continue;
+    return dec.sources.filter(function (s) { return s && /^https?:/.test(String(s.url || '')); }).map(function (s) {
+      return { url: s.url, quality: gQuality(String(s.label || s.quality || s.height || '')) || '1080p', headers: { Referer: m[1] + '/', Origin: m[1], 'User-Agent': G_UA } };
+    });
+  }
+  return [];
+}
+
+// BurstCloud: div#player data-file-id → POST /file/play-request/ (fileId) → purchase.cdnUrl
+async function gBurst(ctx, url) {
+  var r = await gGet(ctx, url, { referer: 'https://www.burstcloud.co/' });
+  var id = (/id="player"[^>]*data-file-id="([^"]+)"/.exec(r && r.text || '') || /data-file-id="([^"]+)"[^>]*id="player"/.exec(r && r.text || '') || [])[1];
+  if (!id) return null;
+  var base = gOrigin(url);
+  var p = await ctx.http.postForm(base + '/file/play-request/', { fileId: id }, { headers: { 'X-Requested-With': 'XMLHttpRequest', Referer: url, 'User-Agent': G_UA } });
+  var j = gParseJ(p && p.text);
+  var cdn = j && j.purchase && j.purchase.cdnUrl;
+  return cdn ? { url: cdn, headers: { Referer: 'https://www.burstcloud.co/', 'User-Agent': G_UA } } : null;
+}
+
+// FireLoad: window.Fl = {...dlink} → yönlendirme (Location) → MP4
+async function gFireload(ctx, url) {
+  var r = await gGet(ctx, url, { referer: 'https://www.fireload.com/' });
+  var fl = gParseJ((/window\.Fl\s*=\s*(\{.*?\})\s*;?\s*(?:<\/script>|\n)/.exec(r && r.text || '') || [])[1]);
+  var dl = fl && fl.dlink;
+  if (!dl) return null;
+  dl = gAbs(dl, url);
+  var h = await ctx.http.get(dl, { headers: { Referer: url, 'User-Agent': G_UA }, redirect: 'manual' });
+  var loc = h && (h.location || (h.headers && (h.headers.location || h.headers.Location)));
+  return { url: loc ? gAbs(loc, dl) : dl, headers: { Referer: 'https://www.fireload.com/', 'User-Agent': G_UA } };
+}
+
+// Mytsumi: const qualities = {"1080p":"url",...}
+async function gMytsumiQ(ctx, url, referer) {
+  var r = await gGet(ctx, url, { referer: referer || 'https://mytsumi.com/' });
+  var q = gParseJ(String((/const\s+qualities\s*=\s*(\{.*?\});/.exec(r && r.text || '') || [])[1] || ''));
+  if (!q) return [];
+  return Object.keys(q).filter(function (k) { return typeof q[k] === 'string' && q[k]; }).map(function (k) {
+    return { url: gAbs(q[k].replace(/\\\//g, '/'), url), quality: gQuality(k) || k, headers: { Referer: 'https://mytsumi.com/', 'User-Agent': G_UA } };
+  });
+}
+
+async function aytPlayer(ctx, u, label, isMp4) {
+  var name = 'AnimeYTX';
+  var opt = function (extra) { return Object.assign({ server: label, language: 'es' }, extra); };
+  if (isMp4 || /\.mp4(\?|$)/i.test(u)) return [gStream(name, u, opt({ kind: 'mp4', quality: gQuality(label) || '720p', headers: { Referer: 'https://mytsumi.com/', 'User-Agent': G_UA } }))];
+  if (/\.m3u8(\?|$)/i.test(u)) return [gStream(name, u, opt({ kind: 'hls', quality: '1080p', headers: { Referer: 'https://mytsumi.com/', 'User-Agent': G_UA } }))];
+  if (/abyss|hydrax|short\.icu/i.test(u)) {
+    var ab = await gAbyss(ctx, u, 'https://animeyt.cc/');
+    return gToStreams(name, (ab || []).map(function (x) { x.server = label; return x; })).map(function (st) { st.language = 'es'; return st; });
+  }
+  if (/byse|bysesukior/i.test(u) || /\/e\/[A-Za-z0-9_-]+$/.test(u) && /byse/i.test(label)) {
+    return (await gByse(ctx, u)).map(function (s) { return gStream(name, s.url, opt({ kind: /\.mp4/.test(s.url) ? 'mp4' : 'hls', quality: s.quality, headers: s.headers })); });
+  }
+  if (/burstcloud/i.test(u)) { var b = await gBurst(ctx, u); return b ? [gStream(name, b.url, opt({ kind: /\.m3u8/.test(b.url) ? 'hls' : 'mp4', quality: '720p', headers: b.headers }))] : []; }
+  if (/fireload/i.test(u)) { var f = await gFireload(ctx, u); return f ? [gStream(name, f.url, opt({ kind: 'mp4', quality: '720p', headers: f.headers }))] : []; }
+  if (/mytsumi\.com/i.test(u)) return (await gMytsumiQ(ctx, u)).map(function (s) { return gStream(name, s.url, opt({ kind: /\.m3u8/.test(s.url) ? 'hls' : 'mp4', quality: s.quality, headers: s.headers })); });
+  if (/#/.test(u) || /upns|rpmvid|rpmplay|upn\.one|embedseek|uns\.bio|p2pplay/i.test(u)) {
+    var vs = await gVidstack(ctx, u);
+    return vs ? [gStream(name, vs.url, opt({ kind: 'hls', quality: '1080p', headers: vs.headers, subtitles: vs.subtitles }))] : [];
+  }
+  return [];
+}
+
+// mytsumi kapsayıcısı: data-player-url (+kind/label) ya da const videoTabs = [{url,is_mp4,tab_name}]
+async function aytContainer(ctx, url, referer) {
+  var r = await gGet(ctx, url, { referer: referer });
+  var t = String(r && r.text || '');
+  var out = [];
+  var re = /data-player-url=["']([^"']+)["']([^>]*)/g;
+  var m;
+  while ((m = re.exec(t))) {
+    var rest = m[0];
+    out.push({ url: gAbs(gAttrDecode(m[1]), url), label: gAttrDecode((/data-player-label=["']([^"']+)["']/.exec(rest) || [])[1] || 'Player'), mp4: /data-player-kind=["']mp4["']/i.test(rest) });
+  }
+  var vt = gParseJ(String((/const\s+videoTabs\s*=\s*(\[.*?\]);/.exec(t) || [])[1] || ''));
+  (Array.isArray(vt) ? vt : []).forEach(function (x) {
+    if (x && x.url) out.push({ url: gAbs(String(x.url).replace(/\\\//g, '/').trim(), url), label: x.tab_name || 'Player', mp4: !!x.is_mp4 });
+  });
+  return out;
+}
+
+function gAttrDecode(s) {
+  return String(s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'");
+}
+
+async function animeytxRun(ctx, req) {
+  var base = gFirstBase(ctx, 'animeytx');
+  if (!base || !req.details || !gAnim(req)) return [];
+  var al = await gAnilist(ctx, req);
+  if (!al) return [];
+  var d = req.details;
+  var wanted = (al.names || []).concat([al.title, d.originalTitle, d.title]).filter(Boolean).map(gNorm).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+  var qs = (al.names || []).concat([al.title, d.originalTitle]).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 3);
+  var page = null;
+  for (var q = 0; q < qs.length && !page; q += 1) {
+    var sr = await gGet(ctx, base + '/?s=' + encodeURIComponent(qs[q]), { referer: base + '/' });
+    var cre = /<article\b[^>]*aniyt-anime-card[\s\S]*?<\/article>/gi;
+    var cm;
+    while (!page && (cm = cre.exec(String(sr && sr.text || '')))) {
+      var a = /<h3[^>]*>\s*<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(cm[0]);
+      if (!a) continue;
+      var t = gNorm(gAttrDecode(a[2].replace(/<[^>]+>/g, '')).replace(/\s*Sub Español.*$/i, ''));
+      if (wanted.indexOf(t) !== -1) page = gAbs(gAttrDecode(a[1]), base + '/');
+    }
+  }
+  if (!page) return [];
+  var ap = await gGet(ctx, page, { referer: base + '/' });
+  var at = String(ap && ap.text || '');
+  var epUrl = null;
+  var ere = /<(?:article|li)\b[^>]*(?:aniyt-episode-card|class="[^"]*")[^>]*>([\s\S]*?)<\/(?:article|li)>/gi;
+  var em;
+  while (!epUrl && (em = ere.exec(at))) {
+    var href = (/<a\b[^>]*href="([^"]+)"/i.exec(em[1]) || [])[1];
+    var num = parseInt((/class="[^"]*(?:aniyt-card-code|epl-num)[^"]*"[^>]*>[^<\d]*(\d+)/.exec(em[1]) || [])[1] || '0', 10);
+    if (href && num === al.episode) epUrl = gAbs(gAttrDecode(href), page);
+  }
+  if (!epUrl) {
+    var slug = page.replace(/\/+$/, '').split('/').pop();
+    var guess = new RegExp('href="([^"]*' + slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^"]*?-(?:episodio-)?' + al.episode + '/?)"', 'i').exec(at);
+    if (guess) epUrl = gAbs(gAttrDecode(guess[1]), page);
+  }
+  if (!epUrl) return [];
+  var er = await gGet(ctx, epUrl, { referer: page });
+  var eh = String(er && er.text || '');
+  var frames = [];
+  var add = function (u) { u = gAttrDecode(u); if (u.slice(0, 2) === '//') u = 'https:' + u; if (/^https?:/.test(u) && frames.indexOf(u) === -1) frames.push(u); };
+  var tre = /<(template|noscript)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  var tm;
+  while ((tm = tre.exec(eh))) { var sre = /(?:data-src|src)=["']([^"']+)["']/g; var sm; while ((sm = sre.exec(tm[2]))) add(sm[1]); }
+  var mre = /https:\/\/mytsumi\.com\/[^"'\s<>]+/g;
+  var mm;
+  while ((mm = mre.exec(eh))) add(mm[0]);
+  var ire = /<iframe\b[^>]*(?:data-src|src)=["']([^"']+)["']/gi;
+  var im;
+  while ((im = ire.exec(eh))) add(im[1]);
+  var players = [];
+  for (var i = 0; i < frames.length && i < 6; i += 1) {
+    var f = frames[i];
+    if (/mytsumi\.com/i.test(f) && !/qualities/.test(f)) {
+      var cont = f;
+      if (!/options\.php|container\.php/i.test(f)) {
+        var id = (/[?&](?:id|value)=([^&]+)/.exec(f) || [])[1];
+        var lang = (/[?&]lang=([^&]+)/.exec(f) || [])[1];
+        if (id) cont = 'https://mytsumi.com/container.php?id=' + id + '&open=1' + (lang ? '&lang=' + lang : '');
+      }
+      var list = await aytContainer(ctx, cont, epUrl);
+      if (list.length) { players = players.concat(list); continue; }
+    }
+    players.push({ url: f, label: gOrigin(f).replace(/^https?:\/\/(www\.)?/, ''), mp4: false });
+  }
+  var seen = {};
+  players = players.filter(function (p) { if (seen[p.url]) return false; seen[p.url] = 1; return true; }).slice(0, 10);
+  var got = await gMapLimit(players, 3, function (p) { return aytPlayer(ctx, p.url, p.label, p.mp4).catch(function () { return []; }); });
+  return gFlat(got).filter(Boolean);
+}
+
+var animeytx = {
+  id: 'animeytx', name: 'AnimeYTX', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(25000, animeytxRun(ctx, req), []); }
+};
+
+ADAPTERS.push(animeytx);
+
 module.exports = {
   getStreams,
   // test kancaları
@@ -6535,6 +6741,7 @@ module.exports = {
     zenkaii: zenkaii,
     documentaryarea: documentaryarea,
     animeav1: animeav1,
+    animeytx: animeytx,
     g: G_TEST
   }
 };

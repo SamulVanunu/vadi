@@ -65,7 +65,7 @@ TMDB kimliğiyle çalışan ek yayın API'leri: VidBolt (7 sunucu, çoklu ses), 
 
 Doğrulamalı indirme arşivleri: FzMovies ve TvSeries.in (IMDb kimliği eşleşmeli MP4), Waploaded (film/dizi, İngilizce/Türkçe altyazı), PurStream (Fransızca, TMDB kimliği eşleşmeli), RareFilmm (nadir eski filmler, ok.ru).
 
-LMScript (film/dizi API'si, IMDb/TMDB kimliği eşleşmeli). VidCloud'a yedek API adresi eklendi. Zenkaii (ReAnime gömüsü, FlixCloud MKV; yalnız animasyonlarda). DocumentaryArea (belgeseller, HD/SD MP4 + altyazı). AnimeAV1 (İspanyolca altyazılı/dublajlı anime; yalnız animasyonlarda).
+LMScript (film/dizi API'si, IMDb/TMDB kimliği eşleşmeli). VidCloud'a yedek API adresi eklendi. Zenkaii (ReAnime gömüsü, FlixCloud MKV; yalnız animasyonlarda). DocumentaryArea (belgeseller, HD/SD MP4 + altyazı). AnimeAV1 ve AnimeYTX (İspanyolca altyazılı/dublajlı anime; yalnız animasyonlarda; Byse, BurstCloud, FireLoad, Mytsumi, Abyss oynatıcıları).
 
 Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 
