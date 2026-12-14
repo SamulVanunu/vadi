@@ -61,6 +61,8 @@ Ek yayın kaynakları: VidCloud, NetMirror (Netflix / Prime Video / Hotstar yans
 
 Japonca anime (altyazılı/İngilizce dublaj; bölüm AniList üzerinden eşlenir, yalnız animasyonlarda aranır): Kurage, ReAnime (FlixCloud MKV), AniZone, AnimeWorld (Hintçe dublaj, Abyss), AniKoto (MegaPlay), AniKage.
 
+TMDB kimliğiyle çalışan ek yayın API'leri: VidBolt (7 sunucu, çoklu ses), Cinezo (4K/HDR), VidSpark (6 arka uç), FrameX TV, ThugTV, VidRift (4K'ya kadar), NetMirrors (Hintçe ve diğer dublajlar), 123Movies, Movix (Fransızca VF/VOSTFR). Ölü bağlantılar ve 1080p altı kopyalar (daha iyisi varken) elenir.
+
 Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 
 ## Kurulum
