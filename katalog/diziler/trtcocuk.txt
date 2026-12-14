@@ -1,0 +1,6 @@
+# IMDb kimliği | dizi adı | yayın yılları
+tt7130996|Köstebekgiller|2012–
+tt6926286|Limon ile Zeytin|2014–
+tt5262862|İbi|2015–
+tt2452488|Sizinkiler - Çatlak Yumurtalar|2012–2012
+tt6520692|Maysa ve Bulut|

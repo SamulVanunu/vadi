@@ -1,0 +1,105 @@
+# IMDb kimliği | dizi adı | yayın yılları
+tt13562418|Teşkilat|2021–
+tt31323988|Mehmed: Fetihler Sultanı|2024–
+tt43651553|Evlilik Güzeldir|2026–
+tt38647499|Taşacak Bu Deniz|2025–
+tt30025590|Kod Adı Kırlangıç|2023–
+tt12872884|Gönül Dağı|2020–
+tt21856856|Kudüs Fatihi Selahaddin Eyyubi|2023–2025
+tt35497752|Bir Zamanlar İstanbul|2025–2025
+tt1831164|Leyla ile Mecnun|2011–2023
+tt7440366|Mehmetçik Kutlu Zafer|2018–2019
+tt2361816|Seksenler|2012–2022
+tt35853665|Vefa Sultan|2025–2026
+tt12694046|Masumlar Apartmanı|2020–2022
+tt43539972|Sumud|2026–
+tt11628176|Ya İstiklal Ya Ölüm|2020–2021
+tt21874026|Yürek Çıkmazı|2022–2023
+tt43658562|Asırlık Gece|2026–
+tt35082593|Gassal|2024–
+tt1586787|Cennetin Çocukları|2008–2008
+tt36966597|Siyah Bere|2025–
+tt21095400|Hür|2023–
+tt4320258|Diriliş "Ertuğrul"|2014–2019
+tt18247270|Kasaba Doktoru|2022–2023
+tt6263656|Hangimiz Sevmedik|2016–2017
+tt32028219|Marnalı|2024–
+tt38593439|Onbeşliler|2026–2026
+tt36284523|Sürgünler|2025–
+tt38786055|Kara Kış|2026–
+tt6091552|Adını Sen Koy|2016–2018
+tt10882988|Benim Adım Melek|2019–2021
+tt27795928|Yardımcı Oyuncu|2023–
+tt7920978|Persona|2018–2024
+tt28146056|Hayatımın Neşesi|2023–2023
+tt27874348|Benim Güzel Ailem|2023–2023
+tt27494111|Kendi Düşen Ağlamaz|2023–2024
+tt4112690|Zengin Kız Fakir Oğlan|2012–2015
+tt4833638|Yunus Emre|2015–2016
+tt30959036|Bir Sevdadır|2024–2024
+tt31064976|Kül Masalı|2024–2024
+tt18273934|Türkan Hanım'ın Konağı|2020–2021
+tt10376348|Dengi Dengine|2019–2019
+tt11039324|İncir Ağacı|2019–2020
+tt7423096|Yalaza|2017–2018
+tt5032438|Zeyrek ile Çeyrek|2015–2015
+tt4162900|Yeşil Deniz|2014–2016
+tt4132514|Yedi Güzel Adam|2014–2015
+tt2336022|Yamak Ahmet|2011–2012
+tt9520396|Vuslat|2019–2020
+tt12632132|Uyanış: Büyük Selçuklu|2020–2021
+tt11519740|Tutunamayanlar|2020–2020
+tt13691134|Tozkoparan İskender|2021–
+tt12844732|Tövbeler Olsun|2020–2021
+tt6354876|Sevda Kuşun Kanadında|2016–2017
+tt5359570|Seddülbahir 32 Saat|2016–2016
+tt17678828|Kara Tahta|2022–2022
+tt6536562|Payitaht "Abdülhamid"|2017–2021
+tt9471962|Halka|2019
+tt4338234|Filinta|2014–2016
+tt4688048|MİlaT|2015
+tt14473896|Barbaroslar: Akdeniz'in Kılıcı|2021–2022
+tt6605346|Lise Devriyesi|2017–2017
+tt12418160|Kuşlarla Yolculuk|2020–2020
+tt13381804|Kıbrıs Zafere Doğru|2021–2022
+tt5291200|Büyük Sürgün Kafkasya|2015–2016
+tt3555562|Böyle Bitmesin|2012–2014
+tt9525880|Tek Yürek|2019–2019
+tt8578458|Elimi Bırakma|2018–2019
+tt2735500|Beni Böyle Sev|2013–2015
+tt0781876|Hayat Türküsü|2006–2007
+tt20248548|Balkan Ninnisi|2022–2023
+tt5655752|Avrupa Avrupa|2011–2013
+tt14368830|Aşkın Yolculuğu: Hacı Bayram-ı Veli|2022–2022
+tt7164734|Aşkın Kanunu|2014–2015
+tt15087526|Alparslan: Büyük Selçuklu|2021–2022
+tt22806544|Al Sancak|2023–2023
+tt6326308|6 Mantı|2012–2013
+tt22079618|Şimdi Onlar Düşünsün|2014–2015
+tt8578422|Ege'nin Hamsisi|2018
+tt14551046|Dünya Hali|2021–2021
+tt31835696|Aziz Mahmud Hüdayi: Aşkın Yolculuğu|2024–2024
+tt5301950|Baba Candır|2015–2017
+tt4373828|Mor Menekşeler|2011–2012
+tt5152226|Hayat Ağacı|2014
+tt0290995|Yeditepe İstanbul|2001–2002
+tt6387098|Son Destan|2017–2017
+tt9280252|Tozkoparan|2018–2020
+tt10476544|Şampiyon|2019–2020
+tt13286658|Acemi Anneler|2020–
+tt20319272|Seni Kalbime Sakladım|2022–2022
+tt20319266|Mükemmel Eşleşme|2022–2022
+tt23322924|Organizasyon Bizim İşimiz|2023–
+tt14533598|Mevlana Celaleddin-İ Rumi|2023–2025
+tt4581188|Kavanozdaki Adam|
+tt8450302|Kurt Kanunu|
+tt0302091|Denizin Kanı|
+tt2309099|Bir Zamanlar Osmanlı|2012–2012
+tt0448277|Bizim Evin Halleri|2000–2008
+tt3181004|Mazi Kalbimde Yaradır|2011–2011
+tt0273437|Aşk-ı Memnu (1975)|1975–1975
+tt9180156|32. Gün|1985–
+tt0299268|Bizimkiler|1989–2002
+tt26428591|Barbaros Hayreddin: Sultanın Fermanı|2022–
+tt0428615|Gönül Hırsızı|2013–2014
+tt0426649|Belene|

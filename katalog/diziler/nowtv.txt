@@ -1,0 +1,77 @@
+# IMDb kimliği | dizi adı | yayın yılları
+tt39222526|Yeraltı|2026–
+tt39333720|Ömür Usta|2026–
+tt44632465|Anne Yarısı|2026–
+tt38411336|Halef: Köklerin Çağrısı|2025–2026
+tt43697602|Sevdam Karadeniz|2026–2026
+tt15511808|Memet Özer ile Mutfakta|2016–
+tt38235386|Kıskanmak|2025–2026
+tt40568799|Doktor: Başka Hayatta|2026–2026
+tt38689878|Sahtekarlar|2025–2026
+tt37854790|Ben Leman|2025–2025
+tt38801678|Ben Onun Annesiyim|2025–2025
+tt36824311|Çift Kişilik Oda|2025–2025
+tt33264855|Leyla: Hayat… Aşk… Adalet...|2024–2025
+tt2024922|Lale Devri|2010–2014
+tt2051741|Umutsuz Ev Kadınları|2011–2014
+tt2672218|Merhaba Hayat|2012–2013
+tt1289683|Arka Sıradakiler|2007–2012
+tt2972020|Bir Aşk Hikayesi|2013–2014
+tt2735484|Karagül|2013–2016
+tt3371332|Sana Bir Sır Vereceğim|2013–2014
+tt3958892|Kocamın Ailesi|2014–2015
+tt5616644|Aşk Yeniden|2015–2016
+tt3213296|Fatih Harbiye|2013–2014
+tt4871482|Adı Mutluluk|2015–2015
+tt4787028|Muhteşem Yüzyıl Kösem|2015–2017
+tt5988466|Bana Sevmeyi Anlat|2016–2017
+tt5988404|No: 309|2016–2017
+tt5303668|Kördüğüm|2016–2016
+tt6345486|Kalbimdeki Deniz|2016–2018
+tt6710056|Umuda Kelepçe Vurulmaz|2016–2017
+tt6941980|Savaşçı|
+tt6949478|Şevkat Yerimdar|
+tt7226940|Bizim Hikaye|2017–2019
+tt8045936|Yasak Elma|2018–2023
+tt7661932|Kadın|2017–2020
+tt4884472|İnadına Aşk|2015–2016
+tt5910604|Hayat Sevince Güzel|
+tt7107142|Deli Gönül|2017–2017
+tt9808672|Bir Aile Hikayesi|2019–2019
+tt10723804|Mucize Doktor|2019–2021
+tt10319866|Her Yerde Sen|
+tt11538258|Temizlik Benim İşim|
+tt12453442|Bay Yanlış|2020–2020
+tt12439466|Sen Çal Kapımı|2020–
+tt13021414|Kefaret|2020–2021
+tt13322702|Son Yaz|2021–2021
+tt13726244|Masumiyet|2021–2021
+tt14814006|Aşk Mantık İntikam|2021–2022
+tt15281706|Elkızı|2021–2022
+tt14898744|Mahkum|2021–2022
+tt19394340|İyilik|2022–2023
+tt19394272|Senden Daha Güzel|2022–2022
+tt19759234|Tozluyaka|2022–2022
+tt19383446|Kusursuz Kiracı|2022–2022
+tt21435250|Bir Peri Masalı|2022–2022
+tt21385714|Darmaduman|
+tt22718792|Dokuz Oğuz|2023–2023
+tt21874046|Adım Farah|2023–2023
+tt22726060|EGO|2023–
+tt22728026|Gülcemal|2023–
+tt22727856|Taçsız Prenses|2023–2023
+tt22727518|Bambaşka Biri|2023–
+tt8295372|Bir Deli Rüzgar|2018–2018
+tt28075973|Kısmet|2023–
+tt28297345|Yaz Şarkısı|2023–2023
+tt28334660|Ruhun Duymaz|2023–2023
+tt29258720|Hudutsuz Sevda|2023–
+tt28380138|Kirli Sepeti|2023–2024
+tt28334633|Yabani|2023–
+tt28334630|Kader Bağları|2023–2023
+tt28379984|Şahane Hayatım|2023–2024
+tt28334662|Kızıl Goncalar|2023–
+tt30461250|Gaddar|2024–2024
+tt31639770|Korkma Ben Yanındayım|2024–
+tt1847054|Derin Sular|2011–2011
+tt33090936|Kötü Kan|2024–2024

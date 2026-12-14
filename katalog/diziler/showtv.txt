@@ -1,0 +1,67 @@
+# IMDb kimliği | dizi adı | yayın yılları
+tt43723646|Sevdan Bir Ateş|2026–
+tt21764074|Kızılcık Şerbeti|2022–
+tt43351313|Muhtemel Aşk|2026–
+tt51088429|Menekşe|2026–
+tt49559461|Cevher|2026–
+tt37137373|Veliaht|2025–2026
+tt31012986|Bahar|2024–2025
+tt7431994|Çukur|2017–2021
+tt6051216|İçerde|2016–2017
+tt32880925|Siyah Kalp|2024–2025
+tt39334604|Delikanlı|2026–2026
+tt31869878|Deha|2024–2025
+tt29926954|Sandık Kokusu|2023–2025
+tt0924189|Rüya Gibi|2006–2006
+tt33097843|Kalpazan|2024–2024
+tt21764804|Aile|2023–2024
+tt10682186|Kuzey Yıldızı İlk Aşk|2019–2021
+tt1171658|Dudaktan Kalbe|2007–2009
+tt1534360|Ezel|2009–2011
+tt2024922|Lale Devri|2010–2014
+tt1826071|Adını Feriha Koydum|2011–2012
+tt1763566|Güneydoğudan Öyküler Önce Vatan|
+tt2673546|Türk'ün Uzayla İmtihanı|
+tt0302199|Tatlı Hayat|2001–2004
+tt9089698|Yetenek Sizsiniz Türkiye|2009–
+tt0299268|Bizimkiler|1989–2002
+tt0953931|Doktorlar|2006–2011
+tt2372907|Eve Düşen Yıldırım|2012–2012
+tt0421384|Kurtlar Vadisi|2003–2005
+tt3303358|Adını Kalbime Yazdım|2013–2014
+tt8302920|Roman Havası|
+tt1102763|Kuzey Rüzgarı|
+tt8960548|O Ses Türkiye|2011–
+tt1018501|Kurtlar Vadisi Pusu|2007–
+tt0499168|Acı Hayat|2005–2007
+tt0426672|Deli Yürek|1998–2002
+tt2275071|Suskunlar|2012–2012
+tt1496198|Sıdıka|
+tt5303516|Asla Vazgeçmem|2015–2016
+tt4875520|İlişki Durumu: Karışık|2015–2016
+tt7180934|Kış Güneşi|2016–2016
+tt5768632|Aşk Laftan Anlamaz|
+tt7561642|Yeni Gelin|2017–2018
+tt9114372|Çarpışma|2018–2019
+tt8694246|Gülperi|2018–2019
+tt7131032|Rüya|2017–2017
+tt11426542|Zemheri|2020–2020
+tt11051886|Ramo|2020–2021
+tt11537922|Kuaförüm Sensin|
+tt12735946|Arıza|2020–2021
+tt12872898|Alev Alev|2020–2021
+tt14810626|Üç Kuruş|2021–
+tt3808680|Bebek İşi|
+tt0426813|Uy Başuma Gelenler|
+tt14872600|Aziz|2021–2022
+tt16428772|Baba|
+tt16452902|Oğlum|2022–2022
+tt20835764|Gelsin Hayat Bildiği Gibi|2022–
+tt21268566|Hayat Bugün|2022–2022
+tt22037042|Sipahi|2022–2023
+tt0976193|Buzda Dans|
+tt6363268|Ustura Kemal|
+tt0454657|Yarım Elma|
+tt7372098|Klavye Delikanlıları|
+tt30225782|Ne Gemiler Yaktım|2023–2024
+tt12994624|Dünya Güzellerim|2017–

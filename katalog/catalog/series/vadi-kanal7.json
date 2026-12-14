@@ -1,0 +1,180 @@
+{
+ "metas": [
+  {
+   "id": "tt39013436",
+   "type": "series",
+   "name": "Arafta",
+   "poster": "https://images.metahub.space/poster/medium/tt39013436/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–"
+  },
+  {
+   "id": "tt38972955",
+   "type": "series",
+   "name": "Zerhun",
+   "poster": "https://images.metahub.space/poster/medium/tt38972955/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–"
+  },
+  {
+   "id": "tt35007049",
+   "type": "series",
+   "name": "Şeytan",
+   "poster": "https://images.metahub.space/poster/medium/tt35007049/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–"
+  },
+  {
+   "id": "tt34807505",
+   "type": "series",
+   "name": "Kuma",
+   "poster": "https://images.metahub.space/poster/medium/tt34807505/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt34692003",
+   "type": "series",
+   "name": "Rafıklar",
+   "poster": "https://images.metahub.space/poster/medium/tt34692003/img",
+   "posterShape": "poster",
+   "releaseInfo": "2025–2025"
+  },
+  {
+   "id": "tt34623077",
+   "type": "series",
+   "name": "Bir Yemin Ettim",
+   "poster": "https://images.metahub.space/poster/medium/tt34623077/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2025"
+  },
+  {
+   "id": "tt31042239",
+   "type": "series",
+   "name": "Gelin",
+   "poster": "https://images.metahub.space/poster/medium/tt31042239/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–"
+  },
+  {
+   "id": "tt30690005",
+   "type": "series",
+   "name": "Rüzgarlı Tepe",
+   "poster": "https://images.metahub.space/poster/medium/tt30690005/img",
+   "posterShape": "poster",
+   "releaseInfo": "2024–2025"
+  },
+  {
+   "id": "tt27123253",
+   "type": "series",
+   "name": "Fedakar",
+   "poster": "https://images.metahub.space/poster/medium/tt27123253/img",
+   "posterShape": "poster",
+   "releaseInfo": "2023–2023"
+  },
+  {
+   "id": "tt22693974",
+   "type": "series",
+   "name": "Esaret",
+   "poster": "https://images.metahub.space/poster/medium/tt22693974/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2025"
+  },
+  {
+   "id": "tt23791028",
+   "type": "series",
+   "name": "Kan Çiçekleri",
+   "poster": "https://images.metahub.space/poster/medium/tt23791028/img",
+   "posterShape": "poster",
+   "releaseInfo": "2022–2025"
+  },
+  {
+   "id": "tt13583468",
+   "type": "series",
+   "name": "Benim Masalım",
+   "poster": "https://images.metahub.space/poster/medium/tt13583468/img",
+   "posterShape": "poster",
+   "releaseInfo": "2021–"
+  },
+  {
+   "id": "tt12562262",
+   "type": "series",
+   "name": "Emanet",
+   "poster": "https://images.metahub.space/poster/medium/tt12562262/img",
+   "posterShape": "poster",
+   "releaseInfo": "2020–2025"
+  },
+  {
+   "id": "tt13680536",
+   "type": "series",
+   "name": "Zeynep",
+   "poster": "https://images.metahub.space/poster/medium/tt13680536/img",
+   "posterShape": "poster",
+   "releaseInfo": "2020–"
+  },
+  {
+   "id": "tt10075318",
+   "type": "series",
+   "name": "Asiye",
+   "poster": "https://images.metahub.space/poster/medium/tt10075318/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–2021"
+  },
+  {
+   "id": "tt9826628",
+   "type": "series",
+   "name": "Yemin",
+   "poster": "https://images.metahub.space/poster/medium/tt9826628/img",
+   "posterShape": "poster",
+   "releaseInfo": "2019–"
+  },
+  {
+   "id": "tt4745726",
+   "type": "series",
+   "name": "Elif",
+   "poster": "https://images.metahub.space/poster/medium/tt4745726/img",
+   "posterShape": "poster",
+   "releaseInfo": "2014–2019"
+  },
+  {
+   "id": "tt8309698",
+   "type": "series",
+   "name": "Keloğlan",
+   "poster": "https://images.metahub.space/poster/medium/tt8309698/img",
+   "posterShape": "poster",
+   "releaseInfo": "2009–2009"
+  },
+  {
+   "id": "tt0876981",
+   "type": "series",
+   "name": "Candan Öte",
+   "poster": "https://images.metahub.space/poster/medium/tt0876981/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2007"
+  },
+  {
+   "id": "tt0808871",
+   "type": "series",
+   "name": "Esir Kalpler",
+   "poster": "https://images.metahub.space/poster/medium/tt0808871/img",
+   "posterShape": "poster",
+   "releaseInfo": "2006–2006"
+  },
+  {
+   "id": "tt5373564",
+   "type": "series",
+   "name": "Kezban Yenge",
+   "poster": "https://images.metahub.space/poster/medium/tt5373564/img",
+   "posterShape": "poster",
+   "releaseInfo": "2005–2006"
+  },
+  {
+   "id": "tt0446841",
+   "type": "series",
+   "name": "İyi Aile Robotu",
+   "poster": "https://images.metahub.space/poster/medium/tt0446841/img",
+   "posterShape": "poster",
+   "releaseInfo": "2002–2003"
+  }
+ ]
+}

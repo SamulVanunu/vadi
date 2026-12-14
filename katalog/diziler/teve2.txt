@@ -1,0 +1,35 @@
+# IMDb kimliği | dizi adı | yayın yılları
+tt0845088|Arka Sokaklar|2006–2026
+tt2151208|Kanıt|2010–2013
+tt12979628|Yargı|2021–2024
+tt0413623|Çocuklar Duymasın|2002–2019
+tt1034368|Kavak Yelleri|2007–2011
+tt1286883|Akasya Durağı|2008–2012
+tt1478022|Geniş Aile|2009–2011
+tt0426735|Kınalı Kar|2002–2004
+tt34573460|Annem Ankara|2024–2025
+tt31064918|Taş Kağıt Makas|2024–2024
+tt13364024|Sihirli Annem|2021–
+tt32345015|Yalan|2024–2024
+tt12879200|Sadakatsiz|2020–2022
+tt14014086|Camdaki Kız|2021–2023
+tt16259122|Üç Kız Kardeş|2022–2024
+tt1156192|Annem|2007–2010
+tt0489901|Hırsız Polis|2005–2007
+tt1147691|Asi|2007–2009
+tt1447832|Bir Bulut Olsam|2009–2010
+tt2135458|Keşanlı Ali Destanı|2011–2012
+tt2575934|Kayıp Şehir|2012–2013
+tt2650286|Sultan|2012
+tt7792826|Boynu Bükükler|2014–2014
+tt13141586|Kanıt: Ateş Üstünde|2016–2016
+tt1748611|Aşk Yakar|2008–2009
+tt1102521|Bıçak Sırtı|2007–2008
+tt1103639|Menekşe ile Halil|2007–2008
+tt0381809|Sultan Makamı|2003–2004
+tt3124098|Güzel Çirkin|2013–2013
+tt0991290|Elveda Derken|2007–2008
+tt1783916|Fatmagül'ün Suçu Ne?|2010–2012
+tt2184065|Yalan Dünya|2012–2014
+tt4343334|Poyraz Karayel|2015–2017
+tt39164091|Üç Buçuk|2025–

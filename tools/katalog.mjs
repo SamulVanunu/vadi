@@ -1,9 +1,10 @@
 // Vadi Katalog üreticisi (Stremio katalog protokolü, durağan JSON dosyaları).
 //
-//   node tools/katalog.mjs            → canlı TV dosyaları + dizi katalogları (Wikidata)
-//   node tools/katalog.mjs --canli    → yalnız canlı TV dosyaları ve manifest (ağ gerekmez)
+//   node tools/katalog.mjs            → canlı TV dosyaları + kanal dizi katalogları + manifest
+//   node tools/katalog.mjs --canli    → yalnız canlı TV dosyaları ve manifest
 //
-// Kaynak liste: katalog/kanallar.json. Çıktı: katalog/ altındaki manifest.json, catalog/, meta/, stream/.
+// Kaynaklar: katalog/kanallar.json (kanallar, yayın adresleri) ve katalog/diziler/<kanal>.txt
+// (kanalın dizileri). Çıktı: katalog/ altındaki manifest.json, catalog/, meta/, stream/. Ağ gerekmez.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -11,7 +12,6 @@ import { fileURLToPath } from 'node:url';
 
 const KOK = join(dirname(fileURLToPath(import.meta.url)), '..', 'katalog');
 const HAM = 'https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog';
-const UA = 'vadi-katalog/1.0 (https://github.com/SamulVanunu/vadi)';
 const kaynak = JSON.parse(readFileSync(join(KOK, 'kanallar.json'), 'utf8'));
 const yalnizCanli = process.argv.includes('--canli');
 
@@ -71,78 +71,36 @@ function canliUret() {
   });
 }
 
-// ---- dizi katalogları (Wikidata: Türk dizileri, ilk yayıncısı kanal) ----
+// ---- dizi katalogları (katalog/diziler/<kanal>.txt: "tt…|ad|yıllar" satırları) ----
 
-async function sparql(sorgu) {
-  for (let deneme = 0; deneme < 3; deneme += 1) {
-    const r = await fetch('https://query.wikidata.org/sparql', {
-      method: 'POST',
-      headers: { 'User-Agent': UA, 'Accept': 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'query=' + encodeURIComponent(sorgu)
+const norm = s => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^a-z0-9]+/g, ' ').trim();
+
+function dizilerUret() {
+  if (existsSync(join(KOK, 'catalog/series'))) rmSync(join(KOK, 'catalog/series'), { recursive: true, force: true });
+  for (const k of kaynak.diziler) {
+    const yol = join(KOK, 'diziler', k.id + '.txt');
+    if (!existsSync(yol)) continue;
+    const gorulen = new Set();
+    const liste = [];
+    readFileSync(yol, 'utf8').split(/\r?\n/).forEach((satir, sira) => {
+      if (!satir.trim() || satir.startsWith('#')) return;
+      const [tt, ad, yil] = satir.split('|').map(x => (x || '').trim());
+      if (!/^tt\d+$/.test(tt) || !ad || gorulen.has(tt) || gorulen.has(norm(ad))) return;
+      gorulen.add(tt);
+      gorulen.add(norm(ad));
+      liste.push({ tt, ad, yil, bas: parseInt(yil, 10) || 0, sira });
     });
-    if (r.ok) return (await r.json()).results.bindings;
-    console.log('  sparql HTTP ' + r.status + ', yeniden deneniyor');
-    await new Promise(res => setTimeout(res, 5000 * (deneme + 1)));
-  }
-  throw new Error('Wikidata yanıt vermedi');
-}
-
-const lit = s => JSON.stringify(s);
-
-async function kanalKimlikleri(adlar) {
-  const values = adlar.flatMap(a => [lit(a) + '@tr', lit(a) + '@en']).join(' ');
-  const satirlar = await sparql(
-    'SELECT ?c (COUNT(DISTINCT ?s) AS ?n) WHERE { VALUES ?lab { ' + values + ' } ' +
-    '?c rdfs:label|skos:altLabel ?lab. ?s wdt:P449 ?c; wdt:P495 wd:Q43. } GROUP BY ?c ORDER BY DESC(?n)'
-  );
-  return satirlar.filter(x => Number(x.n.value) >= 2).map(x => x.c.value.split('/').pop());
-}
-
-async function kanalDizileri(qids) {
-  const satirlar = await sparql(
-    'SELECT ?s ?imdb ?trl ?enl ?start ?pub ?end WHERE { VALUES ?c { ' + qids.map(q => 'wd:' + q).join(' ') + ' } ' +
-    '?s wdt:P449 ?c; wdt:P345 ?imdb; wdt:P495 wd:Q43. FILTER(STRSTARTS(?imdb, "tt")) ' +
-    'FILTER NOT EXISTS { ?s wdt:P31 wd:Q11424 } ' +
-    'OPTIONAL { ?s wdt:P580 ?start } OPTIONAL { ?s wdt:P577 ?pub } OPTIONAL { ?s wdt:P582 ?end } ' +
-    'OPTIONAL { ?s rdfs:label ?trl FILTER(LANG(?trl) = "tr") } OPTIONAL { ?s rdfs:label ?enl FILTER(LANG(?enl) = "en") } }'
-  );
-  const harita = new Map();
-  for (const x of satirlar) {
-    const tt = x.imdb.value;
-    const yil = v => (v && /^\d{4}/.test(v.value) ? parseInt(v.value, 10) : null);
-    const eski = harita.get(tt) || { tt, ad: null, bas: null, son: null };
-    eski.ad = eski.ad || (x.trl && x.trl.value) || (x.enl && x.enl.value) || null;
-    const b = yil(x.start) || yil(x.pub);
-    if (b && (!eski.bas || b < eski.bas)) eski.bas = b;
-    const s = yil(x.end);
-    if (s && (!eski.son || s > eski.son)) eski.son = s;
-    harita.set(tt, eski);
-  }
-  return [...harita.values()]
-    .filter(d => d.ad)
-    .sort((a, b) => ((b.bas || 0) - (a.bas || 0)) || a.ad.localeCompare(b.ad, 'tr'))
-    .slice(0, 300)
-    .map(d => ({
+    liste.sort((a, b) => (b.bas - a.bas) || (a.sira - b.sira));
+    const metas = liste.map(d => ({
       id: d.tt,
       type: 'series',
       name: d.ad,
       poster: 'https://images.metahub.space/poster/medium/' + d.tt + '/img',
       posterShape: 'poster',
-      releaseInfo: d.bas ? (d.son && d.son !== d.bas ? d.bas + '–' + d.son : (d.son ? String(d.bas) : d.bas + '–')) : undefined
+      releaseInfo: d.yil || undefined
     }));
-}
-
-async function dizilerUret() {
-  for (const k of kaynak.diziler) {
-    try {
-      const qids = await kanalKimlikleri(k.adlar);
-      if (!qids.length) { console.log(k.ad + ': Wikidata\'da kanal bulunamadı'); continue; }
-      const metas = await kanalDizileri(qids);
-      console.log(k.ad + ' (' + qids.join(', ') + '): ' + metas.length + ' dizi');
-      if (metas.length) yaz('catalog/series/vadi-' + k.id + '.json', { metas });
-    } catch (e) {
-      console.log(k.ad + ': ' + e.message + ' (eski liste korunur)');
-    }
+    if (metas.length) yaz('catalog/series/vadi-' + k.id + '.json', { metas });
+    console.log(k.ad + ': ' + metas.length + ' dizi');
   }
 }
 
@@ -182,5 +140,5 @@ function manifestUret() {
 }
 
 canliUret();
-if (!yalnizCanli) await dizilerUret();
+if (!yalnizCanli) dizilerUret();
 manifestUret();

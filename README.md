@@ -44,10 +44,10 @@ bir site adres değiştirirse ikisinde de güncellenir.
 
 3. Listede çıkan iki sağlayıcıyı aç; bir film ya da dizi seçince akışlar gelir.
 
-## Vadi Katalog (Canlı TV)
+## Vadi Katalog (Canlı TV ve kanal dizileri)
 
-Nuvio eklentileri (Local Scrapers) katalog gösteremez; canlı yayınlar ayrı bir katalog
-eklentisi olarak gelir.
+Nuvio eklentileri (Local Scrapers) katalog gösteremez; canlı yayınlar ve kanal dizi
+satırları ayrı bir katalog eklentisi olarak gelir.
 
 1. Nuvio → **Ayarlar → Addons** (sürüme göre *Eklentiler*) → **Add Addon**
 2. Adresi gir:
@@ -56,11 +56,16 @@ eklentisi olarak gelir.
    https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/manifest.json
    ```
 
-3. Ana sayfada **Canlı TV** satırı çıkar; kanala dokununca canlı yayın açılır.
-   Türe göre süzme: Ulusal, Haber, Spor, Çocuk, Belgesel, Müzik, Dini, Eğitim.
+3. Ana sayfada şu satırlar çıkar:
+   - **Canlı TV**: kanala dokununca canlı yayın açılır. Türe göre süzme: Ulusal, Haber,
+     Spor, Çocuk, Belgesel, Müzik, Dini, Eğitim.
+   - **ATV, Show TV, Kanal D, Star TV, NOW, TRT 1, TV8, Kanal 7, TV2, TRT 2, TRT Çocuk
+     Dizileri**: yeniden eskiye sıralı. Diziyi açıp bölüm seçince akışlar yukarıdaki
+     Vadi eklentisinden gelir.
 
-Kanallar ve yayın adresleri `katalog/kanallar.json` içinde durur. Düzenledikten sonra
-`node tools/katalog.mjs --canli` (ve kapak resimleri için `python3 tools/resimler.py`)
+Kanallar ve yayın adresleri `katalog/kanallar.json`, kanalların dizileri
+`katalog/diziler/<kanal>.txt` (her satır `IMDb kimliği|dizi adı|yıllar`) içinde durur.
+Düzenledikten sonra `node tools/katalog.mjs` (kapak resimleri için `python3 tools/resimler.py`)
 dosyaları yeniden üretir. Kanal yayınlarının çoğu yalnız Türkiye'den açılır.
 
 ## Güncelleme

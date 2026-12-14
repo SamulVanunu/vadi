@@ -1,0 +1,23 @@
+# IMDb kimliği | dizi adı | yayın yılları
+tt39013436|Arafta|2025–
+tt38972955|Zerhun|2025–
+tt35007049|Şeytan|2025–
+tt34807505|Kuma|2025–2025
+tt34692003|Rafıklar|2025–2025
+tt34623077|Bir Yemin Ettim|2024–2025
+tt31042239|Gelin|2024–
+tt30690005|Rüzgarlı Tepe|2024–2025
+tt27123253|Fedakar|2023–2023
+tt22693974|Esaret|2022–2025
+tt23791028|Kan Çiçekleri|2022–2025
+tt13583468|Benim Masalım|2021–
+tt12562262|Emanet|2020–2025
+tt13680536|Zeynep|2020–
+tt10075318|Asiye|2019–2021
+tt4745726|Elif|2014–2019
+tt8309698|Keloğlan|2009–2009
+tt0876981|Candan Öte|2006–2007
+tt0808871|Esir Kalpler|2006–2006
+tt5373564|Kezban Yenge|2005–2006
+tt0446841|İyi Aile Robotu|2002–2003
+tt9826628|Yemin|2019–

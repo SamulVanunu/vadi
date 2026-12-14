@@ -1,0 +1,166 @@
+# IMDb kimliği | dizi adı | yayın yılları
+tt43583640|Altı Üstü İstanbul|2026–
+tt43669648|Güneşin Doğduğu Yer|2026–
+tt8176062|Müge Anlı ile Tatlı Sert|2008–
+tt7663950|Kim Milyoner Olmak İster?|2000–
+tt1160479|Var Mısın Yok Musun|2007–
+tt5175270|Eşkıya Dünyaya Hükümdar Olmaz|2015–2021
+tt2339608|Karadayı|2012–2015
+tt3565486|Kara Para Aşk|2014–2015
+tt11093718|Kuruluş Osman|2019–2025
+tt7932896|Sen Anlat Karadeniz|2018–2019
+tt0421291|Avrupa Yakası|2004–2009
+tt5224200|Kırgın Çiçekler|2015–2018
+tt5843858|Kertenkele|2014–2016
+tt0421297|Bir İstanbul Masalı|2003–2005
+tt6363168|Kara Ekmek|2015–2015
+tt1534360|Ezel|2009–2011
+tt45351792|Aşk ve Taht|2026–2026
+tt7978230|Bir Zamanlar Çukurova|2018–2022
+tt38607251|Kuruluş Orhan|2025–2026
+tt38282411|A.B.İ.|2026–2026
+tt43631370|Mercan Köşk|2026–2026
+tt37898478|Aşk ve Gözyaşı|2025–2025
+tt13550498|Kardeşlerim|2021–2024
+tt39514069|Aynı Yağmur Altında|2026–2026
+tt9721776|Hercai|2019–2021
+tt37200664|Aile Saadeti|2025–2025
+tt21268616|Ateş Kuşları|2023–2024
+tt34663345|Zembilli|2025–2025
+tt20248498|Ben Bu Cihana Sığmazam|2022–2024
+tt33246682|Bir Gece Masalı|2024–2025
+tt34618137|Can Borcu|2024–2025
+tt37724629|Gözleri KaraDeniz|2025–2025
+tt28355499|Safir|2023–2024
+tt29731276|Altın Kafes|2023–2023
+tt14639598|Yalnız Kurt|2022–
+tt35314710|Sustalı Ceylan|2025–2025
+tt38351252|Aynadaki Yabancı|2025–2025
+tt35230907|Başka Bir Gün|2025–2025
+tt14779804|Destan|2021–2022
+tt22642898|Kader Oyunları|2023–2023
+tt35132299|Kardelenler|2025–2025
+tt21105044|Bir Küçük Gün Işığı|2022–2023
+tt25011148|Başım Belada|2023–2023
+tt31846917|Yaban Çiçekleri|2024–2024
+tt23865478|Yıldızlar Bana Uzak|2023–2024
+tt19496062|Aldatmak|2022–2024
+tt0875103|Sıla|2006–2008
+tt34787034|Holding|2024–2024
+tt0878797|Hatırla Sevgili|2006–2008
+tt0365980|Asmalı Konak|2002–2003
+tt33265715|Karadut|2024–2024
+tt1173202|Elveda Rumeli|2007–2009
+tt28131349|Üvey Anne|2023–2023
+tt27739128|Vermem Seni Ellere|2023–2023
+tt12694140|Maraşlı|2021–2021
+tt6333232|Aşk ve Mavi|2016–2018
+tt2992384|Tatar Ramazan|2013–2014
+tt1807860|Yahşi Cazibe|2010–2012
+tt14588158|Baş Belası|2021–2021
+tt17678832|Hakim|2022–2022
+tt19410126|İçimizdeki Ateş|2022–
+tt14045562|Bozkır Arslanı Celaleddin|2021–2021
+tt19850916|Gül Masalı|2022–2023
+tt19394290|Sevmek Zamanı|2022–2022
+tt14404174|Kalp Yarası|2021–2022
+tt16733832|Adı Sevgi|2022–2022
+tt10377430|Kimse Bilmez|2019–2019
+tt12531682|Maria ile Mustafa|2020–2020
+tt12496588|Gençliğim Eyvah|2020–2020
+tt14827134|İkimizin Sırrı|2021–2021
+tt8495684|Beni Bırakma|2018–2021
+tt11790130|Gel Dese Aşk|2020–2020
+tt3671754|Kardeş Payı|2014–2015
+tt9070590|Şahin Tepesi|2018
+tt9060276|Ağlama Anne|2018
+tt10098792|Zengin ve Yoksul|2019–2019
+tt0424596|Aliye|2004–2006
+tt0421488|Zerda|2002–2002
+tt1428614|Adanalı|2008–2010
+tt3418430|Kaçak|2013–2015
+tt10319992|Canevim|2019–2019
+tt0862622|Selena|2006–2009
+tt7224572|Kanatsız Kuşlar|2017–2018
+tt7748356|Cennet'in Gözyaşları|2017–2018
+tt7349562|Seven Ne Yapmaz|2017–2017
+tt8292398|Kocaman Ailem|2018–2018
+tt7984742|Masum Değiliz|2018–2018
+tt7748396|Bahtiyar Ölmez|2017–2018
+tt6175594|Yeter|2015–2016
+tt6396252|Ölene Kadar|2017–2017
+tt7944204|8. Gün|2018–2018
+tt9100784|Seni Kimler Aldı|2017–2017
+tt6384676|Bu Şehir Arkandan Gelecek|2017
+tt5178772|Analar ve Anneler|2015
+tt9060306|Can Kırıkları|2018–2018
+tt12858840|Akıncı|2021–2021
+tt27301649|Aile İşi|2016–2016
+tt6214508|Eve Dönüş|2015–2016
+tt2363272|Krem|2012–2013
+tt0413623|Çocuklar Duymasın|2002–2019
+tt6993026|Kaçın Kurası|2016–2016
+tt5778482|Kehribar|2016–2016
+tt4763088|Aşk Zamanı|2015
+tt5152426|Evli ve Öfkeli|2015–2015
+tt3707700|Bugünün Saraylısı|2013–2014
+tt1618952|Gönülçelen|2010–2011
+tt4900114|Al Yazmalım|2011–2012
+tt2872858|2 Yaka Bir İsmail|2012–
+tt2087193|Hayat Devam Ediyor|2011–2013
+tt2393012|Alemin Kıralı|2011–2013
+tt7586036|Günebakan|2015–2015
+tt12498736|Tozlu Yollar|2013–2013
+tt2674000|Bizim Okul|2013
+tt2733562|Yağmurdan Kaçarken|2013–2013
+tt9357094|Ankara'nın Dikmen'i|2014–2014
+tt7766148|Sevdam Alabora|2015–2015
+tt5736118|Ben Onu Çok Sevdim|2013–2014
+tt32278761|Aman Annem Görmesin|2008–2008
+tt4321004|Bedel|2015–2015
+tt3969212|Doksanlar|2013–2014
+tt4574508|Mutlu Ol Yeter|2015–2015
+tt30833079|Aşağı Yukarı Yemişlililer|2011–2011
+tt33682681|Aldırma Gönül|2013–2013
+tt31989009|Babam Sağolsun|2011–2011
+tt31995536|Cesur Hemşire|2013–2014
+tt5852602|Benim Annem Bir Melek|2008–2010
+tt0482653|Beyaz Gelincik|2005–2007
+tt28502011|Bir Günah Gibi|2011–2011
+tt3945214|Hatasız Kul Olmaz|2014–2014
+tt1741684|Bitmeyen Şarkı|2010–2011
+tt1421511|Canım Ailem|2008–2010
+tt4095736|Diğer Yarım|2014–2014
+tt2749094|Dantel|2008–2008
+tt9641346|Kalp Hırsızı|2014–2014
+tt21303108|Üç Arkadaş|2014–2014
+tt7172256|Beyaz Karanfil|2014–2014
+tt26629700|Hepsi 1|2009–
+tt3340998|Her Şeye Rağmen|2011–2011
+tt8047630|İstanbul'un Altınları|2011
+tt8019298|Kalbim Seni Seçti|2011–2011
+tt14797404|Reis|2011–2011
+tt1688212|Kapalıçarşı|2009–2010
+tt1825375|Kızım Nerede|2010–2011
+tt6581774|Kurşun Bilal|2011–2012
+tt12872898|Alev Alev|2020–2021
+tt3212064|Uçurum|2012–2012
+tt1584905|Samanyolu|2009–2010
+tt2058470|Seni Bana Yazmışlar|2011–2011
+tt6369678|Unutulmaz|2009–2011
+tt0452712|Aşka Sürgün|2005–2006
+tt1580811|Aşk ve Ceza|2010–2011
+tt0287883|Süper Baba|1993–1997
+tt2189801|Son|2012–2012
+tt0448277|Bizim Evin Halleri|2000–2008
+tt7562582|G.a.g.|2002–
+tt8433964|Şok|
+tt0476094|Işın Show|2005–2005
+tt0421327|Ekmek Teknesi|
+tt1173670|Hepsi1|2007–2008
+tt5986310|Altın Kızlar|2009–2009
+tt0264700|İkinci Bahar|1998–2001
+tt6407102|Benim İçin Üzülme|2012–2014
+tt12833978|Elin Oğlu|2015–2016
+tt1168514|Sinekli Bakkal|2007–2008
+tt0296306|Baba Evi|1997–2001

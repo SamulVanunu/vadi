@@ -1,6 +1,6 @@
 {
  "id": "com.samulvanunu.vadi.katalog",
- "version": "1.0.0",
+ "version": "1.0.1",
  "name": "Vadi Katalog",
  "description": "Türk TV kanallarının dizileri ve canlı yayınları. Dizilerin bölümleri Vadi eklentisinden oynar.",
  "logo": "https://raw.githubusercontent.com/SamulVanunu/vadi/master/katalog/resimler/vadi.png",
@@ -47,6 +47,61 @@
     "Dini",
     "Eğitim"
    ]
+  },
+  {
+   "type": "series",
+   "id": "vadi-atv",
+   "name": "ATV Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-showtv",
+   "name": "Show TV Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-kanald",
+   "name": "Kanal D Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-startv",
+   "name": "Star TV Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-nowtv",
+   "name": "NOW Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-trt1",
+   "name": "TRT 1 Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-tv8",
+   "name": "TV8 Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-kanal7",
+   "name": "Kanal 7 Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-teve2",
+   "name": "TV2 Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-trt2",
+   "name": "TRT 2 Dizileri"
+  },
+  {
+   "type": "series",
+   "id": "vadi-trtcocuk",
+   "name": "TRT Çocuk Dizileri"
   }
  ],
  "behaviorHints": {

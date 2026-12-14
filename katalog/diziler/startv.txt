@@ -1,0 +1,129 @@
+# IMDb kimliği | dizi adı | yayın yılları
+tt42888794|Başkalarının Hayatı|2026–2026
+tt43644041|Tuzlu Kahve|2026–
+tt38987259|Sevdiğim Sensin|2026–
+tt40887908|Çirkin|2026–2026
+tt43405601|Doğanın Kanunu|2026–2026
+tt37793706|Çarpıntı|2025–2025
+tt14899630|Kral Kaybederse|2025–2025
+tt33349183|Sahipsizler|2024–2026
+tt21105088|Yalı Çapkını|2022–2025
+tt34814664|Sen Ağlama İstanbul|2024–2025
+tt22719788|Ömer|2023–2024
+tt29626178|Sakla Beni|2023–2024
+tt31315003|Yan Oda|2024–2024
+tt22467674|Çöp Adam|2022–2023
+tt22467658|Yüz Yıllık Mucize|2023–2023
+tt22044970|Toprak ile Fidan|2022–2023
+tt19246582|Gecenin Ucunda|2022–2023
+tt20248478|Duy Beni|2022–2022
+tt19768226|Ah Nerede|2022–2022
+tt15471722|Kaderimin Oyunu|2021–2022
+tt15471776|Benim Hayatım|2021–
+tt15793068|Annemizi Saklarken|2021–2022
+tt15471788|Sana Söz|2021–2021
+tt14411808|Ada Masalı|2021–2021
+tt14395722|Kazara Aşk|2021–2021
+tt14265894|Kağıt Ev|2021–2021
+tt12694080|Seni Çok Bekledim|2021–2021
+tt13318074|Akrep|2020–2021
+tt12687768|Sol Yanım|2020–2021
+tt12872494|İyi Günde Kötü Günde|2020–2020
+tt12844722|Menajerimi Ara|2020–2021
+tt11138216|Babil|2020–2020
+tt11256614|Sefirin Kızı|2019–2021
+tt11149738|Güvercin|2019–2020
+tt11006992|Sevgili Geçmiş|2019–2019
+tt10855046|Sevdim Seni Bir Kere|2019–
+tt10850402|Çocuk|2019–2020
+tt10374050|Benim Tatlı Yalanım|2019–2019
+tt9529618|Kardeş Çocukları|2019
+tt8478162|Erkenci Kuş|2018–2019
+tt8081138|Kalbimin Sultanı|2018
+tt7988616|Nefes Nefese|2018
+tt7621364|Siyah İnci|2017–2018
+tt6091552|Adını Sen Koy|2016–2018
+tt7146600|Börü|2018
+tt7172080|Ateşböceği|2017
+tt6756704|Fazilet Hanım ve Kızları|2017–2018
+tt6942048|Söz|2017–2019
+tt6462806|İstanbullu Gelin|2017–2019
+tt6428288|Yıldızlar Şahidim|2017
+tt6132768|Hayat Bazen Tatlıdır|2016–2017
+tt6132758|Anne|2016–2017
+tt5922962|Şahane Damat|2016–2016
+tt5923410|Yüksek Sosyete|2016–2016
+tt5303630|Göç Zamanı|2016–2016
+tt5151004|Hatırla Gönül|2015
+tt4900982|Çilek Kokusu|2015
+tt8483530|Urfalıyam Ezelden|2014–2014
+tt4075230|Gönül İşleri|2014–2015
+tt2154843|Deniz Yıldızı|2009–2015
+tt4015542|Güzel Köylü|2014–2015
+tt3296782|Ben de Özledim|2013–2014
+tt3315852|Aramızda Kalsın|2013–2015
+tt8438442|Benim Hala Umudum Var|2013–2017
+tt6512362|Fırıldak Ailesi|2013–2016
+tt8090594|Ağır Roman Yeni Dünya|2012–2012
+tt4716762|Babalar ve Evlatlar|2012–
+tt2261916|Evlerden Biri|2012–2012
+tt2261974|Sudan Bıkmış Balıklar|2012–2012
+tt2673560|Hayatımın Rolü|2012–2012
+tt2322384|İbreti Ailem|2012–2012
+tt2311418|İşler Güçler|2012–2013
+tt4178472|Küçük Hesaplar|2012–2012
+tt2239964|Acayip Hikayeler|2012–2012
+tt2247207|Beni Affet|2011–2018
+tt3241162|Bir Çocuk Sevdim|2011–2012
+tt2176573|Kalbim 4 Mevsim|2012–2012
+tt13291348|Koyu Kırmızı|2012–2012
+tt14312816|Tek Başımıza|2011–2012
+tt9278112|Firar|2002–2002
+tt2091214|Yalancı Bahar|2011
+tt2509222|İffet|2011–2012
+tt19719550|Ay Tutulması|2011–2011
+tt13364024|Sihirli Annem|2021–
+tt14390100|Cennetin Sırları|2011–2011
+tt3809300|Sırat|2011–
+tt1755473|Küçük Sırlar|2010–2011
+tt1478022|Geniş Aile|2009–2011
+tt1795096|Behzat Ç.|2010–2019
+tt1708441|Dürüye'nin Güğümleri|2010
+tt1282336|Küçük Kadınlar|2008–2011
+tt10397982|Cümbür Cemaat Aile|2010–2010
+tt8057186|İhanet|2010–2010
+tt1580417|Makber|2009–2010
+tt1591621|Maskeli Balo|2009–2010
+tt5852602|Benim Annem Bir Melek|2008–2010
+tt2017069|Aile Reisi|2009–2009
+tt1353608|Papatyam|2009–2011
+tt1289763|Son Bahar|2008
+tt1282263|Baba Ocağı|2008–2009
+tt1848220|Muhteşem Yüzyıl|2011–2014
+tt2544148|20 Dakika|2013–2013
+tt0834012|Acemi Cadı|2005–2007
+tt2544156|Dila Hanım|2012–2014
+tt0346211|Bir Demet Tiyatro|
+tt0299268|Bizimkiler|1989–2002
+tt0459696|Kara Melek|1997–2000
+tt3150586|Medcezir|2013–2015
+tt3671754|Kardeş Payı|2014–2015
+tt3467380|Kurt Seyit ve Şura|2014–2014
+tt4075038|Paramparça|2014–2017
+tt4075196|Kaderimin Yazıldığı Gün|2014–2015
+tt21819764|Serçe Sarayı|2015–2015
+tt4787052|Kiralık Aşk|2015–2017
+tt4787028|Muhteşem Yüzyıl Kösem|2015–2017
+tt5133998|Kara Sevda|2015–2017
+tt5606154|46 Yok Olan|2016–2016
+tt5303602|Gecenin Kraliçesi|2016–2016
+tt5905194|Müdür Ne'aptın?|
+tt6162588|Cesur ve Güzel|2016–2017
+tt9529500|Kuzgun|2019–2019
+tt7115498|Dolunay|2017–2017
+tt7535994|Ufak Tefek Cinayetler|2017–2018
+tt43351313|Muhtemel Aşk|2026–
+tt4901120|Tatlı Küçük Yalancılar|
+tt15206710|Star Market|
+tt15077834|Çarli|
+tt0281426|Bücür Cadı|
