@@ -47,7 +47,13 @@ VixSrc (İngilizce/İtalyanca HLS), Internet Archive (kamu malı filmler), OpenS
 Hint indirme siteleri (Hintçe/çift ses, 480p–4K MKV): HDHub4u, 4KHDHub, MoviesDrive,
 VegaMovies, MoviesMod, UHDMovies (HubCloud, HubCdn, Hubstream, Pixeldrain, StreamTape,
 Driveseed/Video-Seed zincirleri çözülür; ölü dosya bağlantıları elenir), MultiMovies ve
-HDPlay4u (HLS).
+HDPlay4u (HLS), KMMovies (R2 / Pixeldrain / Skydrop), 4KHDClub (TakeFile 4K), DesiFlix.
+
+Hint dilleri: Einthusan (Hintçe, Tamil, Telugu, Malayalam, Kannada, Bengalce; yalnız bu
+dillerdeki yapımlarda aranır).
+
+Hintçe dublajlı çizgi film ve anime: ToonStream, PureToons, AnimeSalt (Abyss oynatıcısı
+eklentinin içinde çözülür), LS2AllAnimes, TopCartoons (yalnız animasyonlarda aranır).
 
 Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
 

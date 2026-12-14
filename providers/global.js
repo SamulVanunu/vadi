@@ -372,6 +372,15 @@ var DEFAULT_CONFIG = {
     uhdmovies: { enabled: true, priority: 8, domains: ['https://uhdmovies.us.org'] },
     multimovies: { enabled: true, priority: 9, domains: ['https://m1.multimovies.courses'] },
     hdplay4u: { enabled: true, priority: 10, domains: ['https://hdplay4u.tv'] },
+    desiflix: { enabled: true, priority: 11, domains: ['https://manifest.desitvhub.eu.org'] },
+    einthusan: { enabled: true, priority: 12, cdn: ['https://cdn1.einthusan.io', 'https://cdn2.einthusan.io'], domains: ['https://einthusan.asaddon.com'] },
+    kmmovies: { enabled: true, priority: 13, domains: ['https://kmmovies.casa', 'https://kmmovies.com', 'https://zm1.kmmovies.bond'] },
+    fourkhdclub: { enabled: true, priority: 14, domains: ['https://4k-hd.club'] },
+    toonstream: { enabled: true, priority: 15, player: ['https://tooniboy.xyz'], domains: ['https://toonstream.us'] },
+    puretoons: { enabled: true, priority: 16, domains: ['https://puretoons.net'] },
+    animesalt: { enabled: true, priority: 17, domains: ['https://animesalt.cx'] },
+    ls2allanimes: { enabled: true, priority: 18, domains: ['https://ls2allanimesource-ls2allanimes-api.hf.space'] },
+    topcartoons: { enabled: true, priority: 19, domains: ['https://www.topcartoons.tv'] },
     opensubtitles: { enabled: true, priority: 100, domains: ['https://opensubtitles-v3.strem.io'] }
   }
 };
@@ -1518,6 +1527,18 @@ function gPad(n) {
   return n < 10 ? '0' + n : String(n);
 }
 
+// Altyazı nesnesi (OpenSubtitles eklemesiyle aynı biçim).
+var G_LANG = { english: 'en', eng: 'en', hindi: 'hi', hin: 'hi', tamil: 'ta', telugu: 'te', malayalam: 'ml', kannada: 'kn',
+  bengali: 'bn', japanese: 'ja', jpn: 'ja', korean: 'ko', spanish: 'es', french: 'fr', german: 'de', arabic: 'ar',
+  turkish: 'tr', turkce: 'tr', 'türkçe': 'tr', portuguese: 'pt', italian: 'it', russian: 'ru', indonesian: 'id', chinese: 'zh' };
+function gSub(id, url, label) {
+  var l = String(label || '').trim();
+  var key = l.toLowerCase().split(/[\s_(-]/)[0];
+  var code = G_LANG[key] || (key.length <= 3 ? key : 'und');
+  var fmt = (/\.(srt|vtt|ass)(\?|$)/i.exec(url) || [])[1] || 'vtt';
+  return { id: id, url: url, language: code, name: l || code.toUpperCase(), format: fmt.toLowerCase() };
+}
+
 // ---- yönlendirme kısaltıcıları ----
 
 // s('o','…') / ck('_wp_http_N','…') parçaları: atob(rot13(atob(atob(birleşik)))) → JSON
@@ -1599,7 +1620,7 @@ async function gVidstack(ctx, url) {
       var sm;
       while ((sm = sre.exec(sec[1]))) {
         var path = sm[2].split('#')[0].replace(/\\/g, '');
-        if (path) subs.push({ id: 'vs-' + subs.length, url: /^http/.test(path) ? path : base + path, lang: sm[1], name: sm[1] });
+        if (path) subs.push(gSub('vs-' + subs.length, /^http/.test(path) ? path : base + path, sm[1]));
       }
     }
     return { url: src[1].replace(/\\/g, ''), headers: { Referer: url, Origin: base }, subtitles: subs };
@@ -1959,6 +1980,190 @@ async function gDriveseed(ctx, url) {
   });
 }
 
+// ---- paketli JS (p,a,c,k,e,d) çözücü ----
+function gUnpack(src) {
+  var m = /\}\s*\(\s*'([\s\S]*?)'\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*'([\s\S]*?)'\.split\(\s*'\|'\s*\)/.exec(String(src || '')) ||
+    /\}\s*\(\s*"([\s\S]*?)"\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*"([\s\S]*?)"\.split\(\s*"\|"\s*\)/.exec(String(src || ''));
+  if (!m) return '';
+  var code = m[1].replace(/\\'/g, "'").replace(/\\"/g, '"');
+  var radix = parseInt(m[2], 10);
+  var count = parseInt(m[3], 10);
+  var keys = m[4].split('|');
+  if (radix < 2 || radix > 62) return '';
+  function enc(n) {
+    var d = n % radix;
+    var ch = d > 35 ? String.fromCharCode(d + 29) : d.toString(36);
+    return (n < radix ? '' : enc(Math.floor(n / radix))) + ch;
+  }
+  while (count--) {
+    if (keys[count]) code = code.replace(new RegExp('\\b' + enc(count) + '\\b', 'g'), keys[count]);
+  }
+  return code;
+}
+
+// ---- AES şifreleme bloğu + CTR kipi (Abyss için) ----
+function gAesEncBlock(ks, block) {
+  var s = block.slice();
+  var w = ks.w;
+  var nr = ks.nr;
+  var add = function (r) {
+    for (var c = 0; c < 4; c += 1) for (var b = 0; b < 4; b += 1) s[c * 4 + b] ^= w[r * 4 + c][b];
+  };
+  add(0);
+  for (var round = 1; round <= nr; round += 1) {
+    for (var i = 0; i < 16; i += 1) s[i] = AES_SBOX[s[i]];
+    var t = s.slice();
+    for (var c = 0; c < 4; c += 1) for (var r = 0; r < 4; r += 1) s[c * 4 + r] = t[((c + r) % 4) * 4 + r];
+    if (round !== nr) {
+      for (c = 0; c < 4; c += 1) {
+        var a0 = s[c * 4], a1 = s[c * 4 + 1], a2 = s[c * 4 + 2], a3 = s[c * 4 + 3];
+        s[c * 4] = gfMul(a0, 2) ^ gfMul(a1, 3) ^ a2 ^ a3;
+        s[c * 4 + 1] = a0 ^ gfMul(a1, 2) ^ gfMul(a2, 3) ^ a3;
+        s[c * 4 + 2] = a0 ^ a1 ^ gfMul(a2, 2) ^ gfMul(a3, 3);
+        s[c * 4 + 3] = gfMul(a0, 3) ^ a1 ^ a2 ^ gfMul(a3, 2);
+      }
+    }
+    add(round);
+  }
+  return s;
+}
+
+// CTR: 128 bit büyük-sonlu sayaç; şifreleme = çözme.
+function gAesCtr(key, iv, data) {
+  var ks = aesExpandKey(key);
+  var ctr = iv.slice();
+  var out = [];
+  for (var off = 0; off < data.length; off += 16) {
+    var stream = gAesEncBlock(ks, ctr);
+    for (var i = 0; i < 16 && off + i < data.length; i += 1) out.push(data[off + i] ^ stream[i]);
+    for (var k = 15; k >= 0; k -= 1) { ctr[k] = (ctr[k] + 1) & 255; if (ctr[k]) break; }
+  }
+  return out;
+}
+
+function gHex(bytes) {
+  return bytes.map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+}
+
+function gBytesB64(bytes) {
+  var A = B64_ALFABE;
+  var out = '';
+  for (var i = 0; i < bytes.length; i += 3) {
+    var n = (bytes[i] << 16) | ((bytes[i + 1] || 0) << 8) | (bytes[i + 2] || 0);
+    out += A.charAt((n >> 18) & 63) + A.charAt((n >> 12) & 63);
+    out += i + 1 < bytes.length ? A.charAt((n >> 6) & 63) : '';
+    out += i + 2 < bytes.length ? A.charAt(n & 63) : '';
+  }
+  return out;
+}
+
+function gBytesLabel(n) {
+  if (!n || isNaN(n)) return '';
+  if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' GB';
+  if (n >= 1048576) return Math.round(n / 1048576) + ' MB';
+  return '';
+}
+
+// Abyss anahtarı: hex(md5(tohum)) ASCII → AES-256, IV ilk 16 bayt.
+function gAbyssCrypt(data, seedBytes) {
+  var key = strBytes(gHex(md5(seedBytes)));
+  return gAesCtr(key, key.slice(0, 16), data);
+}
+
+function gAbyssToken(path, seedBytes) {
+  var first = gBytesB64(gAbyssCrypt(utf8Bytes(path), seedBytes));
+  return gBytesB64(strBytes(first));
+}
+
+// Abyss/Hydrax oynatıcı: `datas` (base64 JSON) → media (AES-CTR) → /sora/{boyut}/{belirteç} MP4'leri.
+async function gAbyss(ctx, url, referer) {
+  var page = String(url).replace(/^https?:\/\/short\.icu/i, 'https://player.abyssplayer.com');
+  var res = await gGet(ctx, page, { referer: referer || 'https://playhydrax.com/', headers: { Origin: 'https://playhydrax.com' } });
+  if (!res || res.status >= 400) return [];
+  var dm = /datas\s*=\s*["']([A-Za-z0-9+/=_-]{40,})["']/.exec(res.text);
+  if (!dm) return [];
+  var info;
+  try { info = JSON.parse(base64Latin1(dm[1])); } catch (e) { return []; }
+  var slug = String(info.slug || '');
+  var md5Id = String(info.md5_id || '');
+  var media = info.media;
+  if (typeof media === 'string') {
+    try {
+      media = JSON.parse(utf8Text(gAbyssCrypt(strBytes(media), utf8Bytes(info.user_id + ':' + slug + ':' + md5Id))));
+    } catch (e) { return []; }
+  }
+  var mp4 = media && media.mp4;
+  if (!mp4 || !Array.isArray(mp4.sources)) return [];
+  var playerRef = gOrigin(res.finalUrl || page) + '/';
+  var subs = [];
+  try {
+    ((info.config && info.config.subtitles) || []).forEach(function (sb, i) {
+      if (sb && sb.slug) subs.push(gSub('abyss-' + i, 'https://cdn.iamcdn.net/subtitle/' + md5Id + '/' + sb.slug + '.' + (sb.type || 'vtt'), decodeURIComponent(sb.lang || '')));
+    });
+  } catch (e) { /* altyazı yok */ }
+  var groups = {};
+  var order = [];
+  mp4.sources.slice().sort(function (a, b) { return (Number(a.size) || 0) - (Number(b.size) || 0); }).forEach(function (o) {
+    if (!o || o.codec === 'av1') return;
+    var q = String(o.label || '');
+    if (!groups[q]) { groups[q] = o; order.push(q); }
+  });
+  var out = [];
+  var domains = mp4.domains || [];
+  for (var i = 0; i < order.length && out.length < 4; i += 1) {
+    var o = groups[order[i]];
+    var sizeStr = o.size !== undefined && o.size !== null ? String(o.size) : '';
+    if (!sizeStr || sizeStr === '0') {
+      if (o.file) out.push({ url: o.file, server: 'Abyss', info: { quality: gQuality(order[i]) }, headers: { Referer: playerRef }, subtitles: subs });
+      continue;
+    }
+    var host = domains.filter(function (d) { return d && o.sub && String(d).indexOf(o.sub) !== -1; })[0];
+    if (!host) continue;
+    var path = '/mp4/' + md5Id + '/' + o.res_id + '/' + sizeStr + '?v=' + slug;
+    var digit = sizeStr.split('').map(function (c) { return c >= '0' && c <= '9' ? c.charCodeAt(0) - 48 : 0; });
+    var seeds = typeof o.size === 'number' ? [digit, strBytes(sizeStr)] : [strBytes(sizeStr), digit];
+    var chosen = '';
+    var first = '';
+    for (var k = 0; k < seeds.length && !chosen; k += 1) {
+      var u = 'https://' + String(host).replace(/^https?:\/\//, '') + '/sora/' + sizeStr + '/' + gAbyssToken(path, seeds[k]);
+      if (!first) first = u;
+      try {
+        var pr = await ctx.http.get(u, { headers: { 'User-Agent': G_UA, Referer: playerRef, Range: 'bytes=0-1' }, timeoutMs: 6000 });
+        if (pr && pr.status >= 200 && pr.status < 300) chosen = u;
+      } catch (e) { /* sonraki tohum */ }
+    }
+    out.push({
+      url: chosen || first, server: 'Abyss', info: { quality: gQuality(order[i]), size: gBytesLabel(Number(o.size)) },
+      headers: { 'User-Agent': G_UA, Referer: playerRef }, subtitles: subs
+    });
+  }
+  return out;
+}
+
+// Ravok (FirePlayer benzeri): index.php?data=<hash>&do=getVideo
+async function gRavok(ctx, url, referer) {
+  var hm = /\/video\/([a-zA-Z0-9]+)/.exec(url);
+  if (!hm) return [];
+  var origin = gOrigin(url);
+  var r = await gPost(ctx, origin + '/player/index.php?data=' + hm[1] + '&do=getVideo',
+    'hash=' + hm[1] + '&r=' + encodeURIComponent(referer || ''), { referer: url, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+  var d = gJson(r);
+  var v = d && (d.securedLink || d.videoSource);
+  return v ? [{ url: v, server: 'Ravok', info: { quality: '1080p' }, headers: { 'User-Agent': G_UA, Referer: origin + '/' }, kind: 'hls' }] : [];
+}
+
+// StreamRuby / RubyStm: POST /dl op=embed → paketli JS içindeki m3u8.
+async function gRuby(ctx, url, referer) {
+  var cm = /(?:embed-|\/e\/)([a-zA-Z0-9]+)/.exec(url);
+  if (!cm) return [];
+  var origin = gOrigin(url) || 'https://rubystm.com';
+  var r = await gPost(ctx, origin + '/dl', { op: 'embed', file_code: cm[1], auto: '1', referer: referer || '' }, { referer: url });
+  if (!r || r.status >= 400) return [];
+  var code = gUnpack(r.text) || r.text;
+  var m = /https?:\/\/[^"'\s]+\.m3u8[^"'\s]*/i.exec(code);
+  return m ? [{ url: m[0], server: 'StreamRuby', info: { quality: '1080p' }, headers: { 'User-Agent': G_UA, Referer: origin + '/' }, kind: 'hls' }] : [];
+}
+
 // Çıkarıcı sonuçlarını akış nesnelerine çevirir.
 function gToStreams(site, items, base) {
   base = base || {};
@@ -1981,7 +2186,8 @@ var G_TEST = {
   gJsRedirect: gJsRedirect, gMetaRefresh: gMetaRefresh, gJar: gJar, gQuality: gQuality, gSize: gSize, gTags: gTags,
   gHubDecode: gHubDecode, gRot13: gRot13, gPixeldrain: gPixeldrain, gUnwrap: gUnwrap, gCleanName: gCleanName,
   gHubExtract: gHubExtract, gHubCloud: gHubCloud, gVidstack: gVidstack, gDriveseed: gDriveseed, gThenaukri: gThenaukri,
-  gVideoGen: gVideoGen, gWithin: gWithin, gVerify: gVerify
+  gVideoGen: gVideoGen, gWithin: gWithin, gVerify: gVerify, gUnpack: gUnpack, gAesCtr: gAesCtr,
+  gAbyss: gAbyss, gAbyssToken: gAbyssToken, gAbyssCrypt: gAbyssCrypt, gRavok: gRavok, gRuby: gRuby
 };
 
 // ---- Hint indirme siteleri (HubCloud / Driveseed zincirleri) ----
@@ -2819,6 +3025,725 @@ var hdplay4u = {
 
 ADAPTERS.push(hdhub4u, fourkhdhub, moviesdrive, vegamovies, moviesmod, uhdmovies, multimovies, hdplay4u);
 
+// ---- Hint parti 2: Stremio uç noktaları, KMMovies, 4KHDClub, çizgi/anime (Hintçe dublaj) ----
+
+var G_INDIAN = { hi: 'hindi', ta: 'tamil', te: 'telugu', ml: 'malayalam', kn: 'kannada', bn: 'bengali' };
+
+// Animasyon türü (TMDB 16); tür bilinmiyorsa engellemez.
+function gAnim(req) {
+  var g = req.details && req.details.genreIds;
+  if (!Array.isArray(g)) return true;
+  return g.indexOf(16) !== -1;
+}
+
+function gStremioPath(req) {
+  var se = gSE(req);
+  return gIsTv(req) ? 'series/' + req.details.imdbId + ':' + se.s + ':' + se.e : 'movie/' + req.details.imdbId;
+}
+
+// ---- DesiFlix (Stremio akış uç noktası) ----
+
+async function desiRun(ctx, req) {
+  var bases = candidates(ctx.config, 'desiflix');
+  if (!bases.length || !req.details || !req.details.imdbId) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = gJson(await gGet(ctx, base + '/stream/' + gStremioPath(req) + '.json', { headers: { Accept: 'application/json' } }));
+  if (!d || !Array.isArray(d.streams)) return [];
+  var seen = {};
+  var out = [];
+  d.streams.forEach(function (s) {
+    if (!s || !s.url || seen[s.url] || !/^https?:/.test(s.url)) return;
+    seen[s.url] = 1;
+    var text = (s.title || '') + ' ' + (s.name || '') + ' ' + s.url;
+    out.push(gStream('DesiFlix', s.url, {
+      file: text, size: gSize(text), quality: gQuality(text, '1080p'),
+      headers: { 'User-Agent': G_UA, Referer: base + '/' }, language: 'hi'
+    }));
+  });
+  return out;
+}
+
+var desiflix = {
+  id: 'desiflix', name: 'DesiFlix', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(20000, desiRun(ctx, req), []); }
+};
+
+// ---- Einthusan (dil başına Stremio uç noktası → CDN MP4) ----
+
+async function einResolveProxy(ctx, url) {
+  var r = await gGet(ctx, url, { referer: url, timeoutMs: 8000 });
+  if (!r || r.status >= 400) return '';
+  var fin = r.finalUrl || url;
+  if (/\.(m3u8|mp4|mkv)/i.test(fin) && fin !== url) return fin;
+  var ct = String((r.headers && r.headers['content-type']) || '');
+  if (/text\/plain/.test(ct)) return String(r.text || '').trim();
+  if (/json/.test(ct)) {
+    var j = gJson(r);
+    return j ? (j.url || j.stream || j.src || '') : '';
+  }
+  return fin;
+}
+
+async function einRun(ctx, req) {
+  var bases = candidates(ctx.config, 'einthusan');
+  var d = req.details;
+  if (!bases.length || !d || !d.imdbId) return [];
+  var lang = G_INDIAN[d.originalLanguage];
+  if (!lang) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var src = ctx.config.sources.einthusan || {};
+  var cdn = (src.cdn && src.cdn[0]) || 'https://cdn1.einthusan.io';
+  var cdnHd = (src.cdn && src.cdn[1]) || 'https://cdn2.einthusan.io';
+  var se = gSE(req);
+  var langs = lang === 'hindi' ? ['hindi'] : [lang, 'hindi'];
+  var lists = await Promise.all(langs.map(async function (l) {
+    var path = gIsTv(req) ? 'series/' + d.imdbId + ':' + gPad(se.s) + ':' + gPad(se.e) : 'movie/' + d.imdbId;
+    var j = gJson(await gGet(ctx, base + '/' + l + '/stream/' + path + '.json', { headers: { Accept: 'application/json' } }));
+    var items = (j && Array.isArray(j.streams)) ? j.streams.filter(function (s) {
+      return s && typeof s.url === 'string' && /^https/.test(s.url) && !s.externalUrl && s.url.indexOf('github.com') === -1;
+    }) : [];
+    var out = [];
+    for (var i = 0; i < items.length && i < 3; i += 1) {
+      var u = items[i].url;
+      if (/workers\.dev|[?&]url=/.test(u)) u = await einResolveProxy(ctx, u);
+      var idm = /\/content\/[DB]([^.]+)\.mp4/.exec(u || '');
+      if (!idm) continue;
+      var q = (u.split('?')[1] || '').replace(/&amp;/g, '&');
+      var label = l.charAt(0).toUpperCase() + l.slice(1);
+      if (l === 'hindi') {
+        var hd = cdnHd + '/etv/content/B' + idm[1] + '.mp4?' + q;
+        if (await gProbe(ctx, hd)) out.push(gStream('Einthusan', hd, { quality: '1080p', server: label, headers: { 'User-Agent': G_UA }, language: 'hi', kind: 'mp4' }));
+      }
+      out.push(gStream('Einthusan', cdn + '/etv/content/D' + idm[1] + '.mp4?' + q, { quality: '480p', server: label, headers: { 'User-Agent': G_UA }, language: 'hi', kind: 'mp4' }));
+    }
+    return out;
+  }));
+  return gFlat(lists);
+}
+
+var einthusan = {
+  id: 'einthusan', name: 'Einthusan', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(25000, einRun(ctx, req), []); }
+};
+
+// ---- KMMovies (magiclinks → R2 / Pixeldrain / Skydrop / HubCloud) ----
+
+function gSleep(ms) {
+  return new Promise(function (r) { setTimeout(r, ms); });
+}
+
+function kmIsFile(u) {
+  return !!u && !/skydrop\.|flexplayer\.|magiclinks\.lol|kmmovies\.|kmphotos\.cv\/(online|download99)\.php|hubcloud\.|gdtot\.|gamerxyt\.com|pixeldrain\.com\/u\/|gofile\.io/i.test(u);
+}
+
+// Skydrop: download.php (çerez) → POST /resolve/ (JSON ready_url) → hazır sayfa → POST /fetch/ (302 → dosya)
+async function kmSkydrop(ctx, skyUrl, referer) {
+  var origin = gOrigin(skyUrl);
+  if (!origin) return '';
+  var pm = /^https?:\/\/[^/]+((?:\/[^/]+)*?)(?:\/download\.php|\/id\/)/i.exec(skyUrl);
+  var prefix = pm ? pm[1] : '';
+  var jar = gJar();
+  var land = await gGet(ctx, skyUrl, { jar: jar, referer: referer });
+  var landing = (land && land.finalUrl) || skyUrl;
+  var ready = '';
+  for (var n = 0; n < 5 && !ready; n += 1) {
+    var r = await gPost(ctx, origin + prefix + '/resolve/', '', { jar: jar, referer: landing, headers: { Origin: origin } });
+    if (!r) break;
+    if (r.status === 429 || r.status === 503) { await gSleep(2500); continue; }
+    var j = gJson(r);
+    if (j && j.ready_url) { ready = j.ready_url; break; }
+    if (j && (j.pending || j.busy)) { await gSleep(Math.min(j.poll_after_ms || j.retry_after_ms || 2500, 5000)); continue; }
+    break;
+  }
+  if (!ready) return '';
+  if (/^https?:/.test(ready) && ready.indexOf('skydrop') === -1 && kmIsFile(ready)) return ready;
+  var readyAbs = /^https?:/.test(ready) ? ready : (ready.charAt(0) === '/' ? origin + ready : origin + prefix + '/' + ready);
+  var pg = await gGet(ctx, readyAbs, { jar: jar, referer: landing });
+  var f = await gPost(ctx, origin + prefix + '/fetch/', '', { jar: jar, referer: (pg && pg.finalUrl) || readyAbs, headers: { Origin: origin }, redirect: 'manual' });
+  if (!f) return '';
+  if (f.location) {
+    var loc = gAbs(f.location, origin + '/');
+    return kmIsFile(loc) ? loc : '';
+  }
+  return f.finalUrl && f.finalUrl !== origin + prefix + '/fetch/' && kmIsFile(f.finalUrl) ? f.finalUrl : '';
+}
+
+async function kmW3(ctx, w3, referer) {
+  var r = await gGet(ctx, w3.url, { referer: referer });
+  if (!r || r.status >= 400) return [];
+  var html = r.text;
+  var info = { quality: w3.quality, size: w3.size, file: w3.label };
+  var out = [];
+  var watch = /https:\/\/z1\.kmphotos\.cv\/online\.php\?file=[^"'\s<]+/.exec(html);
+  if (!watch) {
+    var wa = gAnchors(html).filter(function (a) { return /WATCH ONLINE/i.test(a.text); })[0];
+    if (wa) watch = [wa.href];
+  }
+  if (watch) {
+    var w = await gGet(ctx, decodeEntities(watch[0]), { referer: w3.url });
+    var vm = /window\.VIDEO_URL\s*=\s*"([^"]+)"/.exec(w && w.text || '');
+    if (vm) out.push({ url: vm[1].replace(/\\\//g, '/'), server: 'R2', info: info });
+  }
+  var d99 = /https:\/\/z1\.kmphotos\.cv\/download99\.php\?file=[^"'\s<]+/.exec(html);
+  if (d99 && !out.length) {
+    var dp = await gGet(ctx, decodeEntities(d99[0]), { referer: w3.url });
+    var links = [];
+    var re = /href="([^"]+)"/gi;
+    var m;
+    while ((m = re.exec(dp && dp.text || ''))) {
+      var u = decodeEntities(m[1]);
+      if (u.indexOf('dl=') === -1) continue;
+      if (!/^https?:/.test(u)) u = 'https://z1.kmphotos.cv' + (u.charAt(0) === '/' ? u : '/download99.php' + u);
+      if (links.indexOf(u) === -1) links.push(u);
+    }
+    links.sort(function (a, b) { return (a.indexOf('dl=r2') !== -1 ? 0 : 1) - (b.indexOf('dl=r2') !== -1 ? 0 : 1); });
+    for (var i = 0; i < links.length && i < 2 && !out.length; i += 1) {
+      var lr = await gGet(ctx, links[i], { referer: d99[0], redirect: 'manual' });
+      var loc = lr && (lr.location ? gAbs(lr.location, links[i]) : (lr.finalUrl !== links[i] ? lr.finalUrl : ''));
+      if (loc && kmIsFile(loc)) out.push({ url: loc, server: 'R2', info: info });
+    }
+  }
+  var px = /https:\/\/pixeldrain\.com\/u\/([A-Za-z0-9]+)/.exec(html);
+  if (px) out.push({ url: 'https://pixeldrain.com/api/file/' + px[1] + '?download', server: 'Pixeldrain', info: info });
+  if (!out.length) {
+    var sky = /(https:\/\/w\d+\.skydrop\.[a-z]+\/download\.php\?id=[^"'\s<]+)/.exec(html);
+    if (sky) {
+      var sd = await kmSkydrop(ctx, decodeEntities(sky[1]), w3.url);
+      if (sd) out.push({ url: sd, server: 'Drive', info: info });
+    }
+  }
+  if (!out.length) {
+    var hc = gAnchors(html).filter(function (a) { return /HUBCLOUD/i.test(a.text) || /hubcloud\./i.test(a.href); })[0];
+    if (hc) (await gHubCloud(ctx, hc.href, w3.url, 1)).forEach(function (x) { x.info = Object.assign({}, info, x.info); out.push(x); });
+  }
+  return out;
+}
+
+function kmParseDetail(html, pageUrl) {
+  var out = { w3: [], episodes: [], kmcloud: [] };
+  var um = /(?:^|[-/])s(\d{1,2})(?:-s\d{1,2})?(?=[-/]|$)/i.exec(String(pageUrl || ''));
+  var startS = um ? parseInt(um[1], 10) : null;
+  var marks = [];
+  var mre = /data-type="(?:episodes|combined|zip)-(\d+)"/gi;
+  var mk;
+  while ((mk = mre.exec(html))) marks.push({ index: mk.index, num: parseInt(mk[1], 10) });
+  var seen = {};
+  var re = /<a[^>]+href="(https:\/\/(?:w3|episodes)\.magiclinks\.lol\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  var m;
+  while ((m = re.exec(html))) {
+    var url = decodeEntities(m[1]);
+    if (seen[url]) continue;
+    seen[url] = 1;
+    var label = stripTags(m[2]).slice(0, 120);
+    var last = null;
+    marks.forEach(function (x) { if (x.index < m.index) last = x.num; });
+    var item = { url: url, label: label, quality: gQuality(label + ' ' + url, 'HD'), size: gSize(label), season: last === null || startS === null ? null : startS + last };
+    if (/\/\/w3\./.test(url)) out.w3.push(item); else out.episodes.push(item);
+  }
+  var kre = /<a[^>]+href="(https:\/\/[a-z0-9.-]*kmcloud\.[a-z]+\/s\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  while ((m = kre.exec(html))) {
+    var ku = decodeEntities(m[1]);
+    if (seen[ku]) continue;
+    seen[ku] = 1;
+    var kl = stripTags(m[2]).slice(0, 120);
+    out.kmcloud.push({ url: ku, label: kl, quality: gQuality(kl + ' ' + ku, 'HD'), size: gSize(kl) });
+  }
+  return out;
+}
+
+async function kmSearch(ctx, base, req) {
+  var d = req.details;
+  var list = [];
+  var wp = gJson(await gGet(ctx, base + '/wp-json/wp/v2/posts?search=' + encodeURIComponent(d.title) + '&per_page=20&_fields=id,title,link', { headers: { Accept: 'application/json' } }));
+  if (Array.isArray(wp)) {
+    wp.forEach(function (p) {
+      var t = p && p.title && (p.title.rendered || p.title);
+      if (t && p.link) list.push({ title: stripTags(String(t)), url: p.link });
+    });
+  }
+  var pick = gPickResult(list, req);
+  if (pick) return pick;
+  var r = await gGet(ctx, base + '/search/' + encodeURIComponent(d.title) + '/', { referer: base + '/' });
+  var re = /<article[^>]*aria-label="([^"]*)"[^>]*>[\s\S]*?<a[^>]+href="([^"]+)"/gi;
+  var m;
+  list = [];
+  while ((m = re.exec(r && r.text || ''))) {
+    if (/\/(category|tag|page|author)\//.test(m[2])) continue;
+    list.push({ title: decodeEntities(m[1]), url: decodeEntities(m[2]) });
+  }
+  return gPickResult(list, req);
+}
+
+async function kmRun(ctx, req) {
+  var bases = candidates(ctx.config, 'kmmovies');
+  if (!bases.length || !req.details) return [];
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var post = null;
+  var base = '';
+  for (var b = 0; b < bases.length && !post; b += 1) {
+    base = bases[b].replace(/\/$/, '');
+    post = await kmSearch(ctx, base, req);
+  }
+  if (!post) return [];
+  var page = await gGet(ctx, post.url, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var parsed = kmParseDetail(page.text, post.url);
+  var items = [];
+  if (tv) {
+    var selRe = new RegExp('(?:^|[-/])s0?' + se.s + '(?:[-/]|$)', 'i');
+    var seenQ = {};
+    var pages = parsed.episodes.filter(function (w) { return selRe.test(w.url); })
+      .sort(function (a, b) { return qualityRank(b.quality) - qualityRank(a.quality); })
+      .filter(function (w) { if (seenQ[w.quality]) return false; seenQ[w.quality] = 1; return true; }).slice(0, 3);
+    var got = await gMapLimit(pages, 2, async function (pg) {
+      var r = await gGet(ctx, pg.url, { referer: post.url });
+      var parts = String(r && r.text || '').split(/<div class="ep-row"/i);
+      for (var i = 1; i < parts.length; i += 1) {
+        var nm = /<span class="ep-name">\s*Episode\s*0?(\d+)/i.exec(parts[i]);
+        if (!nm || parseInt(nm[1], 10) !== se.e) continue;
+        var info = { quality: pg.quality, size: pg.size, file: pg.label };
+        var sk = /(https:\/\/w\d+\.skydrop\.[a-z]+\/download\.php\?id=[^"'\s<]+)/.exec(parts[i]);
+        if (sk) {
+          var u = await kmSkydrop(ctx, decodeEntities(sk[1]), pg.url);
+          return u ? [{ url: u, server: 'Skydrop', info: info }] : [];
+        }
+        var fm = /href="(https?:\/\/[^"]+\.(?:mkv|mp4)[^"]*)"/i.exec(parts[i]);
+        return fm && kmIsFile(fm[1]) ? [{ url: decodeEntities(fm[1]), server: 'Direct', info: info }] : [];
+      }
+      return [];
+    });
+    items = gFlat(got);
+  } else {
+    var order = { '2160p': 0, '1080p': 1, '1440p': 2, '720p': 3, '480p': 4 };
+    var w3 = parsed.w3.slice().sort(function (a, b) {
+      return (order[a.quality] === undefined ? 5 : order[a.quality]) - (order[b.quality] === undefined ? 5 : order[b.quality]);
+    }).slice(0, 4);
+    items = gFlat(await gMapLimit(w3, 2, function (w) { return kmW3(ctx, w, post.url); }));
+    if (!items.length) {
+      var km = await gMapLimit(parsed.kmcloud.slice(0, 3), 2, async function (k) {
+        var r = await gGet(ctx, k.url, { referer: post.url });
+        if (!r || r.status >= 400) return [];
+        var ct = String((r.headers && r.headers['content-type']) || '');
+        var u = '';
+        if (/video\/|octet-stream/.test(ct)) u = r.finalUrl !== k.url ? r.finalUrl : '';
+        else {
+          var vm = /window\.VIDEO_URL\s*=\s*"([^"]+)"/.exec(r.text);
+          var hm = /href="(https?:\/\/[^"]+\.(?:mkv|mp4|webm)[^"]*)"/i.exec(r.text);
+          u = vm ? vm[1] : (hm ? decodeEntities(hm[1]) : (r.finalUrl !== k.url ? r.finalUrl : ''));
+        }
+        return u && kmIsFile(u) ? [{ url: u, server: 'KMCloud', info: { quality: k.quality, size: k.size, file: k.label } }] : [];
+      });
+      items = gFlat(km);
+    }
+  }
+  return gToStreams('KMMovies', items);
+}
+
+var kmmovies = {
+  id: 'kmmovies', name: 'KMMovies', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(45000, kmRun(ctx, req), []); }
+};
+
+// ---- 4K-HD.Club (TakeFile) ----
+
+// Yönlendirmeleri elle izleyen GET (çerez kavanozuyla).
+async function gFollow(ctx, url, jar, referer, depth) {
+  depth = depth || 0;
+  if (depth > 4) return null;
+  var r = await gGet(ctx, url, { jar: jar, referer: referer, redirect: 'manual' });
+  if (!r) return null;
+  if (r.status >= 300 && r.status < 400) {
+    if (!r.location) return null;
+    var next = gAbs(r.location, url);
+    return next && next !== url ? gFollow(ctx, next, jar, referer, depth + 1) : null;
+  }
+  return r.status >= 400 ? null : r;
+}
+
+async function takefileResolve(ctx, pageUrl, referer) {
+  for (var attempt = 0; attempt < 2; attempt += 1) {
+    var jar = gJar();
+    jar.set('lang', 'english');
+    jar.set('ref_url', encodeURIComponent(referer || ''));
+    var page = await gFollow(ctx, pageUrl, jar, referer);
+    if (!page || /msgp-card|captcha (is )?required|download-limit/i.test(page.text)) continue;
+    var f = gForm(page.text) || { fields: {} };
+    var fields = {
+      op: f.fields.op || 'download2',
+      id: f.fields.id || (/takefile\.link\/([^/]+)\//i.exec(pageUrl) || [])[1] || '',
+      rand: f.fields.rand || '', referer: f.fields.referer || referer || '',
+      method_free: f.fields.method_free || '', method_premium: f.fields.method_premium || ''
+    };
+    if (!fields.id) return '';
+    var r = await gPost(ctx, pageUrl, fields, { jar: jar, referer: referer, redirect: 'manual', headers: { Origin: gOrigin(pageUrl), Range: 'bytes=0-1' } });
+    if (r && r.location) {
+      var abs = gAbs(r.location, pageUrl);
+      if (abs && abs !== pageUrl && !/\.html(\?|#|$)|\/folder\//i.test(abs)) return abs;
+    }
+    if (r && r.finalUrl && r.finalUrl !== pageUrl && /takefile\.link\/d\/|\.(mkv|mp4|m4v|webm)(\?|$)/i.test(r.finalUrl)) return r.finalUrl;
+  }
+  return '';
+}
+
+function takefileEpisode(name) {
+  var s = String(name || '');
+  var m = /S(\d{1,2})[.\s_-]*E(\d{1,3})/i.exec(s);
+  if (m) return { s: parseInt(m[1], 10), e: parseInt(m[2], 10) };
+  m = /\bE[Pp]?[.\s_-]*(\d{1,3})\b/.exec(s) || /\bepisode[.\s_-]*(\d{1,3})\b/i.exec(s);
+  return m ? { s: null, e: parseInt(m[1], 10) } : null;
+}
+
+async function hdclubRun(ctx, req) {
+  var bases = candidates(ctx.config, 'fourkhdclub');
+  if (!bases.length || !req.details) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var queries = [tv ? d.title + ' Season ' + se.s : d.title + (d.year ? ' ' + d.year : ''), d.title];
+  var post = null;
+  for (var qi = 0; qi < queries.length && !post; qi += 1) {
+    var r = await gGet(ctx, base + '/index.php?do=search&subaction=search&story=' + encodeURIComponent(queries[qi]), { referer: base + '/' });
+    var list = [];
+    String(r && r.text || '').split('<div class="main-news">').slice(1).forEach(function (block) {
+      var lm = /<a href="([^"]+)" class="main-news-image"/i.exec(block) || /<a class="main-news-image"[^>]*href="([^"]+)"/i.exec(block);
+      var tm = /<div class="main-news-title">\s*<a[^>]*>([\s\S]*?)<\/a>/i.exec(block);
+      if (lm && tm) list.push({ url: gAbs(lm[1], base + '/'), title: stripTags(tm[1]) });
+    });
+    post = gPickResult(list, req);
+  }
+  if (!post) return [];
+  var page = await gGet(ctx, post.url, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var links = [];
+  gAnchors(page.text).forEach(function (a) {
+    if (/\bdwlink\b/.test(gAttr('<a ' + a.tag + '>', 'class')) && /^https?:/.test(a.href) && links.indexOf(a.href) === -1) links.push(a.href);
+  });
+  var cands = [];
+  for (var i = 0; i < links.length && cands.length < 4; i += 1) {
+    if (!/takefile\.link\//i.test(links[i])) continue;
+    if (!/takefile\.link\/folder\//i.test(links[i])) { cands.push({ url: links[i], name: '' }); continue; }
+    var fp = await gFollow(ctx, links[i], gJar(), post.url);
+    var files = [];
+    String(fp && fp.text || '').split(/<TR>/i).forEach(function (row) {
+      var m = /<a href="(https:\/\/takefile\.link\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(row);
+      if (m && /\.html(\?|#|$)/i.test(m[1])) files.push({ url: decodeEntities(m[1]), name: stripTags(m[2]), size: gSize(row) });
+    });
+    if (!tv) files.slice(0, 2).forEach(function (f) { cands.push(f); });
+    else {
+      var pick = files.filter(function (f) {
+        var ep = takefileEpisode(f.name);
+        return ep && ep.e === se.e && (ep.s === null || ep.s === se.s);
+      });
+      if (!pick.length && files.length >= se.e && !files.some(function (f) { return takefileEpisode(f.name); })) pick = [files[se.e - 1]];
+      pick.slice(0, 2).forEach(function (f) { cands.push(f); });
+    }
+  }
+  var pageTitle = stripTags((/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(page.text) || [])[1] || post.title);
+  var sizeM = /File [Ss]ize:\s*(?:<i>)?\s*([0-9.]+\s*[A-Z]+)/i.exec(page.text);
+  var got = await gMapLimit(cands.slice(0, 4), 2, async function (c) {
+    var u = await takefileResolve(ctx, c.url, post.url);
+    var name = c.name || pageTitle;
+    return u ? [{ url: u, server: 'TakeFile', info: { file: name, size: c.size || (sizeM ? sizeM[1] : ''), quality: gQuality(name, '2160p') } }] : [];
+  });
+  return gToStreams('4KHDClub', gFlat(got));
+}
+
+var fourkhdclub = {
+  id: 'fourkhdclub', name: '4KHDClub', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(40000, hdclubRun(ctx, req), []); }
+};
+
+// ---- ToonStream ailesi (ToonStream, PureToons) ----
+
+// Bölüm sayfasındaki iframe'leri bilinen barındırıcılarla çözer.
+async function toonFrames(ctx, html, pageUrl) {
+  var frames = [];
+  var re = /<iframe[^>]+(?:data-src|src)\s*=\s*["']([^"']+)["']/gi;
+  var m;
+  while ((m = re.exec(html))) {
+    var u = decodeEntities(m[1]).trim();
+    if (/^https?:/.test(u) && !/youtube\.com/.test(u) && frames.indexOf(u) === -1) frames.push(u);
+  }
+  var got = await gMapLimit(frames.slice(0, 6), 3, async function (u) {
+    if (/ravok\.|\/video\/[a-z0-9]+/i.test(u) && /ravok/i.test(u)) return gRavok(ctx, u, gOrigin(pageUrl) + '/');
+    if (/abyssplayer|short\.icu|abysscdn|hydrax/i.test(u)) return gAbyss(ctx, u);
+    if (/rubystm|streamruby/i.test(u)) return gRuby(ctx, u, gOrigin(pageUrl) + '/');
+    if (/\.(m3u8|mp4|mkv)([?#]|$)/i.test(u)) return [{ url: u, server: (urlParts(u) || {}).hostname || 'Direct', info: {} }];
+    return [];
+  });
+  return gFlat(got);
+}
+
+async function toonCookie(ctx, base) {
+  var r = await gPost(ctx, base + '/api/access/ads/verify', JSON.stringify({ returnTo: '/home' }), {
+    referer: base + '/home', headers: { 'Content-Type': 'application/json' }
+  });
+  if (!r || r.status >= 400) return '';
+  var jar = gJar();
+  jar.store(r);
+  return jar.header();
+}
+
+function toonEpisodeLink(html, host, s, e) {
+  var m = new RegExp('href="((?:https?://[^/"]+)?/episode/[^"]+-' + s + 'x' + e + '/?)"', 'i').exec(html || '');
+  return m ? gAbs(m[1], host + '/') : '';
+}
+
+async function toonOpen(ctx, url, cookie, req, base, host) {
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var target = url.replace(/^https?:\/\/[^/]+/, host);
+  var headers = cookie ? { Cookie: cookie } : {};
+  if (tv && /\/series\//.test(target)) {
+    var sp = await gGet(ctx, target, { referer: base + '/', headers: headers });
+    var ep = toonEpisodeLink(sp && sp.text, host, se.s, se.e);
+    if (!ep) return [];
+    target = ep;
+  }
+  var page = await gGet(ctx, target, { referer: base + '/', headers: headers });
+  if (!page || page.status >= 400) return [];
+  return toonFrames(ctx, page.text, target);
+}
+
+async function toonRun(ctx, req) {
+  var bases = candidates(ctx.config, 'toonstream');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var src = ctx.config.sources.toonstream || {};
+  var host = ((src.player && src.player[0]) || 'https://tooniboy.xyz').replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var cookie = await toonCookie(ctx, base);
+  var headers = cookie ? { Cookie: cookie, Accept: 'application/json' } : { Accept: 'application/json' };
+  var words = String(d.title).replace(/[^a-zA-Z0-9 ]+/g, ' ').trim().split(/\s+/);
+  var queries = [String(d.title).toLowerCase()];
+  if (words.length > 2) queries.push(words.slice(0, 2).join(' ').toLowerCase());
+  var target = '';
+  for (var i = 0; i < queries.length && !target; i += 1) {
+    var j = gJson(await gGet(ctx, base + '/search/all?q=' + encodeURIComponent(queries[i]), { referer: base + '/', headers: headers }));
+    var list = (j && Array.isArray(j.data)) ? j.data.filter(function (x) { return x && x.url && x.type === (tv ? 'series' : 'movie'); })
+      .map(function (x) { return { title: x.title || x.name || '', year: x.year ? parseInt(x.year, 10) : undefined, url: gAbs(x.url, base + '/') }; }) : [];
+    var pick = gPickResult(list, req);
+    if (pick) target = pick.url;
+  }
+  if (!target) return [];
+  var items = await toonOpen(ctx, target, cookie, req, base, host);
+  return gToStreams('ToonStream', items.map(function (x) { x.info = Object.assign({ quality: '1080p' }, x.info); return x; }), {})
+    .map(function (s) { s.language = 'hi'; return s; });
+}
+
+var toonstream = {
+  id: 'toonstream', name: 'ToonStream', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(30000, toonRun(ctx, req), []); }
+};
+
+async function pureRun(ctx, req) {
+  var bases = candidates(ctx.config, 'puretoons');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var se = gSE(req);
+  var clean = String(d.title).replace(/[^a-zA-Z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  var r = await gGet(ctx, base + '/?s=' + encodeURIComponent(clean.toLowerCase()), { referer: base + '/' });
+  var posts = [];
+  var re = /<h[23][^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  var m;
+  while ((m = re.exec(r && r.text || ''))) posts.push({ url: decodeEntities(m[1]), title: stripTags(m[2]) });
+  var post = gPickResult(posts, req);
+  if (!post) return [];
+  var pr = await gGet(ctx, post.url, { referer: base + '/' });
+  if (!pr || pr.status >= 400) return [];
+  var cm = /<div[^>]*class="[^"]*(?:entry-content|post-content)[^"]*"[^>]*>([\s\S]*)/i.exec(pr.text);
+  var scope = cm ? cm[1] : pr.text;
+  var dest = '';
+  var anchors = gAnchors(scope);
+  for (var i = 0; i < anchors.length && !dest; i += 1) {
+    var a = anchors[i];
+    var text = a.text.toLowerCase();
+    if (!/watch|online|1080p|720p|download/.test(text) && a.href.indexOf('main.php?url=') === -1) continue;
+    var href = gAbs(a.href, base + '/');
+    if (href.indexOf('main.php?url=') !== -1) href = href.replace('main.php?url=', 'solved/');
+    if (href.indexOf('solved/') !== -1) {
+      var b64 = href.split('solved/')[1].split('/')[0].split('?')[0];
+      var dec = gB64(decodeURIComponent(b64));
+      if (/^https?:/.test(dec) && !/\.(jpe?g|png|webp|gif|svg)$/i.test(dec)) { dest = dec; break; }
+    }
+    var rr = await gGet(ctx, href, { referer: post.url, redirect: 'manual' });
+    if (rr && /^https?:/.test(rr.location || '') && !/\.(jpe?g|png|webp|gif|svg)$/i.test(rr.location)) dest = rr.location;
+  }
+  if (!dest || !/toonstream|tooniboy|watchanimeworld/i.test(dest)) return [];
+  var ts = ctx.config.sources.toonstream || {};
+  var tsBase = ((ts.domains && ts.domains[0]) || 'https://toonstream.us').replace(/\/$/, '');
+  var host = /watchanimeworld/i.test(dest) ? gOrigin(dest) : ((ts.player && ts.player[0]) || 'https://tooniboy.xyz').replace(/\/$/, '');
+  var cookie = /watchanimeworld/i.test(dest) ? '' : await toonCookie(ctx, tsBase);
+  var items = await toonOpen(ctx, dest, cookie, req, tsBase, host);
+  return gToStreams('PureToons', items.map(function (x) { x.info = Object.assign({ quality: '1080p' }, x.info); return x; }))
+    .map(function (s) { s.language = 'hi'; return s; });
+}
+
+var puretoons = {
+  id: 'puretoons', name: 'PureToons', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(30000, pureRun(ctx, req), []); }
+};
+
+// ---- AnimeSalt (player.php?data=base64 JSON → Abyss) ----
+
+async function saltRun(ctx, req) {
+  var bases = candidates(ctx.config, 'animesalt');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var d = req.details;
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var r = await gGet(ctx, base + '/?s=' + encodeURIComponent(d.title), { referer: base + '/' });
+  var list = [];
+  var are = /<article\b[\s\S]*?<\/article>/gi;
+  var am;
+  while ((am = are.exec(r && r.text || ''))) {
+    var t = gClassText(am[0], 'entry-title');
+    var a = gAnchors(am[0]).filter(function (x) { return /\/(series|movies)\//.test(x.href); })[0];
+    if (a) list.push({ title: t || a.text, url: a.href, series: /\/series\//.test(a.href) });
+  }
+  list = list.filter(function (x) { return x.series === tv; }).concat(list.filter(function (x) { return x.series !== tv; }));
+  var pick = gPickResult(list, req);
+  if (!pick) return [];
+  var target = pick.url;
+  if (tv && pick.series) {
+    var sp = await gGet(ctx, pick.url, { referer: base + '/' });
+    var epRe = new RegExp('[/-]' + se.s + 'x' + se.e + '[/]', 'i');
+    var ep = gAnchors(sp && sp.text || '').filter(function (x) { return /\/episode\//.test(x.href) && epRe.test(x.href + '/'); })[0];
+    var slug = /\/series\/([^/]+)/.exec(pick.url);
+    target = ep ? ep.href : (slug ? base + '/episode/' + slug[1] + '-' + se.s + 'x' + se.e + '/' : '');
+  }
+  if (!target) return [];
+  var page = await gGet(ctx, target, { referer: base + '/' });
+  if (!page || page.status >= 400) return [];
+  var players = [];
+  var pre = /<iframe[^>]+(?:data-src|src)="([^"]*player\.php[^"]*)"/gi;
+  var pm;
+  while ((pm = pre.exec(page.text))) players.push(decodeEntities(pm[1]));
+  var jobs = [];
+  players.forEach(function (p) {
+    var dm = /data=([^&"']+)/.exec(p);
+    if (!dm) return;
+    var list2;
+    try { list2 = JSON.parse(utf8Text(base64Bytes(decodeURIComponent(dm[1])))); } catch (e) { list2 = null; }
+    (Array.isArray(list2) ? list2 : []).forEach(function (it) { if (it && it.link) jobs.push(it); });
+  });
+  var got = await gMapLimit(jobs.slice(0, 4), 2, async function (it) {
+    var items = await gAbyss(ctx, it.link);
+    return items.map(function (x) { x.server = 'Abyss ' + (it.language || ''); return x; });
+  });
+  return gToStreams('AnimeSalt', gFlat(got)).map(function (s) { s.language = 'hi'; return s; });
+}
+
+var animesalt = {
+  id: 'animesalt', name: 'AnimeSalt', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(30000, saltRun(ctx, req), []); }
+};
+
+// ---- LS2AllAnimes (JSON arayüzü; Telegram yansısı MKV) ----
+
+async function lsRun(ctx, req) {
+  var bases = candidates(ctx.config, 'ls2allanimes');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var api = bases[0].replace(/\/$/, '');
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var hdr = { Accept: 'application/json, */*' };
+  var media = gJson(await gGet(ctx, api + '/api/id/' + encodeURIComponent(req.tmdbId), { headers: hdr }));
+  if (!media || !media.tmdb_id) {
+    var sr = gJson(await gGet(ctx, api + '/api/search/?query=' + encodeURIComponent(req.details.title) + '&page=1', { headers: hdr }));
+    var results = sr && Array.isArray(sr.results) ? sr.results : [];
+    var hit = results.filter(function (x) { return String(x.tmdb_id) === String(req.tmdbId); })[0];
+    if (!hit) return [];
+    media = gJson(await gGet(ctx, api + '/api/id/' + encodeURIComponent(hit.tmdb_id), { headers: hdr }));
+  }
+  if (!media) return [];
+  var raw = [];
+  if (Array.isArray(media.seasons) && media.seasons.length) {
+    if (!tv) return [];
+    var s = media.seasons.filter(function (x) { return Number(x.season_number) === se.s; })[0];
+    var e = s && Array.isArray(s.episodes) ? s.episodes.filter(function (x) { return Number(x.episode_number) === se.e; })[0] : null;
+    raw = e && Array.isArray(e.telegram) ? e.telegram : [];
+  } else if (Array.isArray(media.telegram)) {
+    raw = media.telegram;
+  }
+  return raw.filter(function (it) { return it && it.id; }).map(function (it) {
+    var file = it.name || ((media.title || 'video') + '.mkv');
+    var langs = (it.languages || []).map(function (l) { return langLabel(String(l).slice(0, 2)); });
+    return gStream('LS2AllAnimes', api + '/stream/' + encodeURIComponent(it.id) + '/' + encodeURIComponent(file), {
+      file: file, size: it.size || '', quality: gQuality(it.quality || it.label || file, '1080p'),
+      audio: langs.length ? langs.join(' + ') + ' Audio' : '', headers: { 'User-Agent': G_UA }, language: 'hi'
+    });
+  });
+}
+
+var ls2allanimes = {
+  id: 'ls2allanimes', name: 'LS2AllAnimes', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(20000, lsRun(ctx, req), []); }
+};
+
+// ---- TopCartoons ----
+
+async function topcRun(ctx, req) {
+  var bases = candidates(ctx.config, 'topcartoons');
+  if (!bases.length || !req.details || !gAnim(req)) return [];
+  var base = bases[0].replace(/\/$/, '');
+  var tv = gIsTv(req);
+  var se = gSE(req);
+  var r = await gGet(ctx, base + '/?s=' + encodeURIComponent(req.details.title), { referer: base + '/' });
+  var list = [];
+  var are = /<article\b[\s\S]*?<\/article>/gi;
+  var am;
+  while ((am = are.exec(r && r.text || ''))) {
+    var a = gAnchors(am[0]).filter(function (x) { return x.href; })[0];
+    if (a) list.push({ title: gAttr('<a ' + a.tag + '>', 'title') || stripTags(am[0]), url: gAbs(a.href, base + '/') });
+  }
+  var pick = gPickResult(list, req);
+  if (!pick) return [];
+  var pr = await gGet(ctx, pick.url, { referer: base + '/' });
+  if (!pr || pr.status >= 400) return [];
+  var target = pick.url;
+  var eps = [];
+  var outer = /<article\b[^>]*>([\s\S]*)<\/article>/i.exec(pr.text);
+  var inner = /<article\b[\s\S]*?<\/article>/gi;
+  var im;
+  while ((im = inner.exec(outer ? outer[1] : ''))) {
+    var ea = gAnchors(im[0]).filter(function (x) { return x.href; })[0];
+    var h3 = /<h3[^>]*>[\s\S]*?<\/h3>/i.exec(im[0]);
+    if (ea) eps.push({ url: gAbs(ea.href, base + '/'), name: h3 ? stripTags(h3[0]) : ea.text });
+  }
+  if (eps.length) {
+    if (tv) {
+      var reS = new RegExp('(?:S0?' + se.s + '\\s*E0?' + se.e + '\\b|Season\\s*0?' + se.s + '\\D[\\s\\S]*?Episode\\s*0?' + se.e + '\\b)', 'i');
+      var reE = new RegExp('Episode\\s*0?' + se.e + '\\b', 'i');
+      var hit = eps.filter(function (x) { return reS.test(x.name); })[0] || (se.s === 1 ? eps.filter(function (x) { return reE.test(x.name); })[0] : null);
+      if (!hit && se.s === 1 && se.e <= eps.length) hit = eps[se.e - 1];
+      if (!hit) return [];
+      target = hit.url;
+    } else {
+      target = eps[0].url;
+    }
+  }
+  var page = target === pick.url ? pr : await gGet(ctx, target, { referer: pick.url });
+  if (!page || page.status >= 400) return [];
+  var vm = /<video[^>]+src="([^"]+)"/i.exec(page.text) || /<source[^>]+src="([^"]+)"/i.exec(page.text) ||
+    /<meta[^>]+property="og:video(?::url)?"[^>]+content="([^"]+)"/i.exec(page.text);
+  if (!vm) return [];
+  var u = gAbs(vm[1], target);
+  return [gStream('TopCartoons', u, { quality: gQuality(u, '720p'), headers: { 'User-Agent': G_UA, Referer: base + '/' } })];
+}
+
+var topcartoons = {
+  id: 'topcartoons', name: 'TopCartoons', types: ['movie', 'tv'], needsDetails: true,
+  run: function (ctx, req) { return gWithin(20000, topcRun(ctx, req), []); }
+};
+
+ADAPTERS.push(desiflix, einthusan, kmmovies, fourkhdclub, toonstream, puretoons, animesalt, ls2allanimes, topcartoons);
+
 module.exports = {
   getStreams,
   // test kancaları
@@ -2845,6 +3770,15 @@ module.exports = {
     uhdmovies: uhdmovies,
     multimovies: multimovies,
     hdplay4u: hdplay4u,
+    desiflix: desiflix,
+    einthusan: einthusan,
+    kmmovies: kmmovies,
+    fourkhdclub: fourkhdclub,
+    toonstream: toonstream,
+    puretoons: puretoons,
+    animesalt: animesalt,
+    ls2allanimes: ls2allanimes,
+    topcartoons: topcartoons,
     g: G_TEST
   }
 };
