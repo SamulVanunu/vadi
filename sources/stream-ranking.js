@@ -1,6 +1,6 @@
 // Vadi stream ranking: provider-reported data only, never invent missing metadata.
 function qualityRank(q) {
-  var t = String(q || '').toLowerCase();
+  var t = String(q || '').toLowerCase().replace(/(4320|2160|1440|1080|720|480)p(?:120|60|50|30|25|24)\b/g, '$1p');
   if (/\b(?:8k|4320p?)\b/.test(t)) return 4320;
   if (/\b(?:4k|2160p?|uhd|ultra\s*hd)\b/.test(t)) return 2160;
   var dims = /\b(\d{3,4})\s*[x×]\s*(\d{3,4})\b/.exec(t);
@@ -19,25 +19,32 @@ function qualityRank(q) {
   return 0;
 }
 function vadiText(s) {
-  return String(s || '').toLowerCase().replace(/ı/g,'i').replace(/ü/g,'u').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ğ/g,'g');
+  return String(s || '').replace(/İ/g,'i').toLowerCase().replace(/ı/g,'i').replace(/ü/g,'u').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ğ/g,'g');
 }
 function vadiTrLanguage(x) {
   return /^(tr(?:[-_]tr)?|tur|turkish|turkce)$/.test(vadiText(x).trim());
 }
+function vadiTrackLanguage(track) {
+  if (typeof track === 'string') return vadiTrLanguage(track);
+  return !!track && vadiTrLanguage(track.language || track.lang || track.srclang || track.label);
+}
 function vadiLanguageRank(s) {
-  var a = vadiText(s.audio || s.audioLanguage || '');
+  var audio = s.audio || s.audioLanguage || '';
+  var a = vadiText(audio);
+  var tracks = Array.isArray(audio) ? audio : (Array.isArray(s.audioTracks) ? s.audioTracks : [audio]);
+  if (tracks.some(vadiTrackLanguage)) return 2;
   var title = vadiText(s.title || '');
   // The generic language field may be source language, not audio. Don't infer dubbing.
   if (vadiTrLanguage(a) || /\b(?:turkce|turkish|tr|tur)\s*[-: ]*\s*(?:dublaj|dubbed|dub|ses|audio)\b|\b(?:dublaj|dubbed|dub|ses|audio)\s*[-: ]*\s*(?:turkce|turkish|tr|tur)\b/.test(a+' '+title)) return 2;
   if (/\b(?:turkce|turkish|tr|tur)\s*[-: ]*\s*(?:altyazi(?:li)?|sub(?:title(?:d|s)?|bed)?|cc)\b/.test(a+' '+title) ||
-      (Array.isArray(s.subtitles)?s.subtitles:[]).some(function(x){return x && vadiTrLanguage(x.language || x.lang || x.srclang);})) return 1;
+      (Array.isArray(s.subtitles)?s.subtitles:[]).some(function(x){return vadiTrackLanguage(x);})) return 1;
   return 0;
 }
 function vadiDynamicRangeRank(s) {
   var t = String((s.title || '')+' '+(s.dynamicRange || '')+' '+(s.quality || '')).toLowerCase();
   if (/\bdolby[ ._-]*vision\b|\bdv\b|\bdovi\b/.test(t)) return 3;
-  if (/\bhdr10\+|\bhdr10plus\b/.test(t)) return 2;
-  if (/\bhdr(?:10)?\b|\bhlg\b/.test(t)) return 1;
+  if (/\bhdr[ ._-]*10\+|\bhdr[ ._-]*10[ ._-]*plus\b/.test(t)) return 2;
+  if (/\bhdr(?:[ ._-]*10)?\b|\bhlg\b/.test(t)) return 1;
   return 0;
 }
 function vadiCompare(a,b) {

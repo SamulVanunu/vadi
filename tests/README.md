@@ -45,3 +45,9 @@ Bu testler gerçek Nuvio/QuickJS cihazı veya tüm yayınların oynatılması ye
 - Türkçe ses ve altyazı sağlayıcı beyanına göre öncelikli. Dil veya format belirsizse tahmin yok.
 - 7 aday resmi kanıt bağlantılarıyla `sources/provider-candidates.json` içinde kayıtlı. Doğrudan Nuvio oynatma yetkisi doğrulanmadı, aktif scraper sayısı değişmedi.
 - Watch Providers aracı sahte API yanıtlarıyla sınandı; gerçek TMDB çağrısı için kullanıcı anahtarı gerekir.
+
+## v0.41.0 — dış manifest karşılaştırması ve metadata
+
+`node tests/compare-manifests.mjs`: 34 kontrol; altı manifestte 279 kayıt, 229 GitHub dosya yolu varlığı, 50 kontrol edilmemiş dosya, tekrar/bozuk kayıt doğrulaması. Ayrıntı: `external-manifest-comparison-2026-12-30.json`.
+
+`node tests/stream-ranking.js`: 61 kontrol (21 yeni); çoklu ses izleri, altyazı dil alanı önceliği, bitişik fps, HDR10+ / Dolby Vision ve iki sağlayıcıdaki metadata aktarımı. Tüm önceki testler yeniden çalıştırıldı: 1+33+362+145+18+355+61+15+34 = **1024 başarılı yerel kontrol**. Gerçek cihaz/oynatma ve yayın hakları doğrulanmadı; dış sağlayıcı kodları çalıştırılmadı. 29 kayıt ve 236 ana adaptör korundu.

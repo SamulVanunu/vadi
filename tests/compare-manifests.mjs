@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {compare} from '../tools/compare-manifests.mjs';
+const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
+const s=read('../sources/external-manifests-2026-12-30.json'), i=read('./provider-inventory.json'), m=read('../manifest.json');
+let n=0;const eq=(a,b)=>{assert.equal(a,b);n++};
+const r=compare(s,i,m);
+eq(r.total,279);eq(r.repositories.length,6);
+eq(r.repositories.reduce((a,x)=>a+x.filesPresent,0),229);
+eq(r.repositories.reduce((a,x)=>a+x.filesUnchecked,0),50);
+eq(r.repositories.reduce((a,x)=>a+x.filesMissing,0),0);
+eq(r.repositories.find(x=>x.repo==='F0Rextasy/bigbullapp-cs').matched,131);
+eq(r.repositories.find(x=>x.repo==='re-cox/cloudstream-dizi-repo').matched,18);
+eq(r.repositories.find(x=>x.repo==='izlelan.com').opaque,50);
+eq(r.repositories.find(x=>x.repo==='burhanb3/nuvio-tr-hd').opaque,7);
+eq(r.unmatchedIds.find(x=>x.id==='powersinema').repositories.length,2);
+for(const row of r.repositories){eq(row.total,row.matched+row.unmatched+row.opaque);eq(row.total,row.filesPresent+row.filesMissing+row.filesUnchecked);eq(row.duplicateIds,0)}
+const x={repositories:[{repo:'test',count:2,entries:[{id:'A',exists:false},{id:'a',exists:true}]}]};
+const d=compare(x,{mainAdapterIds:{}},{scrapers:[]});eq(d.total,1);eq(d.repositories[0].duplicateIds,1);eq(d.repositories[0].filesMissing,1);
+assert.throws(()=>compare({repositories:[{repo:'test',count:1,entries:[{id:'../evil'}]}]},i,m));n++;
+assert.throws(()=>compare({repositories:[{repo:'test',count:2,entries:[]}]},i,m));n++;
+assert.throws(()=>compare({repositories:[...x.repositories,...x.repositories]},i,m));n++;
+console.log(n+' manifest comparison checks passed');

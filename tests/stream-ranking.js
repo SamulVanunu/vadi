@@ -4,6 +4,17 @@ const core=fs.readFileSync(path.join(dir,'sources/stream-ranking.js'),'utf8');
 vm.runInContext(core,ctx);
 let count=0;function equal(a,b){assert.equal(a,b);count++}
 for(const [value,n] of [['4K',2160],['UHD',2160],['2160p HDR10+',2160],['8K',4320],['3840x1608',2160],['1920x1080',1080],['1080p 60fps',1080],['FHD',1080],['HD',720],['SD',480],['auto',0],['Dolby Vision',0],['4K 2160p',2160],['HDR10+',0],['720p x265',720]])equal(ctx.qualityRank(value),n);
+for(const [value,n] of [['2160p60',2160],['1080p24',1080],['720p50',720],['HDR 10+',0],['1920×1080',1080]])equal(ctx.qualityRank(value),n);
+equal(ctx.vadiLanguageRank({audioTracks:[{language:'en'},{language:'tr-TR'}]}),2);
+equal(ctx.vadiLanguageRank({audio:['en','tur']}),2);
+equal(ctx.vadiLanguageRank({audioLanguage:'tr-TR'}),2);
+equal(ctx.vadiLanguageRank({title:'TÜRKÇE DUBLAJ'}),2);
+equal(ctx.vadiLanguageRank({subtitles:[{label:'Türkçe'}]}),1);
+equal(ctx.vadiLanguageRank({subtitles:[{language:'en',label:'Türkçe'}]}),0);
+equal(ctx.vadiLanguageRank({subtitles:[{label:'French'}]}),0);
+equal(ctx.vadiLanguageRank({audioTracks:[{language:'ko'}], language:'tr'}),0);
+equal(ctx.vadiDynamicRangeRank({title:'HDR 10+'}),2);
+equal(ctx.vadiDynamicRangeRank({dynamicRange:'Dolby-Vision'}),3);
 const data=[
  {url:'no',quality:'4K HDR',language:'tr'},
  {url:'sub',quality:'1080p',title:'Türkçe Altyazılı'},
@@ -26,6 +37,8 @@ equal(ctx.vadiSortStreams(data).map(s=>s.url).join(','),'trdv,tr4,trhd,sub4,sub,
   equal(result.length,data.length);equal(result[0].url,'trdv');equal(result.find(x=>x.url==='tr4').quality,'4K');
   const build=m._t.buildStream({site:'test',url:'https://example.test/stream',audio:'Türkçe Dublaj',quality:'4K'});
   equal(build.audio,'Türkçe Dublaj');
+  const metadata=m._t.buildStream({url:'https://example.test/metadata',quality:'2160p60',audioTracks:[{language:'tr'}],dynamicRange:'Dolby Vision'});
+  equal(metadata.dynamicRange,'Dolby Vision');equal(metadata.audioTracks[0].language,'tr');equal(ctx.vadiLanguageRank(metadata),2);
  }
  console.log(count+' stream ranking checks passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

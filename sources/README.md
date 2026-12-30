@@ -25,3 +25,13 @@ TMDB Watch Providers / JustWatch verisi ülkeye göre abonelik, ücretsiz, rekla
 node tests/stream-ranking.js
 node tests/watch-guide.mjs
 ```
+
+## v0.41.0 — altı Nuvio deposu karşılaştırması
+
+`external-manifests-2026-12-30.json`: Kullanıcı tarafından belirtilen altı manifestin 279 kayıtlık salt metadata envanteri. Beş GitHub deposunun manifest blob ve ağaç SHA değerleriyle 229 sağlayıcı dosyası varlığı kontrol edildi; İzleLan'ın 50 modül dosyası kontrol edilmedi. CDN manifesti gözlemlendi. Burhan dosya yollarındaki sürüm sorgusu karşılaştırmada yok sayıldı.
+
+`node tools/compare-manifests.mjs`: Vadi adaptörleri ve manifest kayıtlarıyla karşılaştırır, aynı kimlikleri ayırır, tekrarları ve dosya durumlarını raporlar. İsteğe bağlı yerel snapshot yolu kabul eder; dış kodu indirmez/çalıştırmaz.
+- 179 birebir kimlik eşleşmesi, 43 farklı kimlik kaydı (40 benzersiz), 57 opak/gruplu kimlik.
+- MIT: BigBull ve Nuvio TR HD. GPL-3.0: CVNFLIX, MHR-1453, re-cox. İzleLan lisansı doğrulanmadı. Vadi kökünde lisans yok.
+- Kod lisansı, yayınların yeniden dağıtım/oynatma izni değildir; dış sağlayıcılar manifestte otomatik etkinleştirilmedi. Benzer kimlikler bağımsız kaynak kanıtı değildir.
+- 4K/1080p ve bitişik kare hızı, açıkça bildirilen çoklu ses izleri ve altyazı dili, HDR10+ ve Dolby Vision metadata sıralaması iyileştirildi.

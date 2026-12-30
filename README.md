@@ -7,6 +7,10 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
+## v0.41.0 — dış depo denetimi ve metadata
+
+Altı Nuvio manifesti, 279 kayıt: 179 birebir eşleşme, 40 benzersiz farklı kimlik ve 57 opak/gruplu kayıt. Beş GitHub deposunda 229 sağlayıcı dosyasının varlığı doğrulandı. [Karşılaştırma raporu](tests/external-manifest-comparison-2026-12-30.json) ve `node tools/compare-manifests.mjs` ile yerel karşılaştırma. Dış kod otomatik çalıştırılmaz; yayın izni doğrulanmadığından yeni oynatılabilir kaynak eklenmedi. Çoklu ses, altyazı dili, bitişik FPS ve HDR metadata sıralaması iyileştirildi. 1024 yerel kontrol başarılı, gerçek cihaz testi yapılmadı. 29 sağlayıcı ve 236 ana adaptör korundu.
+
 ## v0.40.0 — dil, kalite ve kaynak keşfi
 
 Türkçe dublaj ve altyazı önceliği, 4K/UHD, HDR10+ ve Dolby Vision tanıma iki ana sağlayıcıda iyileştirildi. Mevcut 29 sağlayıcı ve 236 adaptör korunuyor. 969 yerel kontrol başarılı; cihazda gerçek oynatma doğrulanmadı. [7 yeni aday](sources/provider-candidates.json) doğrudan oynatma yetkisi doğrulanmadığından aktif sağlayıcı olarak eklenmedi. [TMDB yayın rehberi](sources/README.md) ayrı bir keşif aracıdır; gerçek API çağrısı kullanıcı anahtarı gerektirir.

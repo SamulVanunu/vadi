@@ -1,0 +1,330 @@
+{
+  "total": 279,
+  "knownIds": 244,
+  "repositories": [
+    {
+      "repo": "onrcvndev/nuvio-plugin-tr",
+      "version": "1.0.17",
+      "license": "GPL-3.0",
+      "total": 24,
+      "matched": 20,
+      "unmatched": 4,
+      "opaque": 0,
+      "filesPresent": 24,
+      "filesMissing": 0,
+      "filesUnchecked": 0,
+      "duplicateIds": 0
+    },
+    {
+      "repo": "F0Rextasy/bigbullapp-cs",
+      "version": "2.0.48",
+      "license": "MIT",
+      "total": 167,
+      "matched": 131,
+      "unmatched": 36,
+      "opaque": 0,
+      "filesPresent": 167,
+      "filesMissing": 0,
+      "filesUnchecked": 0,
+      "duplicateIds": 0
+    },
+    {
+      "repo": "burhanb3/nuvio-tr-hd",
+      "version": "2.0.13",
+      "license": "MIT",
+      "total": 7,
+      "matched": 0,
+      "unmatched": 0,
+      "opaque": 7,
+      "filesPresent": 7,
+      "filesMissing": 0,
+      "filesUnchecked": 0,
+      "duplicateIds": 0
+    },
+    {
+      "repo": "mhr-1453/nuvio-mhr-1453",
+      "version": "1.34.0",
+      "license": "GPL-3.0",
+      "total": 13,
+      "matched": 10,
+      "unmatched": 3,
+      "opaque": 0,
+      "filesPresent": 13,
+      "filesMissing": 0,
+      "filesUnchecked": 0,
+      "duplicateIds": 0
+    },
+    {
+      "repo": "re-cox/cloudstream-dizi-repo",
+      "version": "1.4.2",
+      "license": "GPL-3.0",
+      "total": 18,
+      "matched": 18,
+      "unmatched": 0,
+      "opaque": 0,
+      "filesPresent": 18,
+      "filesMissing": 0,
+      "filesUnchecked": 0,
+      "duplicateIds": 0
+    },
+    {
+      "repo": "izlelan.com",
+      "version": "1.14.678",
+      "license": "unverified",
+      "total": 50,
+      "matched": 0,
+      "unmatched": 0,
+      "opaque": 50,
+      "filesPresent": 0,
+      "filesMissing": 0,
+      "filesUnchecked": 50,
+      "duplicateIds": 0
+    }
+  ],
+  "unmatchedIds": [
+    {
+      "id": "anikare",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "anizm",
+      "repositories": [
+        "onrcvndev/nuvio-plugin-tr",
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "anizume",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "bigbullpremium",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "buzfilmizle3",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "canlitv-spor",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "daoban",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "dizi89",
+      "repositories": [
+        "mhr-1453/nuvio-mhr-1453"
+      ]
+    },
+    {
+      "id": "dizikorea3",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "dizipal-alternatif",
+      "repositories": [
+        "onrcvndev/nuvio-plugin-tr"
+      ]
+    },
+    {
+      "id": "dizipalorijinal",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "dramahq",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "easterneuropeanmovies",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "filmania",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "filmburada",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "filmizle",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "filmizlebaba",
+      "repositories": [
+        "mhr-1453/nuvio-mhr-1453"
+      ]
+    },
+    {
+      "id": "filmizles",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "filmizleyim",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "filmkafasi",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "fullfilmizlede",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "fullhdfilm",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "fullhdfilmorg",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "hdcehennemi",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "hdfilmcehennemi2",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "hdfilmizlebest",
+      "repositories": [
+        "onrcvndev/nuvio-plugin-tr",
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "hdfilmizlesenenet",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "hdfilmizlet",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "inattvdizi",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "inattvfilmler",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "koredizi",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "liderfilm",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "powersinema",
+      "repositories": [
+        "onrcvndev/nuvio-plugin-tr",
+        "mhr-1453/nuvio-mhr-1453"
+      ]
+    },
+    {
+      "id": "roketfilm",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "sinecini",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "toruko",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "turkanimelist",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "turkcefilmizlehd",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "webdramaturkey2",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    },
+    {
+      "id": "yenikaynak",
+      "repositories": [
+        "F0Rextasy/bigbullapp-cs"
+      ]
+    }
+  ],
+  "note": "Exact ID comparison only; unmatched IDs are not evidence of independent sources or permission. No external code is executed or downloaded."
+}
