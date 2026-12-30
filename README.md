@@ -7,6 +7,10 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
+## v0.40.0 — dil, kalite ve kaynak keşfi
+
+Türkçe dublaj ve altyazı önceliği, 4K/UHD, HDR10+ ve Dolby Vision tanıma iki ana sağlayıcıda iyileştirildi. Mevcut 29 sağlayıcı ve 236 adaptör korunuyor. 969 yerel kontrol başarılı; cihazda gerçek oynatma doğrulanmadı. [7 yeni aday](sources/provider-candidates.json) doğrudan oynatma yetkisi doğrulanmadığından aktif sağlayıcı olarak eklenmedi. [TMDB yayın rehberi](sources/README.md) ayrı bir keşif aracıdır; gerçek API çağrısı kullanıcı anahtarı gerektirir.
+
 ## v0.39.0 — dayanıklılık ve tam envanter
 
 29 sağlayıcı ve 236 ana adaptör korunur. 25 alternatifin ortak motoruna metadata yedekleri, mevcut alan adı yedekleri ve sınırlı çalışma zamanı uyumluluğu eklendi. Ana kolektörler zaman sınırında mevcut sonuçları döndürür; geciken kaynak diğerlerini durdurmaz. 914 yerel kontrol ve 266 benzersiz ana/yedek adres denetimi: [rapor](tests/README.md). Gerçek oynatma doğrulanmadı.

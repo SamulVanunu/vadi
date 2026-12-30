@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {parseAvailability,watchGuide} from '../tools/watch-guide.mjs';
+import {readFileSync} from 'node:fs';
+let count=0;
+function check(x){assert(x);count++}
+const input={results:{TR:{link:'https://www.themoviedb.org/movie/1/watch',flatrate:[{provider_id:1,provider_name:'Demo'}],ads:[{provider_id:1,provider_name:'Demo'},{provider_id:2,provider_name:'Demo2'}]}}};
+const r=parseAvailability(input);
+check(r.providers.length===2);check(r.providers[0].modes.length===2);check(r.directPlayback===false);
+check(r.attribution.includes('JustWatch'));check(r.languageAndQuality==='not_provided_by_this_api');
+check(parseAvailability(input,'US').status==='no_region_data');
+check(parseAvailability({results:{TR:{link:'https://example.test/fake'}}}).watchPage===null);
+let calls=[];
+const fake=async(url,opts)=>{calls.push({url,opts});return {ok:true,json:async()=>input}};
+check((await watchGuide('series',123,{token:'test-token',fetcher:fake})).providers.length===2);
+check(calls[0].url.endsWith('/tv/123/watch/providers'));check(calls[0].opts.headers.Authorization==='Bearer test-token');
+await watchGuide('movie',1,{token:'a'.repeat(32),fetcher:fake});
+check(calls[1].url.includes('/movie/1/watch/providers?api_key='));
+await assert.rejects(()=>watchGuide('movie',1,{token:'test',fetcher:async()=>({ok:false,status:401})}),/401/);count++;
+await assert.rejects(()=>watchGuide('invalid',1,{token:'test',fetcher:fake}),/Usage/);count++;
+const registry=JSON.parse(readFileSync(new URL('../sources/provider-candidates.json',import.meta.url),'utf8'));check(new Set(registry.candidates.map(x=>x.id)).size===registry.candidates.length);check(registry.candidates.every(x=>x.directIntegration==='not_verified'&&x.evidence.length));
+console.log(count+' discovery checks passed');

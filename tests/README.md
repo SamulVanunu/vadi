@@ -38,3 +38,10 @@ Yeni kontroller: 29 sağlayıcının tarayıcı globals olmadan yüklenmesi; 25 
 Tüm 289 kayıt, 266 benzersiz ana/yedek HTTPS adresi: 142 HTTP 200, 47 yönlendirme, 13 zaman aşımı, 64 diğer HTTP sonuçları. Önceki rapordaki yanıtlar birleştirildi; ilk geçişte zaman aşımı olanlar ve eksik yedekler tekrar kontrol edildi. Ayrıntı: `http-audit-all-2026-12-30.json`.
 Hiçbir kaynak kaydı silinmedi; otomatik etkinlik tercihleri değişmedi.
 Bu testler gerçek Nuvio/QuickJS cihazı veya tüm yayınların oynatılması yerine Node VM benzetimi ve HTTP metadata denetimi kullanır.
+
+## v0.40.0 — dil ve kalite
+- 40 sıralama testi; 15 keşif testi; önceki 914 kontrol yeniden çalıştırıldı. Toplam 969 kontrol başarılı.
+- 4K/UHD/2160p aynı çözünürlük katmanı; 60fps, x265, HDR sayıları çözünürlükle karıştırılmıyor. Dolby Vision ile Dolby Atmos ayrı.
+- Türkçe ses ve altyazı sağlayıcı beyanına göre öncelikli. Dil veya format belirsizse tahmin yok.
+- 7 aday resmi kanıt bağlantılarıyla `sources/provider-candidates.json` içinde kayıtlı. Doğrudan Nuvio oynatma yetkisi doğrulanmadı, aktif scraper sayısı değişmedi.
+- Watch Providers aracı sahte API yanıtlarıyla sınandı; gerçek TMDB çağrısı için kullanıcı anahtarı gerekir.
