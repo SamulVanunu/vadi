@@ -7,6 +7,10 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
+## v0.44.1 — depo kilidi düzeltmesi
+
+Nuvio'da `enabled: false` kullanıcı tercihi değil depo kilididir. Açık arşiv sağlayıcıları Wikimedia Commons ve Library of Congress için kilit kaldırıldı. Hak, kimlik, URL ve dosya türü filtreleri korunur; 25 doğrulanmamış alternatif devre dışı ve tüm 30 kayıt korunur. Yerel sahte yanıt testleri dışında gerçek cihazda oynatma doğrulanmadı.
+
 ## v0.44.0 — film kimliği yedek çözümleme
 
 TMDB/SPARQL hatalarında Wikidata varlık API'si üzerinden kesin kimlik doğrulaması ve P1476 başlık yedeği; JWT anahtarı Bearer başlığında kalır. [Canlı metadata testi](tests/metadata-live-2026-12-30.json): üç film için iki ana sağlayıcıda 6/6 çözümleme. 2252 yerel kontrol başarılı. Yeni oynatılabilir kaynak veya medya testi eklenmedi; 30 sağlayıcı korunur.
@@ -107,7 +111,7 @@ Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
    ```
 
 3. Ana iki sağlayıcıyı aç; bir film ya da dizi seçince akışlar gelir.
-4. v0.37.0 ile eklenen 25 **(Alternatif)** sağlayıcı varsayılan olarak kapalıdır. İhtiyacın olanları ayrı ayrı açabilirsin. Mevcut kaynaklarla örtüşebilirler; canlı çalışırlık ve yayın izinleri doğrulanmamıştır.
+4. v0.44.1: Wikimedia Commons ve Library of Congress kullanıcı tarafından açılıp kapatılabilir. 25 **(Alternatif)** sağlayıcı depo tarafından devre dışı tutulur; Nuvio'da anahtarı kilitlidir. Bu kaynaklar doğrulanmadan etkinleştirilmez.
 
 Alternatif sağlayıcıların kaynak kodu ve derleme/test komutları: [`nuvio-tr/`](nuvio-tr/README.md).
 

@@ -1,5 +1,10 @@
 const assert=require('assert/strict');
 const commons=require('../providers/open-archives/commons'),loc=require('../providers/open-archives/loc');
+const manifest=require('../manifest.json');
+assert.equal(manifest.scrapers.length,30);
+assert.equal(manifest.scrapers.find(x=>x.id==='open-archive-commons').enabled,true);
+assert.equal(manifest.scrapers.find(x=>x.id==='open-archive-loc').enabled,true);
+assert.equal(manifest.scrapers.filter(x=>x.id.startsWith('nuvio-tr-')&&x.enabled===false).length,25);
 const response=(data,status=200)=>({status,json:async()=>data});
 const wd={results:{bindings:[{itemLabel:{value:'Example Film'},date:{value:'1903-01-01T00:00:00Z'},video:{value:'https://commons.wikimedia.org/wiki/Special:FilePath/Example.mp4'}}]}};
 const itemId='https://www.loc.gov/item/example/';

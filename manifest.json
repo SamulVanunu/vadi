@@ -1,6 +1,6 @@
 {
   "name": "Türkçe Kaynaklar",
-  "version": "0.44.0",
+  "version": "0.44.1",
   "description": "Türkçe ve Türkçe dışı (İngilizce/çok dilli) film ve dizi kaynakları",
   "scrapers": [
     {
@@ -588,7 +588,7 @@
         "movie"
       ],
       "filename": "providers/open-archives/commons.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "mp4",
@@ -609,7 +609,7 @@
         "movie"
       ],
       "filename": "providers/open-archives/loc.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "mp4"

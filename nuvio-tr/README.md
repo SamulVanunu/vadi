@@ -1,13 +1,13 @@
 # Vadi — Nuvio alternatif kaynakları
 
 Bu klasör, Vadi ana deposuna eklenen 25 bağımsız alternatif sağlayıcının kaynak kodudur.
-Ana manifestten ayrı ayrı etkinleştirilir; mevcut Türkçe ve Global sağlayıcıları değiştirmez.
+Ana manifestte depo tarafından devre dışı tutulur; mevcut Türkçe ve Global sağlayıcıları değiştirmez.
 
 Nuvio → Ayarlar → Local Scrapers / Plugins → Add Repository:
 
 `https://raw.githubusercontent.com/SamulVanunu/vadi/master/manifest.json`
 
-Alternatifleri yalnız gerektiğinde açın; mevcut birleşik sağlayıcıyla örtüşebilirler.
+Nuvio, `enabled: false` ile işaretlenen kayıtların düğmesini kilitler. Mevcut birleşik sağlayıcılarla örtüşebilirler.
 Kaynakların güncel çalışırlığı ve yayın izinleri ayrıca doğrulanmalıdır.
 
 ## Derleme
