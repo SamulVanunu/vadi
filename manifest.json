@@ -1,12 +1,12 @@
 {
   "name": "Türkçe Kaynaklar",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "description": "Türkçe ve Türkçe dışı (İngilizce/çok dilli) film ve dizi kaynakları",
   "scrapers": [
     {
       "id": "turkce",
       "name": "Türkçe Kaynaklar",
-      "description": "Türkçe film/dizi kaynakları (142 site)",
+      "description": "Türkçe film/dizi kaynakları (171 adaptör)",
       "version": "0.28.0",
       "author": "SamulVanunu",
       "supportedTypes": [
@@ -28,7 +28,7 @@
     {
       "id": "global",
       "name": "Global Kaynaklar",
-      "description": "Türkçe dışı film/dizi kaynakları (Hint indirme siteleri, Einthusan, Hintçe dublaj çizgi/anime, İngilizce/çok dilli HLS, kamu malı filmler) + OpenSubtitles altyazı",
+      "description": "Türkçe dışı film/dizi kaynakları (65 adaptör) + OpenSubtitles altyazı",
       "version": "0.22.0",
       "author": "SamulVanunu",
       "supportedTypes": [
@@ -576,6 +576,47 @@
       "logo": "",
       "contentLanguage": [
         "tr"
+      ]
+    },
+    {
+      "id": "open-archive-commons",
+      "name": "Wikimedia Commons",
+      "description": "Doğrudan TMDB kimliğiyle eşleşen, açıkça kamu malı/CC0 olarak etiketlenmiş MP4/WebM arşiv videoları.",
+      "version": "1.0.0",
+      "author": "SamulVanunu",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/open-archives/commons.js",
+      "enabled": false,
+      "hasSettings": false,
+      "formats": [
+        "mp4",
+        "webm"
+      ],
+      "logo": "",
+      "contentLanguage": [
+        "en"
+      ]
+    },
+    {
+      "id": "open-archive-loc",
+      "name": "Library of Congress",
+      "description": "Tam başlık/yıl ve açık hak kaydı eşleşen, resmi MP4 film arşivi.",
+      "version": "1.0.0",
+      "author": "SamulVanunu",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/open-archives/loc.js",
+      "enabled": false,
+      "hasSettings": false,
+      "formats": [
+        "mp4"
+      ],
+      "logo": "",
+      "contentLanguage": [
+        "en"
       ]
     }
   ]

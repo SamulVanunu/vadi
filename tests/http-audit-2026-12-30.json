@@ -1,0 +1,1578 @@
+{
+  "method": "HEAD only; no redirects or media playback",
+  "uniqueAddresses": 243,
+  "results": [
+    {
+      "source": "turkce:hdfilmcehennemi",
+      "url": "https://www.hdfilmcehennemi.nl",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:diziyou",
+      "url": "https://diziyou.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:hdfilmdelisi",
+      "url": "https://hdfilmdelisi1.com",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizibak",
+      "url": "https://dizibak.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmmodu",
+      "url": "https://filmmodu.icu",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:ddizibox",
+      "url": "https://ddizibox.org",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:setfilmizle",
+      "url": "https://www.setfilmizle.ltd",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:hdfilmizle",
+      "url": "https://www.hdfilmizle.best",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizifilmizle",
+      "url": "https://dizifilmizle.to",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:ddizi",
+      "url": "https://www.ddizi.tel",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:atv",
+      "url": "https://www.atv.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:showtv",
+      "url": "https://www.showtv.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:kanald",
+      "url": "https://www.kanald.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:puhutv",
+      "url": "https://puhutv.com",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:yabancidizi",
+      "url": "https://ybncidizi.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizibal",
+      "url": "https://dizibal.org",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:liderfilmizle",
+      "url": "https://liderfilmizle.vip",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:hdfilmdiziizle",
+      "url": "https://www.hdfilmdiziizle.com",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizipod",
+      "url": "https://dizipod.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:sinemaizle",
+      "url": "https://sinemaizle.org",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizimanya",
+      "url": "https://dizimanya.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:hdfilmizlelive",
+      "url": "https://www.hdfilmizle.ink",
+      "http": "503",
+      "exit": 0
+    },
+    {
+      "source": "turkce:roketdizi",
+      "url": "https://roketdizi.life",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:sinemacx",
+      "url": "https://sinemacc.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:hintfilmizle",
+      "url": "https://www.hintfilmizle.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:filmizyon",
+      "url": "https://www.filmizyon.net",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:webteizle",
+      "url": "https://webteizle.info",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:filmmakinesi",
+      "url": "https://filmmakinesi.co",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmizletv",
+      "url": "https://filmizletv.to",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizifilmnow",
+      "url": "https://dizifilmnow.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:hdfilmizleyelim",
+      "url": "https://hdfilmizleyelim3.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizirex",
+      "url": "https://dizirex.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizigom",
+      "url": "https://dizigom2.biz",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:canlidizi",
+      "url": "https://canlidizi.sbs",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:ddizimag",
+      "url": "https://ddizimag2.icu",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:diziabi",
+      "url": "https://www.diziabi.net",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizibaba",
+      "url": "https://dizibaba.biz",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizibol",
+      "url": "https://dizibol.org",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizicehennemi",
+      "url": "https://dizicehennemi.live",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:diziizle",
+      "url": "https://diziizle3.biz",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizimom",
+      "url": "https://ddizimom.icu",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizibox",
+      "url": "https://www.dizibox.live",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizisol",
+      "url": "https://dizisol.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizilla",
+      "url": "https://dizilla.la",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:fullhdfilmizlesene",
+      "url": "https://www.fullhdfilmizlesene.now",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:jetfilmizle",
+      "url": "https://jetfilmizle.app",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:kultfilmler",
+      "url": "https://kultfilmler.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:buzfilmizle",
+      "url": "https://www.buzfilmizle3.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:zipfilmizle",
+      "url": "https://www.zipfilmizle.org",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:sinezy",
+      "url": "https://sinezy.si",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:bicaps",
+      "url": "https://www.bicaps.live",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:filmdozu",
+      "url": "https://filmdozu.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmifullizle",
+      "url": "https://www.filmifullizle.news",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:hdfilmizlebiz",
+      "url": "https://hdfilmizle.biz",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmkovasi",
+      "url": "https://filmkovasi.co",
+      "http": "500",
+      "exit": 0
+    },
+    {
+      "source": "turkce:izlefilm",
+      "url": "https://izlefilm.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:kralfilmizle",
+      "url": "https://filmizlehd.click",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:lovefilm",
+      "url": "https://lovefilmizle.net",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:netfilmizle",
+      "url": "https://netfilmizle.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:onlinefilmizle",
+      "url": "https://onlinefilmizle.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:webfilmizle",
+      "url": "https://webfilmizle.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmcibaba",
+      "url": "https://filmizleme.click",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:venusfilmizle",
+      "url": "https://venusfilmizle.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:filmgecesi",
+      "url": "https://www.filmgecesi.vip",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizidad",
+      "url": "https://www.dizidad.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizican",
+      "url": "https://dizican.cc",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizifon",
+      "url": "https://www.dizifon.cc",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizikutusu",
+      "url": "https://dizikutusu.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizirella",
+      "url": "https://dizirella.one",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizilab",
+      "url": "https://dizilab.cc",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:trdiziizle",
+      "url": "https://www.trdiziizle.tv",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:zdizi",
+      "url": "https://zdizi.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizilife",
+      "url": "https://dizi89.life",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:webdramaturkey",
+      "url": "https://webdramaturkey2.com",
+      "http": "404",
+      "exit": 0
+    },
+    {
+      "source": "turkce:koreanturk",
+      "url": "https://koreanturk.tv",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizikorea",
+      "url": "https://dizikorea3.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:asyafanatikleri",
+      "url": "https://asyafanatikleri.vip",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:asyadizi",
+      "url": "https://asyadizi.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:asyadizileriizle",
+      "url": "https://asyadizileriizle.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:asyamax",
+      "url": "https://asyamax.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:asyafilmizle",
+      "url": "https://asyafilmizle.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:birasyadizi",
+      "url": "https://www.birasyadizi.cx",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:asyaanimeleri",
+      "url": "https://asyaanimeleri.top",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:asyawatch",
+      "url": "https://asyawatch.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:sinemakolik",
+      "url": "https://sinemakolik.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizipal",
+      "url": "https://dizipal2165.com",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:selcukflix",
+      "url": "https://selcukflix.app",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:diziroll",
+      "url": "https://diziroll.club",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizist",
+      "url": "https://dizist.live",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:p720pizle",
+      "url": "https://720pizle.my",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:sezonlukdizi",
+      "url": "https://sezonlukdizi.cc",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:filmekseni",
+      "url": "https://filmekseni.pro",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:fullhdfilmbox",
+      "url": "https://fullhdfilmizlebox.vip",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:tvdiziler",
+      "url": "https://tvdiziler.tv",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:diziboxizle",
+      "url": "https://diziboxizle.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:ultrafilmizle",
+      "url": "https://hdultraizle.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:trt1",
+      "url": "https://www.trt1.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:tv8",
+      "url": "https://www.tv8.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:startv",
+      "url": "https://www.startv.com.tr",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:nowtv",
+      "url": "https://www.nowtv.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dmax",
+      "url": "https://www.dmax.com.tr",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:tv2",
+      "url": "https://www.tv2.com.tr",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:minikacocuk",
+      "url": "https://www.minikacocuk.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:minikago",
+      "url": "https://www.minikago.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:tlctr",
+      "url": "https://www.tlctv.com.tr",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:izle7",
+      "url": "https://www.izle7.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:aniarsiv",
+      "url": "https://aniarsiv.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:animecix",
+      "url": "https://animecix.tv",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:animeler",
+      "url": "https://animeler.live",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:animetr",
+      "url": "https://animetr.co",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:animexe",
+      "url": "https://animexe.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:turkanime",
+      "url": "https://turkanime.info",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:onepacetr",
+      "url": "https://onepacetr.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:sonanime",
+      "url": "https://sonanime.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:openanime",
+      "url": "https://openani.me",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:cizgimax",
+      "url": "https://cizgimax.online",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:cizgisite",
+      "url": "https://www.cizgi.site",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:turkcecizgi",
+      "url": "https://turkcecizgifilmarsivi.online",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:turkceanime",
+      "url": "https://turkceanime.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:turkanimetv",
+      "url": "https://turkanime.live",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:sinemetrik",
+      "url": "https://www.sinemetrik.com",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmizlech",
+      "url": "https://filmizlech.net",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:hdkore",
+      "url": "https://hdkore1.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dramadizilerim",
+      "url": "https://dramadizilerim1.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dramadunyam",
+      "url": "https://dramadunyam.org",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dramavakti",
+      "url": "https://dramavakti.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:minidiziizle",
+      "url": "https://minidiziizle.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:yerlidiziler",
+      "url": "https://yerlidiziler.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:weboo",
+      "url": "https://weboo.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:onlinedizi",
+      "url": "https://onlinedizi.eu",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:diziasia",
+      "url": "https://diziasia.com",
+      "http": "404",
+      "exit": 0
+    },
+    {
+      "source": "turkce:shortizle",
+      "url": "https://shortizle.com",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:yesilcamtv",
+      "url": "https://yesilcamtv.com.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmmirasim",
+      "url": "https://filmmirasim.ktb.gov.tr",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmizlehell",
+      "url": "https://filmizlehell.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:seicode",
+      "url": "https://seicode.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:belgeselx",
+      "url": "https://belgeselx.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:turkcedizi",
+      "url": "https://turkcedizi.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:youtubedizifilm",
+      "url": "https://www.youtube.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizigecesi",
+      "url": "https://dizigecesi.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:rectv",
+      "url": "https://a.psrectv80.xyz",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:inattv",
+      "url": "https://diziboxen.top",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:siyahfilmizle",
+      "url": "https://siyahfilmizle.vip",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizi75",
+      "url": "https://dizi75.life",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmizlehub",
+      "url": "https://filmizlehub.live",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:streamcore",
+      "url": "https://streamcorecdn.com",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:jpvid",
+      "url": "https://japierdolevid.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:arc018",
+      "url": "https://arc018.stream",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:animom",
+      "url": "https://animom.org",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:hdfilmus",
+      "url": "https://hdfilm.us",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizi78",
+      "url": "https://dizi88.life",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:animeizle",
+      "url": "https://animeizle.org",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:sinewix",
+      "url": "https://ydfvfdizipanel.ru",
+      "http": "302",
+      "exit": 0
+    },
+    {
+      "source": "turkce:film666",
+      "url": "https://666filmizle.site",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:superfilmizle",
+      "url": "https://superfilmizle2.icu",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:tavsiyefilmizle",
+      "url": "https://tavsiyefilmizle.net",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:sinematv",
+      "url": "https://sinematv.az",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:diziwatch",
+      "url": "https://diziwatch.app",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:cizgivedizi",
+      "url": "https://www.cizgivedizi.com",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:superfilmgeldi",
+      "url": "https://www.superfilmgeldi.me",
+      "http": "503",
+      "exit": 0
+    },
+    {
+      "source": "turkce:ugurfilm",
+      "url": "https://ugurfilm8.com",
+      "http": "503",
+      "exit": 0
+    },
+    {
+      "source": "turkce:anizium",
+      "url": "https://api.anizium.co",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:animeprax",
+      "url": "https://animeprax.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:dizipalhub",
+      "url": "https://ddizipal.biz",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:asyalog",
+      "url": "https://asyalog.co",
+      "http": "405",
+      "exit": 0
+    },
+    {
+      "source": "turkce:cizgidizinet",
+      "url": "https://www.cizgidizi.net",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "turkce:wfilmizle",
+      "url": "https://wfilmizle.click",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:tranimaci",
+      "url": "https://tranimaci.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "turkce:dizipalorjinal",
+      "url": "https://dizipalorjinal20.com",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "turkce:diziasya",
+      "url": "https://diziasya.com",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "turkce:filmizlesene4k",
+      "url": "https://www.4kfilmizlesene.us",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:vixsrc",
+      "url": "https://vixsrc.to",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "global:archive",
+      "url": "https://archive.org",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:hdhub4u",
+      "url": "https://new17.hdhub4u.cl",
+      "http": "302",
+      "exit": 0
+    },
+    {
+      "source": "global:fourkhdhub",
+      "url": "https://4khdhub.one",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:moviesdrive",
+      "url": "https://new6.moviesdrive.cyou",
+      "http": "302",
+      "exit": 0
+    },
+    {
+      "source": "global:vegamovies",
+      "url": "https://vegamoviez.cv",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "global:moviesmod",
+      "url": "https://moviesmod.meme",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "global:uhdmovies",
+      "url": "https://uhdmovies.us.org",
+      "http": "302",
+      "exit": 0
+    },
+    {
+      "source": "global:multimovies",
+      "url": "https://m1.multimovies.courses",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:hdplay4u",
+      "url": "https://hdplay4u.tv",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "global:desiflix",
+      "url": "https://manifest.desitvhub.eu.org",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:einthusan",
+      "url": "https://einthusan.asaddon.com",
+      "http": "302",
+      "exit": 0
+    },
+    {
+      "source": "global:kmmovies",
+      "url": "https://kmmovies.casa",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "global:fourkhdclub",
+      "url": "https://4k-hd.club",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:toonstream",
+      "url": "https://toonstream.us",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:puretoons",
+      "url": "https://puretoons.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:animesalt",
+      "url": "https://animesalt.cx",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "global:ls2allanimes",
+      "url": "https://ls2allanimesource-ls2allanimes-api.hf.space",
+      "http": "405",
+      "exit": 0
+    },
+    {
+      "source": "global:topcartoons",
+      "url": "https://www.topcartoons.tv",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:castle",
+      "url": "https://api.hlowb.com",
+      "http": "404",
+      "exit": 0
+    },
+    {
+      "source": "global:moviebox",
+      "url": "https://api3.aoneroom.com",
+      "http": "404",
+      "exit": 0
+    },
+    {
+      "source": "global:dahmermovies",
+      "url": "https://st.111477.xyz",
+      "http": "405",
+      "exit": 0
+    },
+    {
+      "source": "global:vidfast",
+      "url": "https://vidfast.vc",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:vidcore",
+      "url": "https://vidcore.io",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "global:vidup",
+      "url": "https://vidup.to",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:hexa",
+      "url": "https://theemoviedb.hexa.su",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:xpass",
+      "url": "https://play.xpass.top",
+      "http": "405",
+      "exit": 0
+    },
+    {
+      "source": "global:velarium",
+      "url": "https://velarium.cc",
+      "http": "308",
+      "exit": 0
+    },
+    {
+      "source": "global:bingebang",
+      "url": "https://bingebang.cc",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:cinecat",
+      "url": "https://cinecat.eu",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:movies2watch",
+      "url": "https://movies2watch.watch",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:flixnetwork",
+      "url": "https://flixnetwork.is",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "global:vidcloud",
+      "url": "https://api.wecollege.net",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "global:netmirror",
+      "url": "https://tv.imgcdn.kim/newtv/",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "global:vidrock",
+      "url": "https://vidrock.net",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:vidlink",
+      "url": "https://vidlink.pro",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:w2mtv",
+      "url": "https://movies2watch.tv",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:goojara",
+      "url": "https://ww1.goojara.to",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:hdrezka",
+      "url": "https://rezka.ag",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:playimdb",
+      "url": "https://streamdata.vaplayer.ru",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:kurage",
+      "url": "https://kurage.live",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:reanime",
+      "url": "https://reanime.to",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:anizone",
+      "url": "https://anizone.to",
+      "http": "503",
+      "exit": 0
+    },
+    {
+      "source": "global:animeworld",
+      "url": "https://watchanimeworld.one",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:anikoto",
+      "url": "https://anikoto.net",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:anikage",
+      "url": "https://anikage.cc",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:vidbolt",
+      "url": "https://vidbolt.xyz",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "global:cinezo",
+      "url": "https://punkflix.net",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:vidspark",
+      "url": "https://cdn.vidspark.to",
+      "http": "503",
+      "exit": 0
+    },
+    {
+      "source": "global:framextv",
+      "url": "https://api.framextv.cc",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:thugtv",
+      "url": "https://api.thugtv.online/api",
+      "http": "521",
+      "exit": 0
+    },
+    {
+      "source": "global:vidrift",
+      "url": "https://embed.vidrift.net",
+      "http": "404",
+      "exit": 0
+    },
+    {
+      "source": "global:netmirrors",
+      "url": "https://net78.cc",
+      "http": "503",
+      "exit": 0
+    },
+    {
+      "source": "global:onetwothree",
+      "url": "https://123moviesfree.club",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:movix",
+      "url": "https://api.movix.cash",
+      "http": "404",
+      "exit": 0
+    },
+    {
+      "source": "global:fzmovies",
+      "url": "https://fzmovies.live",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:fztvseries",
+      "url": "https://tvseries.in",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:waploaded",
+      "url": "https://films.waploaded.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:purstream",
+      "url": "https://api.purstream.club/api/v1",
+      "http": "404",
+      "exit": 0
+    },
+    {
+      "source": "global:rarefilmm",
+      "url": "https://rarefilmm.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:lmscript",
+      "url": "https://lmscript.xyz",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:zenkaii",
+      "url": "https://zenkaii.pages.dev",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:documentaryarea",
+      "url": "https://www.documentaryarea.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:animeav1",
+      "url": "https://animeav1.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "global:animeytx",
+      "url": "https://animeyt.cc",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "global:opensubtitles",
+      "url": "https://opensubtitles-v3.strem.io",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:ddizibox",
+      "url": "https://ddizibox.org",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "alternate:dizibak",
+      "url": "https://dizibak.net",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:dizibal",
+      "url": "https://dizibal.org",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "alternate:dizifilmizle",
+      "url": "https://dizifilmizle.to",
+      "http": "301",
+      "exit": 0
+    },
+    {
+      "source": "alternate:dizifilmnow",
+      "url": "https://dizifilmnow.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:dizimanya",
+      "url": "https://dizimanya.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:dizipod",
+      "url": "https://dizipod.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:dizirex",
+      "url": "https://dizirex.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "alternate:dizitime",
+      "url": "https://dizitime.co",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "alternate:diziyou",
+      "url": "https://www.diziyou.love",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:filmizletv",
+      "url": "https://filmizletv.to",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:filmizyon",
+      "url": "https://www.filmizyon.net",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "alternate:hdfilmcehennemi",
+      "url": "https://www.hdfilmcehennemi2.biz",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:hdfilmdiziizle",
+      "url": "https://www.hdfilmdiziizle.com",
+      "http": "403",
+      "exit": 0
+    },
+    {
+      "source": "alternate:hdfilmizle-live",
+      "url": "https://www.hdfilmizle.live",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:hdfilmizle",
+      "url": "https://www.hdfilmizle.best",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:hdfilmizleyelim3",
+      "url": "https://hdfilmizleyelim3.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "alternate:hintfilmizle",
+      "url": "https://www.hintfilmizle.com",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "alternate:liderfilmizle",
+      "url": "https://liderfilmizle.vip",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "alternate:roketdizi",
+      "url": "https://roketdizi.life",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:setfilmizle",
+      "url": "https://www.setfilmizle.ltd",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:sinemacc",
+      "url": "https://sinemacc.com",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:sinemaizle",
+      "url": "https://sinemaizle.org/film",
+      "http": "200",
+      "exit": 0
+    },
+    {
+      "source": "alternate:webteizle",
+      "url": "https://webteizle.info",
+      "http": "000",
+      "exit": 28
+    },
+    {
+      "source": "alternate:yabancidizi",
+      "url": "https://yabancidizi.news",
+      "http": "403",
+      "exit": 0
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Vadi v0.38.0 doğrulama
+
+## Tekrar üretme (Node.js, bağımlılık yok)
+```sh
+node nuvio-tr/build.js
+node sources/open-archives/build.js
+node tests/audit.js
+node tests/open-archives.js
+```
+
+30 Aralık 2026: Node 24.24.0, 559 kontrol başarılı, 0 hata.
+- Manifest: 1; 29 modül yükleme + 4 ana sağlayıcı giriş noktası: 33.
+- 171 Türkçe ve 65 Global adaptör: desteklenen medya türlerine göre 362 olumsuz senaryo (sahte HTTP 404).
+- 25 alternatif: 145 olumlu/olumsuz senaryo; 18 açık arşiv senaryosu.
+- 25 alternatifin 24'ü ana Türkçe adaptörlerle isim/alan adı düzeyinde örtüşüyor. Ayrı alternatif olarak kapalı bırakıldı.
+
+## HTTP erişim kontrolü
+Tekrar çalıştırmak için: `python3 tests/http-audit.py tests/http-audit-yeni.json` (ağ istekleri yapar).
+`http-audit-2026-12-30.json`: 262 kaynak kaydı, 243 benzersiz birincil HTTPS adresi. HEAD isteği, yönlendirmeler takip edilmedi, hiçbir medya dosyası alınmadı.
+- 104 HTTP 200.
+- 33 yönlendirme (27 × 301, 5 × 302, 1 × 308).
+- 64 zaman aşımı.
+- 42 diğer durum (23 × 403, 7 × 404, 4 × 405, 6 × 503, 1 × 500, 1 × 521).
+- HTTP 200 sağlayıcının yayın çözümlediğini kanıtlamaz; 4xx veya zaman aşımı da kalıcı kapanma kanıtı değildir.
+- Mevcut kaynaklar otomatik silinmedi veya etkinleştirilmedi.
+- `open-archive-metadata-2026-12-30.json`: Wikidata ve Commons metadata uçları 200/JSON; LOC 403. Ek metadata denetimi: Wikidata TMDB 775 → Commons P10 ilişkisi 1 kayıt; MIME video/webm ve Public domain etiketi doğrulandı. Medya indirilmedi.
+- Nuvio cihaz testi, gerçek video reproduksiyonu, tüm yayınların hakları ve alternatif alan adları doğrulanmadı.
+
+Açık arşiv kaynakları deneysel ve varsayılan kapalıdır. Sadece doğrulanabilir hak ve eşleşme bilgisi olan MP4/WebM sonuçları üretilir.

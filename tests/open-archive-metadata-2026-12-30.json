@@ -1,0 +1,23 @@
+{
+  "Wikidata": {
+    "http": 200,
+    "json": true,
+    "matching_rows": 1
+  },
+  "Commons": {
+    "http": 200,
+    "json": true,
+    "matching_rows": null
+  },
+  "LOC": {
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "commonsProvider": {
+    "tmdbId": "775",
+    "returned": 1,
+    "types": [
+      "webm"
+    ],
+    "mediaFetched": false
+  }
+}
