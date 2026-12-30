@@ -7,6 +7,14 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
+## Kaynak yenileme ve eski bağlantı denetimi
+
+`node tools/link-health.mjs`: son kayıtlı HEAD denetimini kaynak bazında sınıflandırır. 200, yönlendirme, erişim reddi, 404/410, zaman aşımı ve geçici sunucu hataları ayrı tutulur. Eski sonuçlar yeni ölçüm gibi gösterilmez, URL'ler rapora girmez. Yedeğin önceki HEAD başarısı oynatma veya kullanım onayı değildir.
+
+`node tools/link-health.mjs --refresh`: yalnızca kayıtlı altı dış deponun manifest metadata bilgisini yeniler. Başarılı son snapshot `.vadi-cache/manifest-health.json` dosyasında korunur; bir sonraki ağ hatasında o son iyi snapshot kullanılır ve eski olarak işaretlenir. `--output rapor.json` ile rapor dosyasına yazılabilir.
+
+GitHub Actions her gün ve elle çalıştırılabilir; son iyi snapshot önbelleğe, URL'siz rapor iş çıktısına kaydedilir. Sağlayıcı kodu çalıştırılmaz, medya indirilmez, yeni alan adı aranmaz ve kaynaklar otomatik etkinleştirilmez. Bozuk yayın adresi ancak doğrulanmış yeni adres sağlandığında değiştirilir.
+
 ## v0.44.1 — depo kilidi düzeltmesi
 
 Nuvio'da `enabled: false` kullanıcı tercihi değil depo kilididir. Açık arşiv sağlayıcıları Wikimedia Commons ve Library of Congress için kilit kaldırıldı. Hak, kimlik, URL ve dosya türü filtreleri korunur; 25 doğrulanmamış alternatif devre dışı ve tüm 30 kayıt korunur. Yerel sahte yanıt testleri dışında gerçek cihazda oynatma doğrulanmadı.

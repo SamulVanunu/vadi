@@ -1,0 +1,43 @@
+name: Source metadata refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *'
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/source-health.yml'
+      - 'tools/link-health.mjs'
+      - 'tools/manifest-federation.mjs'
+      - 'tests/link-health.mjs'
+      - 'sources/external-repositories.json'
+permissions:
+  contents: read
+concurrency:
+  group: source-health
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore last good metadata
+        uses: actions/cache@v4
+        with:
+          path: .vadi-cache
+          key: vadi-metadata-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            vadi-metadata-v1-
+      - name: Test link classification and cache fallback
+        run: node tests/link-health.mjs
+      - name: Refresh metadata report
+        run: node tools/link-health.mjs --refresh --output source-health.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-health
+          path: source-health.json
+          retention-days: 14

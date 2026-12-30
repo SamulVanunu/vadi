@@ -1,0 +1,1915 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-30T20:58:39.334Z",
+  "linkAudit": {
+    "observedAt": "2026-12-30T00:00:00.000Z",
+    "stale": false,
+    "records": 289,
+    "uniqueAddresses": 266,
+    "sourceCount": 262,
+    "statusCounts": {
+      "redirect": 49,
+      "reachable": 158,
+      "restricted": 33,
+      "network-error": 15,
+      "temporary-error": 16,
+      "missing": 13,
+      "head-unsupported": 5
+    },
+    "reviewCount": 112,
+    "reviewWithHistoricalBackup": 4,
+    "sources": [
+      {
+        "id": "alternate:ddizibox",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "alternate:dizibak",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:dizibal",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "alternate:dizifilmizle",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "alternate:dizifilmnow",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:dizimanya",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:dizipod",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:dizirex",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:dizitime",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "alternate:diziyou",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:filmizletv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:filmizyon",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:hdfilmcehennemi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:hdfilmdiziizle",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "alternate:hdfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:hdfilmizle-live",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:hdfilmizleyelim3",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "alternate:hintfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:liderfilmizle",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "alternate:roketdizi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:setfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:sinemacc",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:sinemaizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:webteizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "alternate:yabancidizi",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:anikage",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:anikoto",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:animeav1",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:animesalt",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:animeworld",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:animeytx",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:anizone",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:archive",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:bingebang",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:castle",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:cinecat",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:cinezo",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:dahmermovies",
+        "primary": "head-unsupported",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:desiflix",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:documentaryarea",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:einthusan",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:flixnetwork",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:fourkhdclub",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:fourkhdhub",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:framextv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:fzmovies",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:fztvseries",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:goojara",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:hdhub4u",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:hdplay4u",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:hdrezka",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:hexa",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:kmmovies",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 3,
+        "review": true
+      },
+      {
+        "id": "global:kurage",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:lmscript",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:ls2allanimes",
+        "primary": "head-unsupported",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:moviebox",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 4,
+        "review": true
+      },
+      {
+        "id": "global:movies2watch",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:moviesdrive",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:moviesmod",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:movix",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:multimovies",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:netmirror",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:netmirrors",
+        "primary": "temporary-error",
+        "reachableBackups": 1,
+        "observations": 3,
+        "review": true
+      },
+      {
+        "id": "global:onetwothree",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:opensubtitles",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:playimdb",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:puretoons",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:purstream",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:rarefilmm",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:reanime",
+        "primary": "redirect",
+        "reachableBackups": 2,
+        "observations": 3,
+        "review": true
+      },
+      {
+        "id": "global:thugtv",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 4,
+        "review": true
+      },
+      {
+        "id": "global:toonstream",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:topcartoons",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:uhdmovies",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:vegamovies",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:velarium",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:vidbolt",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:vidcloud",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 2,
+        "review": true
+      },
+      {
+        "id": "global:vidcore",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:vidfast",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:vidlink",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:vidrift",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:vidrock",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:vidspark",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:vidup",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:vixsrc",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:w2mtv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "global:waploaded",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:xpass",
+        "primary": "head-unsupported",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "global:zenkaii",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:aniarsiv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:animecix",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:animeizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:animeler",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:animeprax",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:animetr",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:animexe",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:animom",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:anizium",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:arc018",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:asyaanimeleri",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:asyadizi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:asyadizileriizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:asyafanatikleri",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:asyafilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:asyalog",
+        "primary": "head-unsupported",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:asyamax",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:asyawatch",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:atv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:belgeselx",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:bicaps",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:birasyadizi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:buzfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:canlidizi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:cizgidizinet",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:cizgimax",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:cizgisite",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:cizgivedizi",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:ddizi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:ddizibox",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:ddizimag",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizi75",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizi78",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:diziabi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:diziasia",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:diziasya",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizibaba",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizibak",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizibal",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizibol",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizibox",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:diziboxizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizican",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizicehennemi",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizidad",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizifilmizle",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizifilmnow",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizifon",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizigecesi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizigom",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:diziizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizikorea",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizikutusu",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizilab",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizilife",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizilla",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizimanya",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizimom",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 2,
+        "review": true
+      },
+      {
+        "id": "turkce:dizipal",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 3,
+        "review": true
+      },
+      {
+        "id": "turkce:dizipalhub",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizipalorjinal",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dizipod",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizirella",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizirex",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:diziroll",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizisol",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dizist",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:diziwatch",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:diziyou",
+        "primary": "reachable",
+        "reachableBackups": 1,
+        "observations": 2,
+        "review": false
+      },
+      {
+        "id": "turkce:dmax",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:dramadizilerim",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dramadunyam",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:dramavakti",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:film666",
+        "primary": "head-unsupported",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:filmcibaba",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:filmdozu",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmekseni",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmgecesi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmifullizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmizlech",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:filmizlehell",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmizlehub",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmizlesene4k",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:filmizletv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmizyon",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmkovasi",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:filmmakinesi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 2,
+        "review": false
+      },
+      {
+        "id": "turkce:filmmirasim",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:filmmodu",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 2,
+        "review": true
+      },
+      {
+        "id": "turkce:fullhdfilmbox",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:fullhdfilmizlesene",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:hdfilmcehennemi",
+        "primary": "redirect",
+        "reachableBackups": 2,
+        "observations": 3,
+        "review": true
+      },
+      {
+        "id": "turkce:hdfilmdelisi",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:hdfilmdiziizle",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:hdfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:hdfilmizlebiz",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:hdfilmizlelive",
+        "primary": "temporary-error",
+        "reachableBackups": 2,
+        "observations": 4,
+        "review": true
+      },
+      {
+        "id": "turkce:hdfilmizleyelim",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:hdfilmus",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:hdkore",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:hintfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:inattv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:izle7",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:izlefilm",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:jetfilmizle",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 2,
+        "review": true
+      },
+      {
+        "id": "turkce:jpvid",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:kanald",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:koreanturk",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:kralfilmizle",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:kultfilmler",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:liderfilmizle",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:lovefilm",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:minidiziizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:minikacocuk",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:minikago",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:netfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:nowtv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:onepacetr",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:onlinedizi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:onlinefilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:openanime",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:p720pizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:puhutv",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:rectv",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:roketdizi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:seicode",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:selcukflix",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:setfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:sezonlukdizi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:shortizle",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:showtv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:sinemacx",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:sinemaizle",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:sinemakolik",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:sinematv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:sinemetrik",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:sinewix",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:sinezy",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:siyahfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:sonanime",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:startv",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:streamcore",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:superfilmgeldi",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:superfilmizle",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:tavsiyefilmizle",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:tlctr",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:tranimaci",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:trdiziizle",
+        "primary": "restricted",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:trt1",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:turkanime",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:turkanimetv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:turkceanime",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:turkcecizgi",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:turkcedizi",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:tv2",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:tv8",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:tvdiziler",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:ugurfilm",
+        "primary": "temporary-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:ultrafilmizle",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:venusfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:webdramaturkey",
+        "primary": "missing",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:webfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:weboo",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:webteizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:wfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 2,
+        "review": false
+      },
+      {
+        "id": "turkce:yabancidizi",
+        "primary": "redirect",
+        "reachableBackups": 0,
+        "observations": 2,
+        "review": true
+      },
+      {
+        "id": "turkce:yerlidiziler",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:yesilcamtv",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:youtubedizifilm",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      },
+      {
+        "id": "turkce:zdizi",
+        "primary": "network-error",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": true
+      },
+      {
+        "id": "turkce:zipfilmizle",
+        "primary": "reachable",
+        "reachableBackups": 0,
+        "observations": 1,
+        "review": false
+      }
+    ],
+    "note": "Historical HEAD observations only; HTTP reachability is not playback, independent backup or permission. No URL or source configuration is changed."
+  },
+  "metadata": {
+    "checkedAt": "2026-12-30T20:58:34.663Z",
+    "sourceCount": 6,
+    "entryCount": 279,
+    "repositories": [
+      {
+        "id": "cvnflix",
+        "version": "1.0.17",
+        "license": "GPL-3.0",
+        "count": 24,
+        "refreshStatus": "fresh",
+        "lastGoodAt": "2026-12-30T20:58:34.663Z"
+      },
+      {
+        "id": "bigbull",
+        "version": "2.0.48",
+        "license": "MIT",
+        "count": 167,
+        "refreshStatus": "fresh",
+        "lastGoodAt": "2026-12-30T20:58:34.663Z"
+      },
+      {
+        "id": "tr-hd",
+        "version": "2.0.13",
+        "license": "MIT",
+        "count": 7,
+        "refreshStatus": "fresh",
+        "lastGoodAt": "2026-12-30T20:58:34.663Z"
+      },
+      {
+        "id": "izlelan",
+        "version": "1.14.678",
+        "license": "unverified",
+        "count": 50,
+        "refreshStatus": "fresh",
+        "lastGoodAt": "2026-12-30T20:58:34.663Z"
+      },
+      {
+        "id": "mhr",
+        "version": "1.34.0",
+        "license": "GPL-3.0",
+        "count": 13,
+        "refreshStatus": "fresh",
+        "lastGoodAt": "2026-12-30T20:58:34.663Z"
+      },
+      {
+        "id": "re-cox",
+        "version": "1.4.2",
+        "license": "GPL-3.0",
+        "count": 18,
+        "refreshStatus": "fresh",
+        "lastGoodAt": "2026-12-30T20:58:34.663Z"
+      }
+    ]
+  },
+  "note": "Only manifest metadata may be refreshed. No provider code, media, source URL replacement or playback is requested."
+}
