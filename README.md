@@ -1,6 +1,6 @@
 # Vadi — Nuvio eklentisi
 
-Nuvio için film ve dizi kaynakları. İki sağlayıcı içerir:
+Nuvio için film ve dizi kaynakları. İki ana sağlayıcı ve 25 isteğe bağlı alternatif kaynak içerir:
 
 - **Türkçe Kaynaklar** — Türkçe dublaj/altyazılı film ve diziler, yerli diziler
   (ATV, Show TV, Kanal D, puhutv, TRT1, TV8, Star TV, NOW, DMAX, TLC, TV2, Kanal 7 ve Minika'daki ücretsiz bölümler dahil;
@@ -78,7 +78,10 @@ Global alan adları `providers/global.js` içindeki `DEFAULT_CONFIG`'te durur.
    https://raw.githubusercontent.com/SamulVanunu/vadi/master/manifest.json
    ```
 
-3. Listede çıkan iki sağlayıcıyı aç; bir film ya da dizi seçince akışlar gelir.
+3. Ana iki sağlayıcıyı aç; bir film ya da dizi seçince akışlar gelir.
+4. v0.37.0 ile eklenen 25 **(Alternatif)** sağlayıcı varsayılan olarak kapalıdır. İhtiyacın olanları ayrı ayrı açabilirsin. Mevcut kaynaklarla örtüşebilirler; canlı çalışırlık ve yayın izinleri doğrulanmamıştır.
+
+Alternatif sağlayıcıların kaynak kodu ve derleme/test komutları: [`nuvio-tr/`](nuvio-tr/README.md).
 
 ## Vadi Katalog (Canlı TV, kanal dizileri, yabancı film ve diziler)
 
