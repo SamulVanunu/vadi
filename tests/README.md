@@ -75,3 +75,7 @@ Yeni varsayılan açık sağlayıcı, TMDB 160 için doğrulanmış WebM döndü
 ## Kaynak yenileme
 
 `node tests/link-health.mjs`: 30 yerel kontrol; HTTP sınıflandırması, eski gözlem, URL'siz rapor, yinelenen kayıt reddi ve son başarılı metadata snapshot'ının geçici ağ hatasında korunması. 30 Aralık 2026 yerel gerçek manifest metadata yenilemesi: 6/6 başarılı, 279 kayıt. Tarihli önceki HEAD raporunda 289 gözlem, 266 benzersiz adres, 262 kaynak, 112 inceleme gerektiren birincil gözlem; bunlardan 4'ünde geçmişte erişilebilir yedek görülmüş. Medya dosyası veya sağlayıcı betiği çalıştırılmadı.
+
+## 31 Aralık 2026 TSİ: güncel ana sayfa tekrar denetimi
+
+`python3 tests/homepage-recheck.py`: 5 test başarılı; HTTPS kök adres filtresi, özel IP reddi, HEAD sınıflandırması, tekrar ayıklama ve yönetilen ağ proxy'si HEAD garantisi. 112 kaynak, 123 benzersiz uygun ana sayfa, 136 kayıt. Saat 00:06 TSİ yönetilen ağ proxy'sinden sonuç: 1 erişilebilir, 39 yönlendirme, 25 erişim reddi, 24 ağ hatası, 11 geçici hata, 6 HTTP 404, 3 HEAD desteklenmiyor ve 3 kök adres olmadığı için atlandı. DMAX/TLC resmi adresleri yayın yerine kurumsal bilgi sayfasına yönleniyor. Sonuçlar `homepage-recheck-2026-12-31.json`: medya, kaynak betiği veya yayın oynatma testi değil; hiçbir yeni yayın adresi etkinleştirilmedi.
