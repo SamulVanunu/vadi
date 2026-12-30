@@ -7,6 +7,32 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
+## Doğrulanmış alan adı güncelleyici
+
+`node scripts/update-domains.js` önizleme, `node scripts/update-domains.js --apply` kontrollü değişiklik, `node --test tests/update-domains.test.cjs` test. GitHub Actions her 6 saatte bir ve elle çalıştırılabilir.
+
+`sources/domain-migrations.json` dosyası başlangıçta boştur. Bir geçiş kaydı yalnız aynı kaynak olduğu doğrulanmış eski/yeni HTTPS originleri, sağlayıcıya ait kanıt, medya olmayan kontrol yolu ve tam dosya/match sayılarıyla onaylanabilir. Örnek yapı (örnek adresler için gerçek ağ çağrısı yapılmaz):
+
+```json
+{
+  "schema": 1,
+  "migrations": [
+    {
+      "id": "verified-provider",
+      "from": "https://old.example.com",
+      "to": "https://new.example.com",
+      "approved": true,
+      "identityVerified": true,
+      "evidence": "https://example.com/announcement",
+      "healthPath": "/",
+      "files": [{"path": "providers/example.js", "count": 1}]
+    }
+  ]
+}
+```
+
+Yalnız `domains`, `base` ve `BASE_URL` alanlarındaki kesin origin eşleşmeleri değişir. Yerel yapılandırma ve alternatif kaynak dosyaları da taranır; eşleşme adedi veya dosya listesi farklıysa hiçbir değişiklik yapılmaz. Eski adres HTTP 200 dönüyorsa korunur; hata/timeout/403/429/5xx, onaysız yönlendirme, özel DNS adresi veya başarısız hedef varsa atlanır. Yalnız kayıtlı aynı sağlayıcının hedef adresi HEAD ile kontrol edilir. Otomatik numaralı domain taraması, medya indirme ve engel aşma yoktur. HTTP 200 yayın çalışırlığı değildir. Gerçek dosya farkı oluşursa sözdizimi, Git diff ve mevcut test kapısı sonrasında normal Git push yapılır; korumalı dal kuralları aşılmaz.
+
 ## Kaynak yenileme ve eski bağlantı denetimi
 
 `node tools/link-health.mjs`: son kayıtlı HEAD denetimini kaynak bazında sınıflandırır. 200, yönlendirme, erişim reddi, 404/410, zaman aşımı ve geçici sunucu hataları ayrı tutulur. Eski sonuçlar yeni ölçüm gibi gösterilmez, URL'ler rapora girmez. Yedeğin önceki HEAD başarısı oynatma veya kullanım onayı değildir.
