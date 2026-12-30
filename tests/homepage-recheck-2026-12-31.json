@@ -1,0 +1,987 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-30T21:06:16.079118+00:00",
+  "method": "HTTPS homepage HEAD; no redirects, bodies, provider code or media",
+  "sourceCount": 112,
+  "distinctHomepages": 123,
+  "recordCount": 136,
+  "primaryStatusCounts": {
+    "redirect": 39,
+    "restricted": 25,
+    "network-error": 24,
+    "temporary-error": 11,
+    "missing": 6,
+    "reachable": 1,
+    "head-unsupported": 3,
+    "skipped-not-https-homepage": 3
+  },
+  "previouslyFlaggedNowReachable": 1,
+  "records": [
+    {
+      "source": "turkce:hdfilmcehennemi",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:hdfilmcehennemi",
+      "order": 1,
+      "previousStatus": "reachable",
+      "http": 200,
+      "status": "reachable"
+    },
+    {
+      "source": "turkce:hdfilmcehennemi",
+      "order": 2,
+      "previousStatus": "reachable",
+      "http": 200,
+      "status": "reachable"
+    },
+    {
+      "source": "turkce:hdfilmdelisi",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:filmmodu",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:filmmodu",
+      "order": 1,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:ddizibox",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:dizifilmizle",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:puhutv",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:yabancidizi",
+      "order": 0,
+      "previousStatus": "redirect",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:yabancidizi",
+      "order": 1,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:dizibal",
+      "order": 0,
+      "previousStatus": "network-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:liderfilmizle",
+      "order": 0,
+      "previousStatus": "restricted",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:hdfilmdiziizle",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:sinemaizle",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:hdfilmizlelive",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "turkce:hdfilmizlelive",
+      "order": 1,
+      "previousStatus": "reachable",
+      "http": 200,
+      "status": "reachable"
+    },
+    {
+      "source": "turkce:hdfilmizlelive",
+      "order": 2,
+      "previousStatus": "reachable",
+      "http": 200,
+      "status": "reachable"
+    },
+    {
+      "source": "turkce:hdfilmizlelive",
+      "order": 3,
+      "previousStatus": "redirect",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:hdfilmizleyelim",
+      "order": 0,
+      "previousStatus": "network-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:ddizimag",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:dizibaba",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:dizibol",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:dizicehennemi",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:dizimom",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:dizimom",
+      "order": 1,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:dizibox",
+      "order": 0,
+      "previousStatus": "restricted",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:dizilla",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:fullhdfilmizlesene",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:jetfilmizle",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:jetfilmizle",
+      "order": 1,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:sinezy",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:bicaps",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:filmkovasi",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 500,
+      "status": "temporary-error"
+    },
+    {
+      "source": "turkce:kralfilmizle",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:filmcibaba",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:dizican",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:trdiziizle",
+      "order": 0,
+      "previousStatus": "restricted",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:zdizi",
+      "order": 0,
+      "previousStatus": "network-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:dizilife",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:webdramaturkey",
+      "order": 0,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "turkce:dizipal",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:dizipal",
+      "order": 1,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:dizipal",
+      "order": 2,
+      "previousStatus": "redirect",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:tvdiziler",
+      "order": 0,
+      "previousStatus": "network-error",
+      "http": 200,
+      "status": "reachable"
+    },
+    {
+      "source": "turkce:ultrafilmizle",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:startv",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:dmax",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:tlctr",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:cizgimax",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:cizgisite",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:sinemetrik",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:filmizlech",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:hdkore",
+      "order": 0,
+      "previousStatus": "network-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:diziasia",
+      "order": 0,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "turkce:shortizle",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:turkcedizi",
+      "order": 0,
+      "previousStatus": "network-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:rectv",
+      "order": 0,
+      "previousStatus": "network-error",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:dizi75",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:streamcore",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:animom",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:dizi78",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:sinewix",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 302,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:film666",
+      "order": 0,
+      "previousStatus": "head-unsupported",
+      "http": 405,
+      "status": "head-unsupported"
+    },
+    {
+      "source": "turkce:superfilmizle",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:tavsiyefilmizle",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:cizgivedizi",
+      "order": 0,
+      "previousStatus": "redirect",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:superfilmgeldi",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:ugurfilm",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "turkce:animeprax",
+      "order": 0,
+      "previousStatus": "network-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:dizipalhub",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:asyalog",
+      "order": 0,
+      "previousStatus": "head-unsupported",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "turkce:cizgidizinet",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:dizipalorjinal",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "turkce:diziasya",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "turkce:filmizlesene4k",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:vixsrc",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "global:hdhub4u",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 302,
+      "status": "redirect"
+    },
+    {
+      "source": "global:fourkhdhub",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 302,
+      "status": "redirect"
+    },
+    {
+      "source": "global:moviesdrive",
+      "order": 0,
+      "previousStatus": "redirect",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:vegamovies",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "global:moviesmod",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "global:uhdmovies",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 302,
+      "status": "redirect"
+    },
+    {
+      "source": "global:multimovies",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:hdplay4u",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "global:einthusan",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 302,
+      "status": "redirect"
+    },
+    {
+      "source": "global:kmmovies",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "global:kmmovies",
+      "order": 1,
+      "previousStatus": "redirect",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:kmmovies",
+      "order": 2,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "global:animesalt",
+      "order": 0,
+      "previousStatus": "redirect",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:ls2allanimes",
+      "order": 0,
+      "previousStatus": "head-unsupported",
+      "http": 405,
+      "status": "head-unsupported"
+    },
+    {
+      "source": "global:castle",
+      "order": 0,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "global:moviebox",
+      "order": 0,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "global:moviebox",
+      "order": 1,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "global:moviebox",
+      "order": 2,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "global:moviebox",
+      "order": 3,
+      "previousStatus": "missing",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:dahmermovies",
+      "order": 0,
+      "previousStatus": "head-unsupported",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:vidcore",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "global:hexa",
+      "order": 0,
+      "previousStatus": "missing",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:xpass",
+      "order": 0,
+      "previousStatus": "head-unsupported",
+      "http": 405,
+      "status": "head-unsupported"
+    },
+    {
+      "source": "global:velarium",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 308,
+      "status": "redirect"
+    },
+    {
+      "source": "global:cinecat",
+      "order": 0,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "global:flixnetwork",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "global:vidcloud",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "global:vidcloud",
+      "order": 1,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "global:netmirror",
+      "order": 0,
+      "previousStatus": "restricted",
+      "status": "skipped-not-https-homepage",
+      "http": null
+    },
+    {
+      "source": "global:hdrezka",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "global:reanime",
+      "order": 0,
+      "previousStatus": "redirect",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:reanime",
+      "order": 1,
+      "previousStatus": "reachable",
+      "http": 200,
+      "status": "reachable"
+    },
+    {
+      "source": "global:reanime",
+      "order": 2,
+      "previousStatus": "reachable",
+      "http": 200,
+      "status": "reachable"
+    },
+    {
+      "source": "global:anizone",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:animeworld",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:anikoto",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:vidbolt",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "global:cinezo",
+      "order": 0,
+      "previousStatus": "restricted",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:vidspark",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:thugtv",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "status": "skipped-not-https-homepage",
+      "http": null
+    },
+    {
+      "source": "global:thugtv",
+      "order": 1,
+      "previousStatus": "network-error",
+      "status": "skipped-not-https-homepage",
+      "http": null
+    },
+    {
+      "source": "global:thugtv",
+      "order": 2,
+      "previousStatus": "network-error",
+      "status": "skipped-not-https-homepage",
+      "http": null
+    },
+    {
+      "source": "global:thugtv",
+      "order": 3,
+      "previousStatus": "network-error",
+      "status": "skipped-not-https-homepage",
+      "http": null
+    },
+    {
+      "source": "global:vidrift",
+      "order": 0,
+      "previousStatus": "missing",
+      "http": 404,
+      "status": "missing"
+    },
+    {
+      "source": "global:netmirrors",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:netmirrors",
+      "order": 1,
+      "previousStatus": "temporary-error",
+      "http": 503,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:netmirrors",
+      "order": 2,
+      "previousStatus": "reachable",
+      "http": 200,
+      "status": "reachable"
+    },
+    {
+      "source": "global:movix",
+      "order": 0,
+      "previousStatus": "missing",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "global:fztvseries",
+      "order": 0,
+      "previousStatus": "temporary-error",
+      "http": 500,
+      "status": "temporary-error"
+    },
+    {
+      "source": "global:waploaded",
+      "order": 0,
+      "previousStatus": "network-error",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "global:purstream",
+      "order": 0,
+      "previousStatus": "missing",
+      "status": "skipped-not-https-homepage",
+      "http": null
+    },
+    {
+      "source": "alternate:ddizibox",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "alternate:dizibal",
+      "order": 0,
+      "previousStatus": "network-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "alternate:dizifilmizle",
+      "order": 0,
+      "previousStatus": "redirect",
+      "http": 301,
+      "status": "redirect"
+    },
+    {
+      "source": "alternate:dizitime",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "alternate:hdfilmdiziizle",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    },
+    {
+      "source": "alternate:hdfilmizleyelim3",
+      "order": 0,
+      "previousStatus": "network-error",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "alternate:liderfilmizle",
+      "order": 0,
+      "previousStatus": "restricted",
+      "status": "network-error",
+      "http": null
+    },
+    {
+      "source": "alternate:yabancidizi",
+      "order": 0,
+      "previousStatus": "restricted",
+      "http": 403,
+      "status": "restricted"
+    }
+  ],
+  "note": "Homepage reachability only. No access bypass, playback tests, source URL changes, or backup activation.",
+  "transport": "managed-network-proxy",
+  "officialRedirectNotes": [
+    {
+      "source": "turkce:dmax",
+      "http": 301,
+      "assessment": "Official homepage redirects to broadcaster corporate information, not an equivalent video source."
+    },
+    {
+      "source": "turkce:tlctr",
+      "http": 301,
+      "assessment": "Official homepage redirects to broadcaster corporate information, not an equivalent video source."
+    }
+  ]
+}

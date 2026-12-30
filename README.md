@@ -13,7 +13,9 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
 
 `node tools/link-health.mjs --refresh`: yalnızca kayıtlı altı dış deponun manifest metadata bilgisini yeniler. Başarılı son snapshot `.vadi-cache/manifest-health.json` dosyasında korunur; bir sonraki ağ hatasında o son iyi snapshot kullanılır ve eski olarak işaretlenir. `--output rapor.json` ile rapor dosyasına yazılabilir.
 
-GitHub Actions her gün ve elle çalıştırılabilir; son iyi snapshot önbelleğe, URL'siz rapor iş çıktısına kaydedilir. Sağlayıcı kodu çalıştırılmaz, medya indirilmez, yeni alan adı aranmaz ve kaynaklar otomatik etkinleştirilmez. Bozuk yayın adresi ancak doğrulanmış yeni adres sağlandığında değiştirilir.
+`python3 tools/homepage-recheck.py --output homepage-recheck.json`: önceki rapordaki incelemeye alınmış 112 kaynağın mevcut HTTPS ana sayfalarını HEAD ile tekrar kontrol eder. Yalnız kök adresleri, normal TLS sertifika kontrolü ve doğrudan ağda herkese açık sabitlenmiş DNS adresleri; yönlendirme takibi yok. Kısıtlı ağda erişilebilirliği kanıtlanmayan adresler ağ hatası olarak kalır. Medya adresleri, özel IP'ler ve kimlik bilgileri test edilmez.
+
+GitHub Actions her gün ve elle çalıştırılabilir; son iyi snapshot önbelleğe, URL'siz metadata ve yeni ana sayfa raporları iş çıktısına kaydedilir. Sağlayıcı kodu çalıştırılmaz, medya indirilmez, yeni alan adı aranmaz ve kaynaklar otomatik etkinleştirilmez. Bozuk yayın adresi ancak doğrulanmış yeni adres sağlandığında değiştirilir.
 
 ## v0.44.1 — depo kilidi düzeltmesi
 

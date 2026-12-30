@@ -1,2 +1,4 @@
 .vadi-cache/
 source-health.json
+homepage-recheck.json
+__pycache__/
