@@ -7,6 +7,10 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
+## v0.39.0 — dayanıklılık ve tam envanter
+
+29 sağlayıcı ve 236 ana adaptör korunur. 25 alternatifin ortak motoruna metadata yedekleri, mevcut alan adı yedekleri ve sınırlı çalışma zamanı uyumluluğu eklendi. Ana kolektörler zaman sınırında mevcut sonuçları döndürür; geciken kaynak diğerlerini durdurmaz. 914 yerel kontrol ve 266 benzersiz ana/yedek adres denetimi: [rapor](tests/README.md). Gerçek oynatma doğrulanmadı.
+
 ## v0.38.0 — denetim ve açık arşivler
 
 Wikimedia Commons ve Library of Congress deneysel olarak eklendi. Varsayılan kapalı; açık hak beyanı ve film eşleşmesi olmayan kayıtlar dönmez. 559 yerel kontrol ve 243 benzersiz birincil adresin HEAD denetim sonuçları [test raporunda](tests/README.md). Gerçek oynatma doğrulanmadı.

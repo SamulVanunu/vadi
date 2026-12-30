@@ -471,18 +471,43 @@ function candidates(config, sourceId) {
 
 // ---- toplama ----
 
+// If the runtime supplies timers, keep the outer scrape deadline even when a
+// metadata/subtitle request hangs. Otherwise the host controls the timeout.
+async function beforeDeadline(promise, deadline, fallback) {
+  if (!deadline || typeof setTimeout !== 'function' || typeof clearTimeout !== 'function') return promise;
+  var timer;
+  try {
+    return await Promise.race([Promise.resolve(promise), new Promise(function (resolve) {
+      timer = setTimeout(function () { resolve(fallback); }, Math.max(0, deadline - Date.now()));
+    })]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 async function collect(adapters, deadline) {
   var list = [];
   if (!deadline || Date.now() < deadline) {
-    var settled = await Promise.allSettled(adapters.map(function (a) { return a.run(); }));
-    settled.forEach(function (r, i) {
-      if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-        list = list.concat(r.value);
-      } else if (r.status === 'rejected') {
-        console.log('[global] ' + (adapters[i].id || 'adaptör') + ' hatası: ' +
-          (r.reason && r.reason.message ? r.reason.message : r.reason));
-      }
+    var jobs = adapters.map(function (a) {
+      return Promise.resolve().then(function () { return a.run(); }).then(function (v) {
+        if (Array.isArray(v)) list = list.concat(v);
+      }, function (e) {
+        console.log('[Vadi] ' + (a.id || 'adaptör') + ' hatası: ' + (e && e.message ? e.message : e));
+      });
     });
+    var all = Promise.all(jobs);
+    if (deadline && typeof setTimeout === 'function' && typeof clearTimeout === 'function') {
+      var timer;
+      try {
+        await Promise.race([all, new Promise(function (resolve) {
+          timer = setTimeout(resolve, Math.max(0, deadline - Date.now()));
+        })]);
+      } finally {
+        if (timer !== undefined) clearTimeout(timer);
+      }
+    } else {
+      await all;
+    }
   }
   var seen = new Set();
   var out = [];
@@ -817,7 +842,7 @@ async function getStreams(tmdbId, mediaType, season, episode, deps) {
   }).catch(function () { return []; });
 
   var streams = await collect(runnable, ctx.deadline);
-  var subs = await subsPromise;
+  var subs = await beforeDeadline(subsPromise, ctx.deadline, []);
   return attachSubtitles(streams, subs);
 }
 

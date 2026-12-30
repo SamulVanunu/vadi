@@ -27,3 +27,14 @@ Tekrar çalıştırmak için: `python3 tests/http-audit.py tests/http-audit-yeni
 - Nuvio cihaz testi, gerçek video reproduksiyonu, tüm yayınların hakları ve alternatif alan adları doğrulanmadı.
 
 Açık arşiv kaynakları deneysel ve varsayılan kapalıdır. Sadece doğrulanabilir hak ve eşleşme bilgisi olan MP4/WebM sonuçları üretilir.
+
+## v0.39.0 — dayanıklılık
+```sh
+node tests/reliability.js
+```
+Toplam 914 yürütülen yerel kontrol (559 önceki + 355 yeni; tamamı başarılı).
+Yeni kontroller: 29 sağlayıcının tarayıcı globals olmadan yüklenmesi; 25 alternatifin engelli/boş ağda güvenli sonuç vermesi; 2 ana kolektörün hatalı ve geciken adaptörlerden bağımsız dönmesi; mevcut alan adlarının ve sağlayıcı kimliklerinin korunması; TMDB v4/Wikidata ve mevcut yedek adres geçişi.
+
+Tüm 289 kayıt, 266 benzersiz ana/yedek HTTPS adresi: 142 HTTP 200, 47 yönlendirme, 13 zaman aşımı, 64 diğer HTTP sonuçları. Önceki rapordaki yanıtlar birleştirildi; ilk geçişte zaman aşımı olanlar ve eksik yedekler tekrar kontrol edildi. Ayrıntı: `http-audit-all-2026-12-30.json`.
+Hiçbir kaynak kaydı silinmedi; otomatik etkinlik tercihleri değişmedi.
+Bu testler gerçek Nuvio/QuickJS cihazı veya tüm yayınların oynatılması yerine Node VM benzetimi ve HTTP metadata denetimi kullanır.

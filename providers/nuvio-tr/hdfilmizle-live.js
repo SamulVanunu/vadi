@@ -1,6 +1,6 @@
 const __core = (() => {
   const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
-  const TMDB_KEY = typeof TMDB_API_KEY !== "undefined" && TMDB_API_KEY ? String(TMDB_API_KEY) : "";
+  const tmdbKey = () => typeof TMDB_API_KEY !== "undefined" && TMDB_API_KEY ? String(TMDB_API_KEY) : "";
   const HEADERS = { "User-Agent": UA, "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8", Accept: "text/html,*/*" };
   const EMBED = /(sibnet|vidmoly|dood|ds2play|mp4upload|ok\.ru|mail\.ru|pixeldrain|filemoon|streamtape|rapidvid|vudeo|mixdrop|sendvid|abstream|hls|m3u8|\.mp4)/i;
 
@@ -27,19 +27,23 @@ const __core = (() => {
   }
 
   async function tmdbApi(id, kind) {
-    const r = await req(`https://api.themoviedb.org/3/${kind}/${id}?api_key=${TMDB_KEY}&language=tr-TR`);
-    if (!r.text) return null;
-    try {
-      const j = JSON.parse(r.text);
-      const title = j.title || j.name;
-      if (!title) return null;
-      return { title, year: (j.release_date || j.first_air_date || "").slice(0, 4) };
-    } catch { return null; }
+    const key = tmdbKey();
+    if (!key) return null;
+    const endpoint = `https://api.themoviedb.org/3/${kind}/${id}?language=tr-TR`;
+    for (const [url, headers] of [[endpoint + "&api_key=" + encodeURIComponent(key), {}], [endpoint, {Authorization: "Bearer " + key}]]) {
+      const r = await req(url, headers, 7000);
+      try {
+        const j = JSON.parse(r.text);
+        const title = j.title || j.name;
+        if (title) return { title, year: (j.release_date || j.first_air_date || "").slice(0, 4) };
+      } catch {}
+    }
+    return null;
   }
 
   async function tmdbPage(id, kind) {
     const r = await req(`https://www.themoviedb.org/${kind}/${id}`, { Referer: "https://www.themoviedb.org/" });
-    if (!r.text) return null;
+    if (!r.text || blocked(r.text)) return null;
     const og = r.text.match(/property=["']og:title["'][^>]*content=["']([^"']+)["']/i)
             || r.text.match(/content=["']([^"']+)["'][^>]*property=["']og:title["']/i);
     const h1 = r.text.match(/<h1[^>]*>([\s\S]{0,300}?)<\/h1>/i);
@@ -56,31 +60,48 @@ const __core = (() => {
 
   async function tmdb(id, type) {
     const kind = type === "movie" ? "movie" : "tv";
-    if (TMDB_KEY) {
-      const api = await tmdbApi(id, kind);
-      if (api) return api;
-    }
+    if (!/^\d{1,12}$/.test(String(id))) return null;
+    const api = await tmdbApi(id, kind);
+    if (api) return api;
+    const property = kind === "movie" ? "P4947" : "P4983";
+    const sparql = 'SELECT ?tr ?en ?year WHERE { ?item wdt:'+property+' '+JSON.stringify(String(id))+' . OPTIONAL { ?item rdfs:label ?tr FILTER(LANG(?tr)="tr") } OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en)="en") } OPTIONAL { ?item wdt:P577 ?year } } LIMIT 4';
+    const r = await req("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(sparql), {"User-Agent":"VadiNuvioMetadata/0.39 (TMDB metadata client)", Accept:"application/json"}, 7000);
+    try {
+      const rows = JSON.parse(r.text).results.bindings;
+      for (const row of rows) {
+        const title = (row.tr && row.tr.value) || (row.en && row.en.value);
+        if (title) return {title, year: String((row.year && row.year.value)||"").slice(0,4)};
+      }
+    } catch {}
     return await tmdbPage(id, kind);
   }
 
+  function blocked(html) {
+    return /Just a moment|cf-browser|challenges\.cloudflare|Attention Required|Enable JavaScript and cookies/i.test(String(html||"").slice(0,4000));
+  }
+
+  // QuickJS hosts do not necessarily expose the browser URL constructor.
+  const origin = u => (String(u||"").match(/^https?:\/\/[^/?#]+/i)||[])[0] || "";
+  const sameOrigin = (u, base) => origin(u) && origin(u).toLowerCase() === origin(base).toLowerCase();
   function anchors(html, base) {
     const out = new Set();
     const re = /href\s*=\s*["']([^"'#]+)["']/gi;
     let m;
     while ((m = re.exec(html))) {
-      let u = m[1];
+      let u = unent(m[1]);
       if (u.startsWith("//")) u = "https:" + u;
-      else if (u.startsWith("/")) u = base + u;
-      if (!u.startsWith(base)) continue;
+      else if (u.startsWith("/")) u = origin(base) + u;
+      if (!sameOrigin(u, base)) continue;
       if (/\.(css|js|png|jpe?g|webp|svg|ico|xml|json)$/i.test(u)) continue;
-      if (/^\/(kategori|etiket|category|tag|page|iletisim|hakkimizda|dmca|gizlilik)/i.test(new URL(u).pathname)) continue;
+      if (/^\/(kategori|etiket|category|tag|page|iletisim|hakkimizda|dmca|gizlilik)/i.test(u.slice(origin(u).length).split(/[?#]/)[0])) continue;
       out.add(u.split("#")[0]);
     }
     return [...out];
   }
 
   function score(url, title, year) {
-    const slug = norm(decodeURIComponent(url.split("/").filter(Boolean).pop() || ""));
+    const raw = url.split(/[?#]/)[0].split("/").filter(Boolean).pop() || "";
+    let slug; try { slug = norm(decodeURIComponent(raw)); } catch { slug = norm(raw); }
     const want = tokens(title);
     if (!want.length) return 0;
     let hit = 0;
@@ -95,6 +116,7 @@ const __core = (() => {
     const seeds = [searchUrl(site.search), ...(site.altSearch ? [].concat(site.altSearch).map(searchUrl) : [])];
     for (const seed of [...new Set(seeds)]) {
       const r = await req(seed, { Referer: site.base });
+      if (r.status >= 400 || !r.status || blocked(r.text)) continue;
       let best = null, bestScore = 0.55;
       for (const u of anchors(r.text, site.base)) {
         const s = score(u, title, year);
@@ -187,6 +209,20 @@ const __core = (() => {
       if (!site.types.includes(mediaType)) return [];
       const meta = await tmdb(tmdbId, mediaType);
       if (!meta) return [];
+      // Only existing explicitly configured addresses are tried. No discovery or bypass.
+      const bases = [...new Set([site.base, ...(site.backups || [])])];
+      for (const base of bases) {
+        const search = typeof site.search === "string" && sameOrigin(site.search, site.base) ? origin(base) + site.search.slice(origin(site.base).length) : site.search;
+        const active = {...site, base, search};
+        const streams = await fromSite(active, meta, mediaType, season, episode);
+        if (streams.length) return streams;
+      }
+      return [];
+    } catch { return []; }
+  }
+
+  async function fromSite(site, meta, mediaType, season, episode) {
+    try {
       const detail = await findDetail(site, meta.title, meta.year);
       if (!detail) return [];
 
@@ -206,7 +242,7 @@ const __core = (() => {
 
       await Promise.all(found.map(async ([u, q]) => {
         const direct = await resolve(u);
-        if (!direct) return;
+        if (!direct || !/^https?:\/\//i.test(direct)) return;
         out.push({
           name: site.name,
           title: site.name + (q ? " - " + q : ""),
@@ -221,7 +257,8 @@ const __core = (() => {
       }));
 
       const rank = { "2160p": 0, "1080p": 1, "720p": 2, "480p": 3, "360p": 4, auto: 5 };
-      return out.sort((a, b) => (rank[a.quality] ?? 5) - (rank[b.quality] ?? 5));
+      const seen = new Set();
+      return out.filter(s=>!seen.has(s.url)&&seen.add(s.url)).sort((a, b) => (rank[a.quality] ?? 5) - (rank[b.quality] ?? 5));
     } catch { return []; }
   }
 
@@ -235,7 +272,12 @@ const SITE = {
   "types": [
     "movie"
   ],
-  "search": "https://www.hdfilmizle.live/?s="
+  "search": "https://www.hdfilmizle.live/?s=",
+  "backups": [
+    "https://www.hdfilmizle.ink",
+    "https://www.hdfilmizle.to",
+    "https://www.hdfilmizle.vip"
+  ]
 };
 async function getStreams(tmdbId, mediaType, season, episode) {
   return __core.getStreams(SITE, tmdbId, mediaType, season, episode);

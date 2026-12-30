@@ -18,3 +18,8 @@ Depo kökünden `node nuvio-tr/build.js` çalıştırın. Bu komut
 Ana manifestteki alternatif kayıtları bu liste ile eşleştirin.
 
 Her sitenin yapılandırması `src/sites/`, ortak motor `src/core.js` altındadır.
+
+## v1.1.0
+- Geçici TMDB hatası veya API anahtarı yokluğunda Wikidata ve TMDB sayfası yedekleri.
+- Mevcut Vadi config'inde tanımlı yedek alan adları, ana adres başarısızken sırayla denenir.
+- Tarayıcı URL API'sine bağımlılık kaldırıldı. Aynı origin denetimi, bozuk URL ve tekrar eden sonuç koruması eklendi.

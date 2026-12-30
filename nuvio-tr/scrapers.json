@@ -3,7 +3,7 @@
     "id": "nuvio-tr-ddizibox",
     "name": "DDiziBox (Alternatif)",
     "description": "DDiziBox — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -24,7 +24,7 @@
     "id": "nuvio-tr-dizibak",
     "name": "DiziBak (Alternatif)",
     "description": "DiziBak — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -45,7 +45,7 @@
     "id": "nuvio-tr-dizibal",
     "name": "DiziBal (Alternatif)",
     "description": "DiziBal — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -66,7 +66,7 @@
     "id": "nuvio-tr-dizifilmizle",
     "name": "DiziFilmIzle (Alternatif)",
     "description": "DiziFilmIzle — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie",
@@ -88,7 +88,7 @@
     "id": "nuvio-tr-dizifilmnow",
     "name": "DiziFilmNow (Alternatif)",
     "description": "DiziFilmNow — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -109,7 +109,7 @@
     "id": "nuvio-tr-dizimanya",
     "name": "DiziManya (Alternatif)",
     "description": "DiziManya — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -130,7 +130,7 @@
     "id": "nuvio-tr-dizipod",
     "name": "DiziPod (Alternatif)",
     "description": "DiziPod — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -151,7 +151,7 @@
     "id": "nuvio-tr-dizirex",
     "name": "DiziRex (Alternatif)",
     "description": "DiziRex — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -172,7 +172,7 @@
     "id": "nuvio-tr-dizitime",
     "name": "DiziTime (Alternatif)",
     "description": "DiziTime — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -193,7 +193,7 @@
     "id": "nuvio-tr-diziyou",
     "name": "DiziYou (Alternatif)",
     "description": "DiziYou — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
@@ -214,7 +214,7 @@
     "id": "nuvio-tr-filmizletv",
     "name": "FilmIzleTV (Alternatif)",
     "description": "FilmIzleTV — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -235,7 +235,7 @@
     "id": "nuvio-tr-filmizyon",
     "name": "Filmizyon (Alternatif)",
     "description": "Filmizyon — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -256,7 +256,7 @@
     "id": "nuvio-tr-hdfilmcehennemi",
     "name": "HDFilmCehennemi (Alternatif)",
     "description": "HDFilmCehennemi — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -277,7 +277,7 @@
     "id": "nuvio-tr-hdfilmdiziizle",
     "name": "HDFilmDiziIzle (Alternatif)",
     "description": "HDFilmDiziIzle — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -298,7 +298,7 @@
     "id": "nuvio-tr-hdfilmizle-live",
     "name": "HDFilmizle Live (Alternatif)",
     "description": "HDFilmizle Live — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -319,7 +319,7 @@
     "id": "nuvio-tr-hdfilmizle",
     "name": "HDFilmizle (Alternatif)",
     "description": "HDFilmizle — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -340,7 +340,7 @@
     "id": "nuvio-tr-hdfilmizleyelim3",
     "name": "HDFilmIzleyelim (Alternatif)",
     "description": "HDFilmIzleyelim — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -361,7 +361,7 @@
     "id": "nuvio-tr-hintfilmizle",
     "name": "HintFilmIzle (Alternatif)",
     "description": "HintFilmIzle — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -382,7 +382,7 @@
     "id": "nuvio-tr-liderfilmizle",
     "name": "LiderFilmizle (Alternatif)",
     "description": "LiderFilmizle — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -403,7 +403,7 @@
     "id": "nuvio-tr-roketdizi",
     "name": "RoketDizi (Alternatif)",
     "description": "RoketDizi — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie",
@@ -425,7 +425,7 @@
     "id": "nuvio-tr-setfilmizle",
     "name": "SetFilmizle (Alternatif)",
     "description": "SetFilmizle — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie",
@@ -447,7 +447,7 @@
     "id": "nuvio-tr-sinemacc",
     "name": "SinemaCC (Alternatif)",
     "description": "SinemaCC — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -468,7 +468,7 @@
     "id": "nuvio-tr-sinemaizle",
     "name": "SinemaIzle (Alternatif)",
     "description": "SinemaIzle — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie"
@@ -489,7 +489,7 @@
     "id": "nuvio-tr-webteizle",
     "name": "WebteIzle (Alternatif)",
     "description": "WebteIzle — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "movie",
@@ -511,7 +511,7 @@
     "id": "nuvio-tr-yabancidizi",
     "name": "YabanciDizi (Alternatif)",
     "description": "YabanciDizi — Türkçe film ve dizi kaynağı (alternatif)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "SamulVanunu",
     "supportedTypes": [
       "tv"
