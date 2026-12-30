@@ -7,6 +7,10 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
+## v0.44.0 — film kimliği yedek çözümleme
+
+TMDB/SPARQL hatalarında Wikidata varlık API'si üzerinden kesin kimlik doğrulaması ve P1476 başlık yedeği; JWT anahtarı Bearer başlığında kalır. [Canlı metadata testi](tests/metadata-live-2026-12-30.json): üç film için iki ana sağlayıcıda 6/6 çözümleme. 2252 yerel kontrol başarılı. Yeni oynatılabilir kaynak veya medya testi eklenmedi; 30 sağlayıcı korunur.
+
 ## v0.43.0 — doğrulanmış doğrudan film sağlayıcısı
 
 Doğrulanmış Klasikler yeni ve varsayılan açık: TMDB 160 (1896 sessiz kısa film), gerçek HTTP 200, 51.7 saniye, 1551 VP8 görüntü karesi, tam FFmpeg çözümleme başarılı. [Gerçek dosya raporu](tests/verified-classics-live-2026-12-30.json), `python tools/verify-classics.py`. 30 kayıt (önceki 29 korunur), 236 ana adaptör ve 2228 yerel kontrol. Tek film kapsamı; Nuvio cihazında, dizi/anime oynatmada veya altı dış depodan yeni oynatılabilir kaynaklarda doğrulama yoktur.

@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const core=fs.readFileSync(new URL('../sources/metadata-fallback.js',import.meta.url),'utf8'),ctx=vm.createContext({});
+vm.runInContext(core,ctx);
+let n=0;const eq=(a,b)=>{assert.equal(a,b);n++};
+const claim=v=>({rank:'normal',mainsnak:{datavalue:{value:v}}});
+const entity=(id='123')=>({claims:{P4947:[claim(id)],P577:[claim({time:'+2020-01-01T00:00:00Z'})],P345:[claim('tt1234567')]},labels:{tr:{value:'Türkçe Film'},en:{value:'English Film'}}});
+const env=(entities,hits=['Q1'])=>({http:{getJson:async url=>url.includes('list=search')?{query:{search:hits.map(title=>({title}))}}:{entities}}});
+const f=ctx.vadiWikidataEntityDetails;
+let a=await f(env({Q1:entity()}),'123',false,true);eq(a.title,'Türkçe Film');eq(a.originalTitle,'English Film');eq(a.year,2020);eq(a.imdbId,'tt1234567');
+eq((await f(env({Q1:entity('0123')}),'123',false,false)).title,'English Film');
+eq(await f(env({Q1:entity('124')}),'123',false,true),null);
+eq(await f(env({Q1:entity(),Q2:entity()},['Q1','Q2']),'123',false,true),null);
+eq(await f(env({Q1:entity()}),'123',true,true),null);
+eq(await f(env({Q1:entity()}),'12/3',false,true),null);
+eq(await f({http:{getJson:async()=>{throw Error('offline')}}},'123',false,true),null);
+eq(await f(env({},[]),'123',false,true),null);
+const noLabel=entity();noLabel.labels={};noLabel.claims.P1476=[claim({text:'Dune: Part Two',language:'en'})];
+eq((await f(env({Q1:noLabel}),'123',false,true)).title,'Dune: Part Two');
+for(const name of ['turkce','global']){
+ const p=require('../providers/'+name+'.js');
+ const m=await p._t.tmdbDetails({config:{tmdbApiKey:''},http:{getJson:async url=>url.includes('query.wikidata.org')?null:env({Q1:entity()}).http.getJson(url)}},'123','movie');
+ eq(m.title,name==='turkce'?'Türkçe Film':'English Film');eq(m.imdbId,'tt1234567');
+ let urls=[];const b=await p._t.tmdbDetails({config:{tmdbApiKey:'header.payload.signature'},http:{getJson:async(url,opts)=>{urls.push(url);eq(opts.headers.Authorization,'Bearer header.payload.signature');return {title:'Film',original_title:'Film',release_date:'2020-01-01'};}}},'123','movie');
+ eq(b.title,'Film');eq(urls.length,1);eq(urls[0].includes('api_key='),false);
+}
+console.log(n+' metadata fallback checks passed');

@@ -67,3 +67,7 @@ Tek komutla yerel test: `node tools/test-all.mjs`.
 Yeni varsayılan açık sağlayıcı, TMDB 160 için doğrulanmış WebM döndürür. `node tools/test-all.mjs`: 8 paket, 2228 yerel kontrol başarılı (2208 önceki + 2 yeni manifest yükleme kontrolü + 18 yeni sağlayıcı kontrolü).
 
 `python tools/verify-classics.py`: kamu malı, ses parçası olmayan kaynak için gerçek HTTP 200, 5.590.218 byte, 51.7 saniye, VP8 540×360, 1551 video karesi; tam FFmpeg çözümleme başarılı. Sağlayıcının URL'si indirilen dosyayla birebir aynı. `verified-classics-live-2026-12-30.json` raporu. Video dosyası depoya eklenmedi. Gerçek Nuvio cihazı, dizi ve anime oynatma doğrulanmadı. Dış altı depodan yeni oynatılabilir kaynak eklenmedi.
+
+## v0.44.0 — film metadata yedeği
+
+24 yeni kontrol; 9 test paketi, toplam **2252 yerel kontrol** başarılı. `node tools/verify-metadata.mjs` gerçek Wikidata metadata testi; SPARQL hatası benzetildi, Yıldızlararası, Dune: Part Two, Başlangıç için iki sağlayıcıda 6/6 kimlik çözümü. İlk denemede Dune etiket yokluğu nedeniyle başarısızdı, P1476 ile giderildi ve tekrar doğrulandı. `metadata-live-2026-12-30.json` raporu. Medya veya yayın adresi test edilmedi, yeni film oynatma sağlayıcısı eklenmedi.

@@ -1,0 +1,50 @@
+{
+  "method": "forced SPARQL failure; official Wikidata API metadata only",
+  "results": [
+    {
+      "id": "157336",
+      "turkce": {
+        "title": "Yıldızlararası",
+        "originalTitle": "Interstellar",
+        "year": 2014,
+        "imdbId": "tt0816692"
+      },
+      "global": {
+        "title": "Interstellar",
+        "originalTitle": "Interstellar",
+        "year": 2014,
+        "imdbId": "tt0816692"
+      }
+    },
+    {
+      "id": "693134",
+      "turkce": {
+        "title": "Dune: Part Two",
+        "originalTitle": "Dune: Part Two",
+        "year": 2024,
+        "imdbId": "tt15239678"
+      },
+      "global": {
+        "title": "Dune: Part Two",
+        "originalTitle": "Dune: Part Two",
+        "year": 2024,
+        "imdbId": "tt15239678"
+      }
+    },
+    {
+      "id": "27205",
+      "turkce": {
+        "title": "Başlangıç",
+        "originalTitle": "Inception",
+        "year": 2010,
+        "imdbId": "tt1375666"
+      },
+      "global": {
+        "title": "Inception",
+        "originalTitle": "Inception",
+        "year": 2010,
+        "imdbId": "tt1375666"
+      }
+    }
+  ]
+}

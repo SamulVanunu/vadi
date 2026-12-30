@@ -41,3 +41,7 @@ node tests/watch-guide.mjs
 `sources/external-repositories.json` kullanıcı tarafından belirtilen altı manifestin kayıt defteridir. `node tools/manifest-federation.mjs` mevcut snapshot ile çakışmasız bir JSON envanteri oluşturur. `node tools/manifest-federation.mjs --refresh` yalnızca kayıtlı HTTPS manifestlerini günceller; beklenmeyen yönlendirmeleri reddeder, hatada son bilinen snapshot'a döner, 12 saniye ve 2 MB sınırı uygular. İzleLan'ın bilinen CDN yönlendirmesi izinlidir. Çıktı kaynak kimliğiyle ad alanı, yerel kimlik eşleşmesi, format/tür normalizasyonu ve tazelik durumu içerir. Dış JavaScript veya medya indirme/çalıştırma yoktur. Yeni dış kaynaklar oynatıcı manifestine eklenmedi; sonuçlar yalnızca metadata envanteridir.
 
 Ana sağlayıcılarda aynı URL ve eşdeğer HTTP başlıklarıyla gelen kayıtlar tekilleştirilirken altyazı izleri korunur; farklı başlık gereksinimi olan kayıtlar ayrı tutulur.
+
+## v0.44.0 — film kimlik çözümleme
+
+SPARQL/TMDB arızasında doğrulanmış Wikidata arama + varlık API'si: TMDB kimliği claim ile birebir doğrulanır, etiket yoksa P1476 orijinal başlık alınır, farklı/çakışan kimlikler reddedilir. İngilizce ve Türkçe etiket tercihleri mevcut sağlayıcıya göre korunur. JWT anahtarı URL'ye konulmadan Bearer başlığıyla kullanılır. `node tools/update-metadata.mjs` iki sağlayıcıya gömer.
