@@ -39,6 +39,12 @@ equal(ctx.vadiSortStreams(data).map(s=>s.url).join(','),'trdv,tr4,trhd,sub4,sub,
   equal(build.audio,'Türkçe Dublaj');
   const metadata=m._t.buildStream({url:'https://example.test/metadata',quality:'2160p60',audioTracks:[{language:'tr'}],dynamicRange:'Dolby Vision'});
   equal(metadata.dynamicRange,'Dolby Vision');equal(metadata.audioTracks[0].language,'tr');equal(ctx.vadiLanguageRank(metadata),2);
+  const same='https://example.test/one.m3u8';
+  const a={url:same,quality:'4K',headers:{Referer:'a'},subtitles:[{url:'https://example.test/tr.vtt',language:'tr'}]};
+  const b={url:same,quality:'720p',headers:{referer:'a'},subtitles:[{url:'https://example.test/en.vtt',language:'en'},{url:'https://example.test/tr.vtt',language:'tr'}]};
+  const c={url:same,quality:'1080p',headers:{Referer:'b'}};
+  const out=await m._t.collect([{run:()=>[a,b,c,null,{url:3}]}],Date.now()+1000);
+  equal(out.length,2);equal(out[0].quality,'4K');equal(out[0].subtitles.length,2);equal(a.subtitles.length,1);equal(out[1].headers.Referer,'b');
  }
  console.log(count+' stream ranking checks passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

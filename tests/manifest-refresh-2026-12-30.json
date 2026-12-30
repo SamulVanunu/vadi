@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-30",
+  "method": "HTTPS manifest GET only; no external script or media fetched",
+  "sourceCount": 6,
+  "entryCount": 279,
+  "sharedIds": 36,
+  "repositories": [
+    {
+      "id": "cvnflix",
+      "version": "1.0.17",
+      "license": "GPL-3.0",
+      "count": 24,
+      "refreshStatus": "fresh"
+    },
+    {
+      "id": "bigbull",
+      "version": "2.0.48",
+      "license": "MIT",
+      "count": 167,
+      "refreshStatus": "fresh"
+    },
+    {
+      "id": "tr-hd",
+      "version": "2.0.13",
+      "license": "MIT",
+      "count": 7,
+      "refreshStatus": "fresh"
+    },
+    {
+      "id": "izlelan",
+      "version": "1.14.678",
+      "license": "unverified",
+      "count": 50,
+      "refreshStatus": "fresh"
+    },
+    {
+      "id": "mhr",
+      "version": "1.34.0",
+      "license": "GPL-3.0",
+      "count": 13,
+      "refreshStatus": "fresh"
+    },
+    {
+      "id": "re-cox",
+      "version": "1.4.2",
+      "license": "GPL-3.0",
+      "count": 18,
+      "refreshStatus": "fresh"
+    }
+  ]
+}

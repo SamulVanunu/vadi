@@ -160,6 +160,38 @@ function vadiCompare(a,b) {
 function vadiSortStreams(list) {
   return list.map(function(s,i){return {s:s,i:i};}).sort(function(a,b){return vadiCompare(a.s,b.s)||a.i-b.i;}).map(function(x){return x.s;});
 }
+function vadiStreamKey(s) {
+  var h = s.headers && typeof s.headers === 'object' ? s.headers : {};
+  var pairs = Object.keys(h).map(function(k){return [k.toLowerCase(), String(h[k])];});
+  pairs.sort(function(a,b){return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0;});
+  return JSON.stringify([s.url,pairs]);
+}
+function vadiMergeSubtitleTracks(a,b) {
+  var seen = new Set(), out = [];
+  (Array.isArray(a)?a:[]).concat(Array.isArray(b)?b:[]).forEach(function(t){
+    if (!t || typeof t !== 'object') return;
+    var url=t.url || t.src || t.file;
+    if (typeof url !== 'string' || !url) {out.push(t);return;}
+    var key=JSON.stringify([url, vadiText(t.language || t.lang || t.srclang || t.label)]);
+    if (!seen.has(key)) {seen.add(key);out.push(t);}
+  });
+  return out;
+}
+function vadiDeduplicateStreams(list) {
+  var map = new Map(), out=[];
+  vadiSortStreams(list.filter(function(s){return s && typeof s.url==='string' && s.url.trim();})).forEach(function(s){
+    var key=vadiStreamKey(s);
+    if (!map.has(key)) {
+      var copy=Object.assign({},s);
+      map.set(key,copy);out.push(copy);
+    } else {
+      var existing=map.get(key);
+      var merged=vadiMergeSubtitleTracks(existing.subtitles,s.subtitles);
+      if (merged.length) existing.subtitles=merged;
+    }
+  });
+  return vadiSortStreams(out);
+}
 // END VADI RANKING
 
 // Adaptörleri paralel çalıştırır. Bütçe dolmuşsa adaptör çalıştırılmaz;
@@ -203,14 +235,7 @@ async function collect(adapters, deadline) {
       await all;
     }
   }
-  var seen = new Set();
-  var out = [];
-  vadiSortStreams(list.filter(function(s){return s && s.url;})).forEach(function (s) {
-    if (!s || !s.url || seen.has(s.url)) return;
-    seen.add(s.url);
-    out.push(s);
-  });
-  return out;
+  return vadiDeduplicateStreams(list);
 }
 
 // Nuvio giriş noktası. deps yalnızca testlerde enjekte edilir.

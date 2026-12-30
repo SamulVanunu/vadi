@@ -51,3 +51,13 @@ Bu testler gerçek Nuvio/QuickJS cihazı veya tüm yayınların oynatılması ye
 `node tests/compare-manifests.mjs`: 34 kontrol; altı manifestte 279 kayıt, 229 GitHub dosya yolu varlığı, 50 kontrol edilmemiş dosya, tekrar/bozuk kayıt doğrulaması. Ayrıntı: `external-manifest-comparison-2026-12-30.json`.
 
 `node tests/stream-ranking.js`: 61 kontrol (21 yeni); çoklu ses izleri, altyazı dil alanı önceliği, bitişik fps, HDR10+ / Dolby Vision ve iki sağlayıcıdaki metadata aktarımı. Tüm önceki testler yeniden çalıştırıldı: 1+33+362+145+18+355+61+15+34 = **1024 başarılı yerel kontrol**. Gerçek cihaz/oynatma ve yayın hakları doğrulanmadı; dış sağlayıcı kodları çalıştırılmadı. 29 kayıt ve 236 ana adaptör korundu.
+
+## v0.42.0 — manifest federasyonu ve akış tekilleştirme
+
+- `node tests/manifest-federation.mjs`: 1174 kontrol; 279 kayıt, 6 depo, 36 ortak kimlik, her kayıt için benzersiz ad alanı ve format kontrolü. Başarısız HTTP, izin verilmeyen yönlendirme, büyük/belirsiz manifest ve tekrar senaryoları.
+- `node tests/stream-ranking.js`: 71 kontrol; aynı URL/başlıklı sonuçların altyazı birleştirmesi, farklı başlıklı sonuçların korunması, giriş verisinin değişmemesi.
+- Tüm testler tekrar yürütüldü: **2208 yerel kontrol başarılı** (önceki 1024 + 10 sıralama + 1174 federasyon).
+- `node tools/manifest-federation.mjs --refresh`: 6/6 gerçek HTTPS manifest isteği başarılı, 279 kayıt. Özet: `manifest-refresh-2026-12-30.json`. Akış/medya dosyası alınmadı; dış sağlayıcı JS çalıştırılmadı; gerçek Nuvio cihazında oynatma doğrulanmadı.
+- 29 Vadi sağlayıcı kaydı ve 236 ana adaptör korundu, yeni dış oynatma sağlayıcısı eklenmedi.
+
+Tek komutla yerel test: `node tools/test-all.mjs`.

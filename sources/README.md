@@ -35,3 +35,9 @@ node tests/watch-guide.mjs
 - MIT: BigBull ve Nuvio TR HD. GPL-3.0: CVNFLIX, MHR-1453, re-cox. İzleLan lisansı doğrulanmadı. Vadi kökünde lisans yok.
 - Kod lisansı, yayınların yeniden dağıtım/oynatma izni değildir; dış sağlayıcılar manifestte otomatik etkinleştirilmedi. Benzer kimlikler bağımsız kaynak kanıtı değildir.
 - 4K/1080p ve bitişik kare hızı, açıkça bildirilen çoklu ses izleri ve altyazı dili, HDR10+ ve Dolby Vision metadata sıralaması iyileştirildi.
+
+## v0.42.0 — federasyon katmanı
+
+`sources/external-repositories.json` kullanıcı tarafından belirtilen altı manifestin kayıt defteridir. `node tools/manifest-federation.mjs` mevcut snapshot ile çakışmasız bir JSON envanteri oluşturur. `node tools/manifest-federation.mjs --refresh` yalnızca kayıtlı HTTPS manifestlerini günceller; beklenmeyen yönlendirmeleri reddeder, hatada son bilinen snapshot'a döner, 12 saniye ve 2 MB sınırı uygular. İzleLan'ın bilinen CDN yönlendirmesi izinlidir. Çıktı kaynak kimliğiyle ad alanı, yerel kimlik eşleşmesi, format/tür normalizasyonu ve tazelik durumu içerir. Dış JavaScript veya medya indirme/çalıştırma yoktur. Yeni dış kaynaklar oynatıcı manifestine eklenmedi; sonuçlar yalnızca metadata envanteridir.
+
+Ana sağlayıcılarda aynı URL ve eşdeğer HTTP başlıklarıyla gelen kayıtlar tekilleştirilirken altyazı izleri korunur; farklı başlık gereksinimi olan kayıtlar ayrı tutulur.

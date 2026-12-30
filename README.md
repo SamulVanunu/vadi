@@ -7,6 +7,10 @@ Nuvio için film ve dizi kaynakları. İki ana sağlayıcı, 25 isteğe bağlı 
   kanal siteleri yalnız Türkiye'den açılabilir).
 - **Global Kaynaklar** — Türkçe dışı kaynaklar; akışlara Türkçe/İngilizce altyazı ekler.
 
+## v0.42.0 — manifest federasyonu ve sonuç tekilleştirme
+
+Altı dış manifest, 279 kayıt, 36 ortak kimlik: `node tools/manifest-federation.mjs --refresh` ile canlı metadata yenileme, hata halinde snapshot, ad alanı ve format normalizasyonu. Altı HTTPS manifest isteği başarılı. İki ana sağlayıcıda URL ve HTTP başlıklarına göre tekilleştirme, altyazı izlerinin birleştirilmesi. 2208 yerel kontrol, yedi test paketi: `node tools/test-all.mjs`. 29 sağlayıcı ve 236 ana adaptör korunur. Yeni dış kaynaklar yalnız metadata federasyonunda yer alır; aktif oynatma entegrasyonu veya gerçek cihaz oynatma testi yapılmadı.
+
 ## v0.41.0 — dış depo denetimi ve metadata
 
 Altı Nuvio manifesti, 279 kayıt: 179 birebir eşleşme, 40 benzersiz farklı kimlik ve 57 opak/gruplu kayıt. Beş GitHub deposunda 229 sağlayıcı dosyasının varlığı doğrulandı. [Karşılaştırma raporu](tests/external-manifest-comparison-2026-12-30.json) ve `node tools/compare-manifests.mjs` ile yerel karşılaştırma. Dış kod otomatik çalıştırılmaz; yayın izni doğrulanmadığından yeni oynatılabilir kaynak eklenmedi. Çoklu ses, altyazı dili, bitişik FPS ve HDR metadata sıralaması iyileştirildi. 1024 yerel kontrol başarılı, gerçek cihaz testi yapılmadı. 29 sağlayıcı ve 236 ana adaptör korundu.
