@@ -79,3 +79,7 @@ Yeni varsayılan açık sağlayıcı, TMDB 160 için doğrulanmış WebM döndü
 ## 31 Aralık 2026 TSİ: güncel ana sayfa tekrar denetimi
 
 `python3 tests/homepage-recheck.py`: 5 test başarılı; HTTPS kök adres filtresi, özel IP reddi, HEAD sınıflandırması, tekrar ayıklama ve yönetilen ağ proxy'si HEAD garantisi. 112 kaynak, 123 benzersiz uygun ana sayfa, 136 kayıt. Saat 00:06 TSİ yönetilen ağ proxy'sinden sonuç: 1 erişilebilir, 39 yönlendirme, 25 erişim reddi, 24 ağ hatası, 11 geçici hata, 6 HTTP 404, 3 HEAD desteklenmiyor ve 3 kök adres olmadığı için atlandı. DMAX/TLC resmi adresleri yayın yerine kurumsal bilgi sayfasına yönleniyor. Sonuçlar `homepage-recheck-2026-12-31.json`: medya, kaynak betiği veya yayın oynatma testi değil; hiçbir yeni yayın adresi etkinleştirilmedi.
+
+## 31 Aralık 2026: güvenli domain güncelleyici
+
+`node --test tests/update-domains.test.cjs`: 17/17 test. Doğrulanmamış yönlendirme ve sayısal domain taraması yok; 403/429/503 veya timeout durumunda değişiklik yapılmaz. Kesin alan/dosya sayısı, özel IP reddi, hedef 200, sözdizimi denetimi ve boş kayıtla no-op doğrulandı. Ana depo üzerinde 56 dosya tarandı, 0 doğrulanmış geçiş ve 0 değişiklik. `node tools/test-all.mjs`: 10 yerel paket başarılı. Canlı yayın veya sağlayıcı adresleri değiştirilmedi.

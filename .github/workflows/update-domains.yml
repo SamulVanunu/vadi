@@ -1,0 +1,70 @@
+name: Update approved provider domains
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/update-domains.yml'
+      - 'scripts/update-domains.js'
+      - 'tests/update-domains.test.cjs'
+      - 'sources/domain-migrations.json'
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/update-domains.yml'
+      - 'scripts/update-domains.js'
+      - 'tests/update-domains.test.cjs'
+      - 'sources/domain-migrations.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-domains-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node --test tests/update-domains.test.cjs
+      - run: node tools/test-all.mjs
+
+  update:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply only verified registry migrations
+        run: node scripts/update-domains.js --apply
+      - name: Validate and commit only real source changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- providers/ config.json nuvio-tr/src/sites/
+          if git diff --cached --quiet; then
+            echo 'No approved domain changes.'
+            exit 0
+          fi
+          git diff --cached --check
+          node tools/test-all.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: apply verified provider domain migrations'
+          git push origin HEAD:${GITHUB_REF_NAME}
