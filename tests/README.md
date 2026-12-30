@@ -61,3 +61,9 @@ Bu testler gerçek Nuvio/QuickJS cihazı veya tüm yayınların oynatılması ye
 - 29 Vadi sağlayıcı kaydı ve 236 ana adaptör korundu, yeni dış oynatma sağlayıcısı eklenmedi.
 
 Tek komutla yerel test: `node tools/test-all.mjs`.
+
+## v0.43.0 — gerçek film dosyası
+
+Yeni varsayılan açık sağlayıcı, TMDB 160 için doğrulanmış WebM döndürür. `node tools/test-all.mjs`: 8 paket, 2228 yerel kontrol başarılı (2208 önceki + 2 yeni manifest yükleme kontrolü + 18 yeni sağlayıcı kontrolü).
+
+`python tools/verify-classics.py`: kamu malı, ses parçası olmayan kaynak için gerçek HTTP 200, 5.590.218 byte, 51.7 saniye, VP8 540×360, 1551 video karesi; tam FFmpeg çözümleme başarılı. Sağlayıcının URL'si indirilen dosyayla birebir aynı. `verified-classics-live-2026-12-30.json` raporu. Video dosyası depoya eklenmedi. Gerçek Nuvio cihazı, dizi ve anime oynatma doğrulanmadı. Dış altı depodan yeni oynatılabilir kaynak eklenmedi.

@@ -1,0 +1,27 @@
+{
+  "tmdbId": 160,
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat,_Complete.webm",
+  "rights": "Public domain",
+  "http": 200,
+  "bytes": 5590218,
+  "sha256": "a0996a8f446013c7965319d16e3389a4e28a1453d43593a0e11b9710ca109e9c",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp8",
+        "codec_type": "video",
+        "width": 540,
+        "height": 360,
+        "nb_read_frames": "1551"
+      }
+    ],
+    "format": {
+      "duration": "51.700000",
+      "size": "5590218"
+    }
+  },
+  "fullDecode": "passed",
+  "devicePlayback": "not-tested"
+}

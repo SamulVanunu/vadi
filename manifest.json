@@ -1,6 +1,6 @@
 {
   "name": "Türkçe Kaynaklar",
-  "version": "0.42.0",
+  "version": "0.43.0",
   "description": "Türkçe ve Türkçe dışı (İngilizce/çok dilli) film ve dizi kaynakları",
   "scrapers": [
     {
@@ -618,6 +618,24 @@
       "contentLanguage": [
         "en"
       ]
+    },
+    {
+      "id": "open-archive-verified-classics",
+      "name": "Doğrulanmış Klasikler",
+      "description": "Doğrudan oynatılabilen, doğrulanmış kamu malı sessiz film (1 yapım).",
+      "version": "1.0.0",
+      "author": "SamulVanunu",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/open-archives/verified-classics.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "webm"
+      ],
+      "logo": "",
+      "contentLanguage": []
     }
   ]
 }

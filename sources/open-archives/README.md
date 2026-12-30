@@ -13,3 +13,10 @@ Dokümantasyon:
 - https://www.wikidata.org/wiki/Property:P4947
 - https://www.mediawiki.org/wiki/API:Imageinfo
 - https://www.loc.gov/apis/json-and-yaml/responses/item-and-resource/
+
+## v0.43.0 — Doğrulanmış Klasikler
+
+Yeni varsayılan açık sağlayıcı: `providers/open-archives/verified-classics.js`.
+Tek doğrulanmış film: TMDB 160, L'Arrivée d'un train en gare de La Ciotat (1896). Kimlik ACMI katalog kaydıyla eşleştirildi: https://www.acmi.net.au/works/61157--the-arrival-of-a-train-at-la-ciotat/. Commons dosya kaydı kamu malı ve yalnız video olarak işaretli. Sağlayıcı yalnız bu film için WebM URL'si döndürür ve diğer filmler/diziler için boş liste verir. Mevcut deneysel Commons ve LOC sağlayıcıları değiştirilmedi.
+
+Gerçek dosya çözümleme: `python tools/verify-classics.py` (Node, FFmpeg ve ffprobe gerekir). Test önce hak, ses parçası yokluğu, MIME, kaynak ve boyut doğrular; bu eşleşme olmazsa dosya alınmaz. Dosya GitHub'a konmaz. Sonuç: 51.7 saniye, VP8 540×360, 1551 kare, FFmpeg tam çözümleme başarılı. Nuvio cihaz testi yapılmadı.
