@@ -59,7 +59,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/ddizibox.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -524,7 +524,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/sinemaizle.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
