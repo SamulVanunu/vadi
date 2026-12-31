@@ -16,7 +16,10 @@ const tryOrigin = v => { try { return origin(v); } catch { return null; } };
 function countDeclarations(text, fromOrigin) {
   let n = 0;
   const esc = fromOrigin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  for (const m of text.matchAll(new RegExp(`(?:\\bBASE_URL\\b\\s*[=:]|\\bbase\\b\\s*:)\\s*['"]${esc}\\/?['"]`, 'gi'))) n++;
+  // "base": "https://..." (JSON) VEYA base = "https://..." (JS) VEYA BASE_URL = "..."
+  const re = new RegExp(`['"]?base['"]?\\s*:\\s*['"]${esc}\\/?['"]|BASE_URL\\s*[=:]\\s*['"]${esc}\\/?['"]`, 'gi');
+  for (const m of text.matchAll(re)) n++;
+  // domains[] array
   for (const a of text.matchAll(/(?:\bdomains\b|["']domains["'])\s*:\s*\[([^\[\]]*)\]/gi)) {
     for (const q of a[1].matchAll(/['"]https:\/\/[a-z0-9.-]+\/?['"]/gi)) {
       if (q[0].replace(/['"]/g,'').replace(/\/$/,'') === fromOrigin) n++;
