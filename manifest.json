@@ -647,7 +647,7 @@
         "tv",
         "movie"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizipalorijinal.js",
+      "filename": "providers/nuvio-tr/dizipalorijinal.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -668,7 +668,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdfilmcehennemi2.js",
+      "filename": "providers/nuvio-tr/hdfilmcehennemi2.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -689,7 +689,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmmodu.js",
+      "filename": "providers/nuvio-tr/filmmodu.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -709,7 +709,7 @@
       "supportedTypes": [
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizilla.js",
+      "filename": "providers/nuvio-tr/dizilla.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -729,7 +729,7 @@
       "supportedTypes": [
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizibox.js",
+      "filename": "providers/nuvio-tr/dizibox.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -751,7 +751,7 @@
         "tv",
         "movie"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/ddizibox.js",
+      "filename": "providers/nuvio-tr/ddizibox.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -772,7 +772,7 @@
         "tv",
         "movie"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizibal.js",
+      "filename": "providers/nuvio-tr/dizibal.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -793,7 +793,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/setfilmizle.js",
+      "filename": "providers/nuvio-tr/setfilmizle.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -814,7 +814,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/roketdizi.js",
+      "filename": "providers/nuvio-tr/roketdizi.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
@@ -834,7 +834,7 @@
       "supportedTypes": [
         "tv"
       ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/diziyou.js",
+      "filename": "providers/nuvio-tr/diziyou.js",
       "enabled": true,
       "hasSettings": false,
       "formats": [
