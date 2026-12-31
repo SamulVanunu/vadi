@@ -1,6 +1,6 @@
 {
-  "name": "Canlı TV",
-  "version": "1.0.0",
+  "name": "Canlı TV TR",
+  "version": "2.0.0",
   "description": "Türkiye canlı TV kanalları (iptv-org kaynağı)",
   "author": "SamulVanunu",
   "scrapers": [
@@ -10,13 +10,19 @@
       "description": "Türkiye canlı TV kanalları — Ulusal, Haber, Spor, Müzik, Çocuk, Belgesel, Sinema",
       "version": "1.0.0",
       "author": "SamulVanunu",
-      "supportedTypes": ["tv"],
+      "supportedTypes": [
+        "tv"
+      ],
       "filename": "providers/canli-tv.js",
       "enabled": true,
       "hasSettings": false,
-      "formats": ["hls"],
+      "formats": [
+        "hls"
+      ],
       "logo": "",
-      "contentLanguage": ["tr"]
+      "contentLanguage": [
+        "tr"
+      ]
     }
   ]
 }
