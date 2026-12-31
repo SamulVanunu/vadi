@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-31T11:58:03.022Z",
+  "healthy": 19,
+  "total": 25,
+  "broken": [
+    {
+      "id": "nuvio-tr-ddizibox",
+      "status": "http-301",
+      "base": "https://ddizibox.org"
+    },
+    {
+      "id": "nuvio-tr-dizibal",
+      "status": "error",
+      "base": "https://dizibal.org"
+    },
+    {
+      "id": "nuvio-tr-dizifilmizle",
+      "status": "http-301",
+      "base": "https://dizifilmizle.to"
+    },
+    {
+      "id": "nuvio-tr-hdfilmizleyelim3",
+      "status": "error",
+      "base": "https://hdfilmizleyelim3.com"
+    },
+    {
+      "id": "nuvio-tr-sinemaizle",
+      "status": "no-base"
+    },
+    {
+      "id": "nuvio-tr-webteizle",
+      "status": "http-403",
+      "base": "https://webteizle.info"
+    }
+  ]
+}

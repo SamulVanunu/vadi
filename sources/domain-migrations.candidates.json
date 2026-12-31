@@ -1,21 +1,5 @@
 {
   "schema": 1,
-  "migrations": [
-    {
-      "id": "nuvio-tr-dizifilmizle-dizifilmizle-cc",
-      "from": "https://dizifilmizle.to",
-      "to": "https://dizifilmizle.cc",
-      "healthPath": "/robots.txt",
-      "files": [
-        {
-          "path": "providers/nuvio-tr/dizifilmizle.js",
-          "count": 1
-        }
-      ],
-      "approved": true,
-      "identityVerified": true,
-      "evidence": "https://dizifilmizle.cc/"
-    }
-  ],
+  "migrations": [],
   "_rewriteNeeded": []
 }

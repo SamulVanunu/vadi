@@ -144,7 +144,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/dizifilmnow.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -438,7 +438,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/liderfilmizle.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -482,7 +482,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/setfilmizle.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
