@@ -80,7 +80,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/dizibak.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -165,7 +165,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/dizimanya.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -186,7 +186,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/dizipod.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -207,7 +207,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/dizirex.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -228,7 +228,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/dizitime.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -249,7 +249,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/diziyou.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -270,7 +270,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/filmizletv.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -291,7 +291,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/filmizyon.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -312,7 +312,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/hdfilmcehennemi.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -333,7 +333,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/hdfilmdiziizle.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -354,7 +354,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/hdfilmizle-live.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -375,7 +375,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/hdfilmizle.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -417,7 +417,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/hintfilmizle.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -460,7 +460,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/roketdizi.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -503,7 +503,7 @@
         "movie"
       ],
       "filename": "providers/nuvio-tr/sinemacc.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
@@ -567,7 +567,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/yabancidizi.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",
