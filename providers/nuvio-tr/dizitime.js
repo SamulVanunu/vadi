@@ -267,12 +267,12 @@ const __core = (() => {
 
 const SITE = {
   "name": "DiziTime",
-  "base": "https://dizitime.co",
+  "base": "https://dizitime.cx",
   "lang": "tr",
   "types": [
     "tv"
   ],
-  "search": "https://dizitime.co/?s=",
+  "search": "https://dizitime.cx/?s=",
   "backups": []
 };
 async function getStreams(tmdbId, mediaType, season, episode) {
