@@ -123,7 +123,7 @@
         "tv"
       ],
       "filename": "providers/nuvio-tr/dizifilmizle.js",
-      "enabled": false,
+      "enabled": true,
       "hasSettings": false,
       "formats": [
         "hls",

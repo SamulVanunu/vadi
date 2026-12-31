@@ -60,13 +60,11 @@ async function classify(fromOrigin, health) {
   }
 }
 
-// Ultra hızlı: sadece robots.txt 200 mü?
 async function quickVerify(candidate, brand) {
   try {
     const o = tryOrigin(candidate); if (!o) return null;
     const h = await request(o + HEALTH, {timeoutMs: 2000});
     if (!h || h.status !== 200) return null;
-    // Basit marka kontrolü: body'de brand geçiyor mu? (ilk 5000 karakter)
     const root = await request(o + '/', {timeoutMs: 2000});
     if (!root || root.status !== 200) return null;
     const hay = root.body.slice(0, 5000).toLowerCase();
@@ -77,6 +75,15 @@ async function quickVerify(candidate, brand) {
   } catch (e) {
     return null;
   }
+}
+
+// Timeout wrapper
+function withTimeout(promise, ms) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), ms); })
+  ]).finally(() => clearTimeout(timer));
 }
 
 (async () => {
@@ -97,44 +104,51 @@ async function quickVerify(candidate, brand) {
     
     try {
       console.log(`[İŞLENİYOR] ${p.id}...`);
-      const { txt, from } = getBaseOrigin(file);
-      const brand = brandOf(p.id, txt);
-      const searchUrl = getSearchUrl(file);
       
-      if (!from) { 
-        console.log(`${p.id.padEnd(28)} SKIP (base origin bulunamadı)`); 
-        continue; 
-      }
-
-      console.log(`  brand=${brand}, base=${from}`);
-      const cls = await classify(from, HEALTH);
-      console.log(`  classify: ${cls.kind} → ${cls.action}`);
-      
-      let pool = [...tldSweep(brand), ...await candidatesFromCrtsh(brand)];
-      if (cls.kind==='redirect') pool.unshift(cls.target);
-      pool = [...new Set(pool)].filter(c=>tryOrigin(c) && tryOrigin(c)!==from);
-      console.log(`  ${pool.length} aday`);
-
-      // Paralel doğrulama (10'ar 10'ar, daha hızlı)
-      const good = [];
-      const batchSize = 10;
-      for (let i = 0; i < Math.min(pool.length, 20); i += batchSize) {
-        const batch = pool.slice(i, i + batchSize);
-        const results = await Promise.all(batch.map(c => quickVerify(c, brand)));
-        for (const v of results) {
-          if (v) {
-            good.push(v);
-            console.log(`  ✓ ${v.to}`);
-            if (good.length >= 2) break;
-          }
+      // Her provider için 60 saniye timeout
+      const result = await withTimeout((async () => {
+        const { txt, from } = getBaseOrigin(file);
+        const brand = brandOf(p.id, txt);
+        const searchUrl = getSearchUrl(file);
+        
+        if (!from) { 
+          console.log(`${p.id.padEnd(28)} SKIP (base origin bulunamadı)`); 
+          return null;
         }
-        if (good.length >= 2) break;
-      }
 
-      const count = countDeclarations(txt, from);
-      out.push({ id:p.id, file:p.filename, from, brand, action:cls.action,
-                 oldStatus:cls.kind, candidates: good, declarations: count, searchUrl });
-      console.log(`${p.id.padEnd(28)} old=${cls.kind.padEnd(9)} act=${cls.action.padEnd(7)} count=${count}  aday=${good.map(g=>g.to).join(', ')||'—'}\n`);
+        console.log(`  brand=${brand}, base=${from}`);
+        const cls = await classify(from, HEALTH);
+        console.log(`  classify: ${cls.kind} → ${cls.action}`);
+        
+        let pool = [...tldSweep(brand), ...await candidatesFromCrtsh(brand)];
+        if (cls.kind==='redirect') pool.unshift(cls.target);
+        pool = [...new Set(pool)].filter(c=>tryOrigin(c) && tryOrigin(c)!==from);
+        console.log(`  ${pool.length} aday`);
+
+        const good = [];
+        const batchSize = 10;
+        for (let i = 0; i < Math.min(pool.length, 20); i += batchSize) {
+          const batch = pool.slice(i, i + batchSize);
+          const results = await Promise.all(batch.map(c => quickVerify(c, brand)));
+          for (const v of results) {
+            if (v) {
+              good.push(v);
+              console.log(`  ✓ ${v.to}`);
+              if (good.length >= 2) break;
+            }
+          }
+          if (good.length >= 2) break;
+        }
+
+        const count = countDeclarations(txt, from);
+        return { id:p.id, file:p.filename, from, brand, action:cls.action,
+                 oldStatus:cls.kind, candidates: good, declarations: count, searchUrl };
+      })(), 60000);
+
+      if (result) {
+        out.push(result);
+        console.log(`${result.id.padEnd(28)} old=${result.oldStatus.padEnd(9)} act=${result.action.padEnd(7)} count=${result.declarations}  aday=${result.candidates.map(g=>g.to).join(', ')||'—'}\n`);
+      }
     } catch (e) {
       console.error(`${p.id.padEnd(28)} HATA: ${e.message}\n`);
     }
