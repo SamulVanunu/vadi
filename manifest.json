@@ -844,6 +844,28 @@
       "contentLanguage": [
         "tr"
       ]
+    },
+    {
+      "id": "nuvio-tr-dizipal-v2",
+      "name": "DiziPal v2 (Cloudflare Bypass)",
+      "description": "DiziPal — Cloudflare bypass + AES decrypt ile geliştirilmiş versiyon",
+      "version": "2.0.0",
+      "author": "SamulVanunu",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/nuvio-tr/dizipal-v2.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "hls",
+        "mp4"
+      ],
+      "logo": "",
+      "contentLanguage": [
+        "tr"
+      ]
     }
   ]
 }
