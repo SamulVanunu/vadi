@@ -636,6 +636,214 @@
       ],
       "logo": "",
       "contentLanguage": []
+    },
+    {
+      "id": "bigbull-dizipalorijinal",
+      "name": "DiziPal Orijinal (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.9",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizipalorijinal.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-hdfilmcehennemi2",
+      "name": "HDFilmCehennemi2 (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.39",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/hdfilmcehennemi2.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/hdfilmcehennemi2.webp",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-filmmodu",
+      "name": "FilmModu (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.1.45",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/filmmodu.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/filmmodu.webp",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-dizilla",
+      "name": "Dizilla (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı yabancı dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.56",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizilla.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/dizilla.webp",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-dizibox",
+      "name": "Dizibox (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı yabancı dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.54",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizibox.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/dizibox.webp",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-ddizibox",
+      "name": "DDiziBox (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.37",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/ddizibox.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/ddizibox.webp",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-dizibal",
+      "name": "DiziBal (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.47",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizibal.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/dizibal.webp",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-setfilmizle",
+      "name": "SetFilmIzle (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.49",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/setfilmizle.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/setfilmizle.webp",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-roketdizi",
+      "name": "RoketDizi (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.43",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/roketdizi.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/roketdizi.webp",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "bigbull-diziyou",
+      "name": "DiziYou (BigBull)",
+      "description": "Türkçe dublaj ve altyazılı yabancı dizi arşivi. [BigBullApp kaynağı]",
+      "version": "1.0.48",
+      "author": "bigbull (via SamulVanunu)",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/diziyou.js",
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/icons/diziyou.webp",
+      "contentLanguage": [
+        "tr"
+      ]
     }
   ]
 }
