@@ -267,12 +267,12 @@ const __core = (() => {
 
 const SITE = {
   "name": "SinemaIzle",
-  "base": "https://sinemaizle.org/film",
+  "base": "https://sinemaizle.org",
   "lang": "tr",
   "types": [
     "movie"
   ],
-  "search": "https://sinemaizle.org/film/?s=",
+  "search": "https://sinemaizle.org/?s=",
   "backups": [
     "https://sinemaizle.org"
   ]

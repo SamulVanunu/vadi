@@ -267,12 +267,12 @@ const __core = (() => {
 
 const SITE = {
   "name": "DDiziBox",
-  "base": "https://ddizibox.org",
+  "base": "https://ddizibox2.live",
   "lang": "tr",
   "types": [
     "tv"
   ],
-  "search": "https://ddizibox.org/?s=",
+  "search": "https://ddizibox2.live/?s=",
   "backups": []
 };
 async function getStreams(tmdbId, mediaType, season, episode) {

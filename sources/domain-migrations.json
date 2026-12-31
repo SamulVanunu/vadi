@@ -7,7 +7,7 @@
       "to": "https://ddizibox2.live",
       "healthPath": "/robots.txt",
       "files": [
-        { "path": "providers/nuvio-tr/ddizibox.js", "count": 1 }
+        { "path": "providers/nuvio-tr/ddizibox.js", "count": 3 }
       ],
       "approved": true,
       "identityVerified": true,
@@ -19,7 +19,7 @@
       "to": "https://dizifilmizle.cc",
       "healthPath": "/robots.txt",
       "files": [
-        { "path": "providers/nuvio-tr/dizifilmizle.js", "count": 1 }
+        { "path": "providers/nuvio-tr/dizifilmizle.js", "count": 2 }
       ],
       "approved": true,
       "identityVerified": true,

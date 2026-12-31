@@ -267,13 +267,13 @@ const __core = (() => {
 
 const SITE = {
   "name": "DiziFilmIzle",
-  "base": "https://dizifilmizle.to",
+  "base": "https://dizifilmizle.cc",
   "lang": "tr",
   "types": [
     "movie",
     "tv"
   ],
-  "search": "https://dizifilmizle.to/?s=",
+  "search": "https://dizifilmizle.cc/?s=",
   "backups": []
 };
 async function getStreams(tmdbId, mediaType, season, episode) {
